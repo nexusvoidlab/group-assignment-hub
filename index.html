@@ -325,9 +325,92 @@
     #print-check{break-before:page}
     #print-check label{box-shadow:none;break-inside:avoid}
   }
+
+  /* ---------- 3 pages, link to link: Home / Plans / Tools ---------- */
+  html.no-smooth{scroll-behavior:auto}
+  html[data-page="home"] main>section:not(#deadline):not(#members):not(#tasks),
+  html[data-page="plans"] main>section:not(#axis):not(#floors):not(#layers):not(#notes),
+  html[data-page="tools"] main>section:not(#calculators):not(#print-check):not(#decisions):not(#links){display:none}
+  html[data-page="home"] [data-page-only]:not([data-page-only="home"]),
+  html[data-page="plans"] [data-page-only]:not([data-page-only="plans"]),
+  html[data-page="tools"] [data-page-only]:not([data-page-only="tools"]){display:none!important}
+  section{scroll-margin-top:98px}
+  .toc-in{gap:8px;padding:10px 12px;align-items:stretch}
+  .toc a.page-link{flex:1 1 0;justify-content:center;gap:9px;min-height:58px;padding:8px 10px;font-size:1.05rem;border:2px solid var(--ink);background:var(--sheet);box-shadow:3px 3px 0 var(--ink)}
+  .toc a.page-link small{display:block;font-size:.7rem;font-weight:600;color:var(--muted);line-height:1.25}
+  .toc a.page-link:hover{background:var(--sky2)}
+  .toc a.page-link.active{background:var(--accent);color:#fff}
+  .toc a.page-link.active small{color:#ffe3d7}
+  .toc .toc-theme{margin-left:0;min-height:58px;min-width:54px;padding:8px 10px;font-size:1.15rem;box-shadow:3px 3px 0 var(--ink)}
+  .toc .toc-chat{min-height:58px;min-width:54px;justify-content:center;padding:8px 12px;font-size:1.15rem;box-shadow:3px 3px 0 var(--ink);border:2px solid var(--ink)}
+  @media(max-width:680px){
+    .toc-in{gap:6px;padding:8px}
+    .toc a.page-link{font-size:.98rem;gap:6px;padding:8px 4px}
+    .toc a.page-link small{display:none}
+    .toc .toc-theme,.toc .toc-chat{min-width:46px;padding:8px 6px}
+  }
+  /* compact hero on Plans / Tools so the page starts sooner */
+  html[data-page="plans"] .subtitle,html[data-page="plans"] .stats,html[data-page="plans"] .axis-side,
+  html[data-page="tools"] .subtitle,html[data-page="tools"] .stats,html[data-page="tools"] .axis-side{display:none}
+  html[data-page="plans"] .hero-in,html[data-page="tools"] .hero-in{padding:30px 22px 24px 52px}
+  html[data-page="plans"] h1,html[data-page="tools"] h1{font-size:clamp(2.4rem,9vw,4.2rem)}
+  html[data-page="plans"] h1::after,html[data-page="tools"] h1::after{height:5px;margin-top:10px}
+  html[data-page="plans"] .hero-kicker,html[data-page="tools"] .hero-kicker{margin-top:12px;font-size:1.05rem}
+  @media(min-width:760px){html[data-page="plans"] .hero-in,html[data-page="tools"] .hero-in{padding:36px 56px 28px 76px}}
+  /* jump chips inside each page */
+  .subnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 28px}
+  .subnav .sn-label{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .subnav a{text-decoration:none;color:var(--ink);background:var(--sheet);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:700;font-size:.92rem;padding:10px 15px;min-height:44px;display:inline-flex;align-items:center}
+  .subnav a:hover{background:var(--sky2)}
+  .subnav a.active{background:var(--navy);color:#fff}
+  /* home menu cards */
+  .page-menu{display:grid;grid-template-columns:1fr;gap:14px;margin:0 0 42px}
+  @media(min-width:760px){.page-menu{grid-template-columns:repeat(3,1fr)}}
+  .menu-card{background:var(--sheet);border:2px solid var(--ink);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:8px}
+  .menu-card.current{background:var(--sky2)}
+  .menu-card h3{margin:0;font-family:var(--display);font-size:1.45rem;line-height:1.1}
+  .menu-card h3 a{color:var(--ink);text-decoration:none}
+  .menu-card h3 a:hover{color:var(--blue);text-decoration:underline}
+  .menu-card p{margin:0;color:var(--ink2);font-size:.94rem;flex:1}
+  .menu-here{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#fff;background:var(--green);padding:3px 9px;vertical-align:4px;margin-left:8px}
+  .menu-links{display:flex;flex-wrap:wrap;gap:6px}
+  .menu-links a{text-decoration:none;font-weight:700;font-size:.86rem;color:var(--blue-d);background:var(--sky2);border:1.5px solid var(--blue);padding:7px 11px;min-height:36px;display:inline-flex;align-items:center}
+  .menu-links a:hover{background:var(--sky)}
+  /* previous / next page buttons */
+  .page-nav{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 34px}
+  .page-nav a{flex:1 1 220px;text-decoration:none;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:15px 18px;font-family:var(--display);font-weight:800;font-size:1.18rem;background:var(--navy);color:#fff}
+  .page-nav a small{display:block;font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+  .page-nav a.prev{background:var(--sheet);color:var(--ink)}
+  .page-nav a.next{text-align:right}
+  .page-nav a:hover{background:var(--accent);color:#fff}
+  /* back to top */
+  #backTop{position:fixed;left:16px;z-index:79;width:52px;height:52px;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--sheet);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(11,36,54,.35);
+    font-size:1.35rem;font-weight:800;line-height:1}
+  #backTop[hidden]{display:none}
+  #backTop:hover{background:var(--sky2)}
+  @media print{.subnav,.page-menu,.page-nav,#backTop{display:none!important}}
 </style>
+<script>
+/* Pick the starting page before first paint: #home / #plans / #tools,
+   or an old section link (#floors, #layers, ...) mapped to its page. */
+(function(){var h=(location.hash||"").slice(1);
+var m={deadline:"home",members:"home",tasks:"home",axis:"plans",floors:"plans",layers:"plans",notes:"plans",calculators:"tools","print-check":"tools",decisions:"tools",links:"tools"};
+document.documentElement.setAttribute("data-page",m[h]||(h==="plans"||h==="tools"?h:"home"));})();
+</script>
 </head>
 <body>
+
+<nav class="toc" aria-label="Pages">
+  <div class="toc-in">
+    <a class="page-link" href="#home" data-page-link="home"><span aria-hidden="true">⌂</span><span>Home<small>Deadline · Members · Tasks</small></span></a>
+    <a class="page-link" href="#plans" data-page-link="plans"><span aria-hidden="true">📐</span><span>Plans<small>Axis · Floors · Layers</small></span></a>
+    <a class="page-link" href="#tools" data-page-link="tools"><span aria-hidden="true">🧰</span><span>Tools<small>Calculators · Print · Links</small></span></a>
+    <button type="button" class="toc-theme" id="themeToggle" aria-pressed="false" aria-label="Switch dark or light mode" title="Dark / light mode">🌙</button>
+    <button type="button" class="toc-chat" data-open-chat aria-label="Open AI chat" title="AI Chat">💬</button>
+  </div>
+</nav>
 
 <header class="hero">
   <div class="hero-frame">
@@ -337,7 +420,7 @@
       <p class="brand">Nexus Void Lab <span class="brand-sep">/</span> AutoCAD Group Assignment</p>
       <h1>Group 1</h1>
       <p class="hero-kicker">Assignment Hub — 4-Floor Building</p>
-      <p class="subtitle">4-floor building, AutoCAD group assignment — the group’s own floor plans (All Floor Plans sheets) at <b>1:50</b> (decided; an earlier sheet’s 1:100 on A3 is superseded — sheet size, A1, to confirm), in PDF orientation — axis 5 at the top (stair end), axis 1 at the bottom (entrance). One page for the whole group: the axis grid, the layer standard (now the exact 25 layers from the group’s DWG file), what is on each floor, the decisions still to make, and drafting calculators.</p>
+      <p class="subtitle">4-floor building, AutoCAD group assignment — the group’s own floor plans (All Floor Plans sheets) at <b>1:50</b> (decided; an earlier sheet’s 1:100 on A3 is superseded — sheet size, A1, to confirm), in PDF orientation — axis 5 at the top (stair end), axis 1 at the bottom (entrance). Three linked pages — <b>Home</b> (deadline, members, tasks), <b>Plans</b> (axis, floor plans, layers) and <b>Tools</b> (calculators, print checklist, decisions, links). Tap a big button at the top to jump page to page — no long scrolling.</p>
       <div class="stats">
       <div class="stat"><b>23.02 × 20.12 m</b><span>building footprint</span></div>
       <div class="stat"><b>463.16 m²</b><span>per floor</span></div>
@@ -351,24 +434,6 @@
     </div>
   </div>
 </header>
-
-<nav class="toc" aria-label="Page sections">
-  <div class="toc-in">
-    <a href="#deadline">Deadline &amp; progress</a>
-    <a href="#members">Members</a>
-    <a href="#axis">Axis grid</a>
-    <a href="#layers">Layers</a>
-    <a href="#notes">Building notes</a>
-    <a href="#floors">Floors</a>
-    <a href="#decisions">Decisions</a>
-    <a href="#tasks">Tasks</a>
-    <a href="#calculators">Calculators</a>
-    <a href="#print-check">Print checklist</a>
-    <a href="#links">Useful links</a>
-    <button type="button" class="toc-theme" id="themeToggle" aria-pressed="false">🌙 Dark</button>
-    <button type="button" class="toc-chat" data-open-chat>AI Chat</button>
-  </div>
-</nav>
 
 <main>
 
@@ -424,7 +489,7 @@
   <!-- Axis -->
   <section id="axis">
     <div class="sec-head"><span class="sec-no">02</span><h2>Axis grid</h2></div>
-    <p class="lede">The group’s measurements, in centimetres — see them drawn on the group’s own floor plans in section 05 below. Across: 600 + 200 + 702 + 200 + 600 cm. Down: four bays of 503 cm. <b>Flipped to PDF orientation:</b> axis <b>5 is at the top</b> and axis <b>1 at the bottom</b> (A–F across unchanged). The <b>stair + verandah</b> sit at the <b>axis-5 end</b> between axes C–D: a <b>two-flight stair</b> — <b>stair arrow UP on all floors</b> (Ground, First, Second and Third; <b>not DN</b> on the upper floors) with a cross-hatched <b>landing projecting beyond axis 5</b> and the <b>verandah</b> strip below the flights, before axis 4. The middle C–D bay between axes 1–4 is the open <b>courtyard / garden</b> on the ground floor, with <b>“green area” strips inside the courtyard</b> — left strip in bays 3–4 and 1–3, right strip in bay ~1–2.5 only — and a walkway down the middle; <b>verandah strips</b> (corridors on the upper floors) run along B–C and D–E, with <b>U-shaped end blocks at axes 1 and 5</b> and <b>C-shaped recesses opening to the courtyard in every bay (1–2, 2–3, 3–4)</b>, recess depth <b>120 cm</b>. A <b>RAMP near axis 3</b> was circled on the Ground sheet photo but the Floor Plan sheet shows no ramp — <b>ramp to confirm</b>. The <b>entrance</b> is at the <b>centre of the axis-1 side</b>, into the courtyard between the green strips, leading up the walkway towards the verandah and stair, with turns into the corridors around axis 3. <b>Columns</b> sit centred on <b>every axis crossing, A–F × 1–5 = 30 columns</b>, <b>40 × 40 cm</b>. <b>North points down</b> — the axis-1 side (bottom) is north, so north points down on the plans (<b>to confirm</b>). Sizes in this paragraph are <b>from the Floor Plan sheet — verify assumed sizes</b>.</p>
+    <p class="lede">The group’s measurements, in centimetres — see them drawn on the group’s own floor plans in the Floor plans section below. Across: 600 + 200 + 702 + 200 + 600 cm. Down: four bays of 503 cm. <b>Flipped to PDF orientation:</b> axis <b>5 is at the top</b> and axis <b>1 at the bottom</b> (A–F across unchanged). The <b>stair + verandah</b> sit at the <b>axis-5 end</b> between axes C–D: a <b>two-flight stair</b> — <b>stair arrow UP on all floors</b> (Ground, First, Second and Third; <b>not DN</b> on the upper floors) with a cross-hatched <b>landing projecting beyond axis 5</b> and the <b>verandah</b> strip below the flights, before axis 4. The middle C–D bay between axes 1–4 is the open <b>courtyard / garden</b> on the ground floor, with <b>“green area” strips inside the courtyard</b> — left strip in bays 3–4 and 1–3, right strip in bay ~1–2.5 only — and a walkway down the middle; <b>verandah strips</b> (corridors on the upper floors) run along B–C and D–E, with <b>U-shaped end blocks at axes 1 and 5</b> and <b>C-shaped recesses opening to the courtyard in every bay (1–2, 2–3, 3–4)</b>, recess depth <b>120 cm</b>. A <b>RAMP near axis 3</b> was circled on the Ground sheet photo but the Floor Plan sheet shows no ramp — <b>ramp to confirm</b>. The <b>entrance</b> is at the <b>centre of the axis-1 side</b>, into the courtyard between the green strips, leading up the walkway towards the verandah and stair, with turns into the corridors around axis 3. <b>Columns</b> sit centred on <b>every axis crossing, A–F × 1–5 = 30 columns</b>, <b>40 × 40 cm</b>. <b>North points down</b> — the axis-1 side (bottom) is north, so north points down on the plans (<b>to confirm</b>). Sizes in this paragraph are <b>from the Floor Plan sheet — verify assumed sizes</b>.</p>
     <div class="axis-wrap">
         <div class="card">
           <h3 style="margin:0 0 8px">Cumulative distances</h3>
@@ -827,6 +892,8 @@
   </div>
 </footer>
 
+<button type="button" id="backTop" hidden aria-label="Back to top" title="Back to top">↑</button>
+
 <script>
 (function(){
   "use strict";
@@ -1148,7 +1215,7 @@ You can also tap a question below.</div>
   function render(text){
     return esc(text)
       .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
-      .replace(/\[([^\]]+)\]\((#[a-z]+)\)/g,'<a href="$2" data-chat-link>$1</a>');
+      .replace(/\[([^\]]+)\]\((#[a-z-]+)\)/g,'<a href="$2" data-chat-link>$1</a>');
   }
   function addMsg(text,who){
     var d=document.createElement("div");
@@ -1231,7 +1298,7 @@ You can also tap a question below.</div>
     {k:["hello","hi ","hey","selam","salam"],a:"Hello! Ask me about **layers, floors, the stair, axis sizes, scale, tasks** or AutoCAD tips. Or tap a question below."},
     {k:["thank","thanks","okay"],a:"You are welcome! Ask me anything else about the assignment — layers, floors, stair, scale…"},
     {k:["who are you","are you ai","real ai","chatgpt"],a:"I am the **simple AI assistant built into this hub**. I answer instantly from Group 1's own assignment information — no account, no waiting. For new decisions, the group and **Edl, the leader**, decide together."},
-    {k:["help","what can you do","menu","options"],a:"I can help with:\n• **Layers** — “which layer for doors?”\n• **Floors & rooms** — “third floor rooms”\n• **Stair** — “UP or DN?”\n• **Sizes** — axis, column, wall, scale\n• **Tasks & decisions** — what to do next\n• **AutoCAD tips** and quick calculations — “2302 cm at 1:50”"}
+    {k:["help","what can you do","menu","options"],a:"I can help with:\n• **Layers** — “which layer for doors?”\n• **Floors & rooms** — “third floor rooms”\n• **Stair** — “UP or DN?”\n• **Sizes** — axis, column, wall, scale\n• **Tasks & decisions** — what to do next\n• **AutoCAD tips** and quick calculations — “2302 cm at 1:50”\n\nPages: **Home** (deadline, members, tasks) · **Plans** (axis, floors, layers) · **Tools** (calculators, print, links) — tap the big buttons at the top."}
   ];
 
   function fmtNum(n){ return (Math.round(n*100)/100).toLocaleString("en-US"); }
@@ -1314,7 +1381,7 @@ You can also tap a question below.</div>
   var toggle=$("themeToggle");
   function setTheme(dark){
     document.documentElement.setAttribute("data-theme",dark?"dark":"light");
-    toggle.textContent=dark?"☀️ Light":"🌙 Dark";
+    toggle.textContent=dark?"☀️":"🌙"; toggle.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
     toggle.setAttribute("aria-pressed",dark?"true":"false");
   }
   setTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
@@ -1429,6 +1496,156 @@ You can also tap a question below.</div>
     $("printReady").hidden=done!==items.length;
   }
   ul.addEventListener("change",updatePrint);updatePrint();
+})();
+</script>
+
+<script>
+/* ---------- 3 pages, link to link: #home / #plans / #tools ----------
+   Only one page is visible at a time. Old section links (#floors,
+   #layers, #print-check, ... incl. AI-chat links) open the right page
+   and jump straight to that section. */
+(function(){
+  "use strict";
+  var PAGES={
+    home:{title:"Home",icon:"⌂",sections:[["deadline","Deadline"],["members","Members"],["tasks","Tasks"]]},
+    plans:{title:"Plans",icon:"📐",sections:[["axis","Axis"],["floors","Floors"],["layers","Layers"],["notes","Notes"]]},
+    tools:{title:"Tools",icon:"🧰",sections:[["calculators","Calculators"],["print-check","Print"],["decisions","Decisions"],["links","Links"]]}
+  };
+  var ORDER=["home","plans","tools"];
+  var NUMBERS={deadline:"★",members:"01",tasks:"02",axis:"03",floors:"04",layers:"05",notes:"06",calculators:"07","print-check":"✓",decisions:"08",links:"09"};
+  var sectionPage={}, main=document.querySelector("main");
+  ORDER.forEach(function(p){PAGES[p].sections.forEach(function(pair){sectionPage[pair[0]]=p;});});
+
+  /* Put the sections in page order (Home, then Plans, then Tools). */
+  ORDER.forEach(function(p){PAGES[p].sections.forEach(function(pair){
+    var el=document.getElementById(pair[0]); if(el) main.appendChild(el);
+  });});
+  var viewer=document.getElementById("planViewer"); if(viewer) main.appendChild(viewer);
+  Object.keys(NUMBERS).forEach(function(id){
+    var badge=document.querySelector("#"+id+" .sec-no"); if(badge) badge.textContent=NUMBERS[id];
+  });
+
+  function make(tag,cls,page,html){
+    var n=document.createElement(tag); n.className=cls;
+    if(page) n.setAttribute("data-page-only",page);
+    n.innerHTML=html; return n;
+  }
+
+  /* Home menu cards — one card per page, with jump links inside. */
+  var MENU=[
+    {page:"home",text:"Deadline countdown, progress sliders, the 7 members and the starter tasks."},
+    {page:"plans",text:"Axis grid, the 4 floor plans, the exact 25 layers and the building notes."},
+    {page:"tools",text:"Drafting calculators, print checklist, decisions to discuss and free CAD links."}
+  ];
+  var menu=make("div","page-menu","home",MENU.map(function(card){
+    var pg=PAGES[card.page];
+    var chips=pg.sections.map(function(pair){
+      return '<a href="#'+pair[0]+'">'+pair[1]+'</a>';
+    }).join("");
+    return '<div class="menu-card'+(card.page==="home"?" current":"")+'">'+
+      '<h3><a href="#'+card.page+'">'+pg.icon+" "+pg.title+"</a>"+
+      (card.page==="home"?'<span class="menu-here">You are here</span>':"")+"</h3>"+
+      "<p>"+card.text+"</p>"+
+      '<div class="menu-links">'+chips+"</div></div>";
+  }).join(""));
+  menu.setAttribute("aria-label","Pages menu");
+  var deadlineEl=document.getElementById("deadline");
+  main.insertBefore(menu,deadlineEl);
+
+  /* Jump chips at the top of each page. */
+  ORDER.forEach(function(p){
+    var chips=PAGES[p].sections.map(function(pair){
+      return '<a href="#'+pair[0]+'">'+pair[1]+"</a>";
+    }).join("");
+    var bar=make("div","subnav",p,'<span class="sn-label">'+PAGES[p].title+':</span>'+chips);
+    bar.setAttribute("aria-label","Jump to a section on the "+PAGES[p].title+" page");
+    var first=document.getElementById(PAGES[p].sections[0][0]);
+    if(p==="home") main.insertBefore(bar,menu);
+    else main.insertBefore(bar,first);
+  });
+
+  /* Previous / next page buttons at the end of each page. */
+  var PAGE_NAV={
+    home:[null,"plans"],
+    plans:["home","tools"],
+    tools:["plans","home"]
+  };
+  ORDER.forEach(function(p){
+    var prev=PAGE_NAV[p][0], next=PAGE_NAV[p][1], html="";
+    if(prev) html+='<a class="prev" href="#'+prev+'"><small>← Previous page</small>'+PAGES[prev].icon+" "+PAGES[prev].title+"</a>";
+    if(next) html+='<a class="next" href="#'+next+'"><small>'+(p==="tools"?"Back to start":"Next page")+"</small>"+PAGES[next].icon+" "+PAGES[next].title+" →</a>";
+    var nav=make("nav","page-nav",p,html);
+    nav.setAttribute("aria-label","Previous and next page");
+    var last=document.getElementById(PAGES[p].sections[PAGES[p].sections.length-1][0]);
+    last.parentNode.insertBefore(nav,last.nextSibling);
+  });
+
+  var current=null, backTop=document.getElementById("backTop");
+
+  function updateSpy(){
+    if(current){
+      var active=PAGES[current].sections[0][0];
+      PAGES[current].sections.forEach(function(pair){
+        var el=document.getElementById(pair[0]);
+        if(el && el.getBoundingClientRect().top<=150) active=pair[0];
+      });
+      document.querySelectorAll(".subnav a").forEach(function(a){
+        a.classList.toggle("active",a.getAttribute("href")==="#"+active);
+      });
+    }
+    if(backTop) backTop.hidden=window.scrollY<500;
+  }
+
+  function show(page,target){
+    var samePage=current===page;
+    current=page;
+    document.documentElement.setAttribute("data-page",page);
+    document.title="Group 1 — "+PAGES[page].title+" · Assignment Hub";
+    document.querySelectorAll("[data-page-link]").forEach(function(a){
+      var on=a.getAttribute("data-page-link")===page;
+      a.classList.toggle("active",on);
+      if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+    var dest=target?document.getElementById(target):null;
+    if(dest && samePage){
+      dest.scrollIntoView({behavior:"smooth",block:"start"});
+    }else{
+      /* Page change = instant jump, no long scrolling. */
+      document.documentElement.classList.add("no-smooth");
+      if(dest) dest.scrollIntoView({behavior:"auto",block:"start"});
+      else window.scrollTo(0,0);
+      requestAnimationFrame(function(){
+        document.documentElement.classList.remove("no-smooth"); updateSpy();
+      });
+    }
+    updateSpy();
+  }
+
+  function route(){
+    var h=(location.hash||"").slice(1);
+    if(PAGES[h]) show(h,null);
+    else if(sectionPage[h]) show(sectionPage[h],h);
+    else show("home",null);
+  }
+  window.addEventListener("hashchange",route);
+  /* Tapping the link for the page/section you are already on: go to its top. */
+  document.addEventListener("click",function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a) return;
+    var href=a.getAttribute("href");
+    if(href.length>1 && href===location.hash){ e.preventDefault(); route(); }
+  });
+
+  var ticking=false;
+  window.addEventListener("scroll",function(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){ ticking=false; updateSpy(); });
+  },{passive:true});
+  if(backTop) backTop.addEventListener("click",function(){
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+
+  route();
 })();
 </script>
 </body>
