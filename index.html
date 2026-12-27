@@ -1967,7 +1967,7 @@
   .slab::before{left:auto}
 
   /* ============================================================
-     GROUP CHAT page — choose your name, send, reply with quote,
+     GROUP CHAT page — log in, send, reply with quote,
      react. Shared for everyone (Supabase). Same cyber glass look.
      ============================================================ */
   html[data-page="chat"] main>section:not(#group-chat){display:none}
@@ -2092,6 +2092,79 @@
     font-size:.78rem;font-weight:600;color:var(--ink2);background:var(--sky2)}
   @media print{.gc-composer,.gc-bar,.gc-tools,.gc-who{display:none!important}}
 
+
+  /* ============================================================
+     LOGIN (Supabase Auth) — header button + simple modal.
+     Same glass look, normal-size text, big tap targets.
+     ============================================================ */
+  .auth-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;max-width:46vw}
+  .auth-btn .auth-av{width:26px;height:26px;border-radius:9999px;color:#fff;flex:none;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:.85rem;font-weight:700;box-shadow:0 0 10px var(--glow-cyan)}
+  .auth-btn .auth-btn-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media(max-width:640px){.topbar-name{display:none}.top-actions{margin-left:auto}}
+  .auth-overlay{position:fixed;inset:0;z-index:90;display:flex;align-items:center;
+    justify-content:center;padding:16px;
+    padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:rgba(3,8,20,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .auth-overlay[hidden]{display:none}
+  .auth-card{position:relative;width:min(430px,100%);max-height:92dvh;overflow-y:auto;
+    border:1px solid var(--line);border-radius:20px;background:var(--sheet);color:var(--ink);
+    padding:24px 22px 20px;box-shadow:0 24px 60px rgba(2,4,15,.45),0 0 26px rgba(34,211,238,.14);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  html[data-theme="dark"] .auth-card{background:rgba(10,18,40,.94)}
+  .auth-card h2{margin:0 44px 6px 0;font-size:1.55rem}
+  .auth-sub{margin:0 0 18px;color:var(--ink2);font-size:1rem;line-height:1.55}
+  .auth-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:9999px;
+    border:1px solid var(--line);background:var(--sheet);color:var(--ink);
+    font-size:1.05rem;cursor:pointer}
+  .auth-close:hover{background:var(--sky2)}
+  .auth-tabs{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;
+    padding:4px;margin:0 0 18px;background:var(--sky2)}
+  .auth-tabs[hidden]{display:none}
+  .auth-tabs button{flex:1;min-height:46px;border:none;border-radius:999px;background:transparent;
+    color:var(--ink2);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+  .auth-tabs button[aria-pressed="true"]{color:#fff;
+    background:linear-gradient(92deg,#0e7490,#7c3aed);
+    box-shadow:0 0 14px var(--glow-cyan),0 0 22px var(--glow-violet)}
+  .auth-msg{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:14px;
+    background:var(--sky2);color:var(--ink);padding:12px 14px;font-size:.98rem;
+    line-height:1.55;margin:0 0 16px;overflow-wrap:anywhere}
+  .auth-msg[hidden]{display:none}
+  .auth-msg.err{border-left-color:#e11d48}
+  .auth-msg.ok{border-left-color:#16a34a}
+  .auth-field{display:block;margin:0 0 14px;font-weight:700;font-size:.98rem}
+  .auth-field[hidden]{display:none}
+  .auth-field input{display:block;width:100%;margin-top:6px;min-height:52px;
+    border:1px solid var(--line);border-radius:14px;background:var(--sheet);
+    color:var(--ink);font:inherit;font-weight:400;font-size:1rem;padding:12px 14px}
+  html[data-theme="dark"] .auth-field input{background:rgba(5,10,26,.68)}
+  .auth-name-label{font-weight:700;margin:4px 0 10px;font-size:1rem}
+  .auth-names{margin-bottom:6px}
+  #authNameWrap[hidden]{display:none}
+  .auth-submit{width:100%;min-height:54px;margin-top:10px;border:none;border-radius:999px;
+    color:#fff;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;
+    background:linear-gradient(92deg,#0e7490,#7c3aed,#0e7490);background-size:220% 100%;
+    animation:btnFlow 4s linear infinite,btnGlowPulse 3s ease-in-out infinite}
+  .auth-submit:active{transform:scale(.98)}
+  .auth-submit:disabled{opacity:.55;cursor:wait;animation:none}
+  .auth-links{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+  .auth-links button{border:none;background:transparent;color:var(--blue);font:inherit;
+    font-weight:700;font-size:.98rem;cursor:pointer;min-height:44px;padding:8px 14px;border-radius:999px}
+  .auth-links button:hover{background:var(--sky2)}
+  .auth-links button[hidden]{display:none}
+  .auth-account{display:flex;align-items:center;gap:12px;border:1px solid var(--line);
+    border-radius:16px;background:var(--sky2);padding:14px;margin:0 0 18px}
+  .auth-account[hidden]{display:none}
+  .auth-account .gc-av{width:46px;height:46px;font-size:1.15rem}
+  .auth-account b{display:block;font-size:1.08rem;line-height:1.3;overflow-wrap:anywhere}
+  .auth-account span{color:var(--ink2);font-size:.94rem;overflow-wrap:anywhere}
+  .auth-forgot-note{margin:16px 0 0;text-align:center;color:var(--ink2);font-size:.98rem;line-height:1.55}
+  .auth-forgot-note[hidden]{display:none}
+  .gc-login-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+  .gc-login-row .btn{margin:0;min-height:48px}
+  .gc-who .gc-chip.as-label{cursor:default}
+  @media print{.auth-overlay{display:none!important}}
 </style>
 <script>
 /* Pick the starting page before first paint: #home / #plans / #tools,
@@ -2111,6 +2184,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     <div class="topbar">
       <span class="topbar-name">Architectural drafting</span>
       <span class="top-actions">
+        <button type="button" class="top-btn auth-btn" id="authBtn" aria-haspopup="dialog" aria-controls="authOverlay"><span class="auth-btn-name" id="authBtnText">Log in</span></button>
         <button type="button" class="top-btn" id="langToggle" aria-pressed="false" title="Amharic / English">አማርኛ</button>
         <button type="button" class="toc-theme" id="themeToggle" aria-pressed="false" aria-label="Switch dark or light mode" title="Dark / light mode">☾ Dark</button>
       </span>
@@ -2175,7 +2249,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       <p class="hero-sub">Clean summary first, then check before printing, calculators, decisions, links and notes.</p>
     </div>
     <div class="hero-page hero-chat">
-      <p class="hero-sub" data-am="ስምዎን ይምረጡ፣ መልእክት ይጻፉ፣ ለማንኛውም መልእክት መልስ ይስጡ።">Choose your name, write a message, reply to any message.</p>
+      <p class="hero-sub" data-am="ስምዎን ይምረጡ፣ መልእክት ይጻፉ፣ ለማንኛውም መልእክት መልስ ይስጡ።">Log in, write a message, reply to any message.</p>
     </div>
   </div>
 </header>
@@ -2745,10 +2819,10 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   <!-- Group chat: send + reply + react, shared for everyone (Supabase) -->
   <section id="group-chat">
     <div class="sec-head"><span class="sec-no">💬</span><h2 data-am="የቡድን ቻት">Group chat</h2></div>
-    <p class="lede" data-am="መልእክት ይጻፉ። ለማንኛውም መልእክት «መልስ» ይንኩ — መልስዎ የቀደመውን መልእክት ያሳያል።">Write a message. Tap Reply on any message — your reply shows the message you answered.</p>
+    <p class="lede" data-am="መልእክት ይጻፉ። ለማንኛውም መልእክት «መልስ» ይንኩ — መልስዎ የቀደመውን መልእክት ያሳያል።">Log in to write. Tap Reply on any message — your reply shows the message you answered. Everyone can read the chat.</p>
     <div class="gc-card">
       <p class="gc-note" id="gcNote">🌐 Shared chat — connecting… everyone who opens this link sees the same messages and can reply and react.</p>
-      <p class="gc-who-label" id="gcWhoLabel" data-am="እርስዎ ማን ነዎት? ስምዎን ይምረጡ:">Who are you? Choose your name:</p>
+      <p class="gc-who-label" id="gcWhoLabel">Log in to send messages:</p>
       <div class="gc-who" id="gcWho" role="group" aria-labelledby="gcWhoLabel"></div>
       <div class="gc-bar">
         <span class="gc-count" id="gcCount" role="status"></span>
@@ -2768,7 +2842,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
           <textarea id="gcInput" rows="2" maxlength="1000" placeholder="Write a message…" autocomplete="off"></textarea>
           <button class="gc-send" type="submit" id="gcSend" data-am="ላክ">Send</button>
         </form>
-        <p class="gc-hint" data-am="Enter = ላክ · Shift+Enter = አዲስ መስመር · ለሁሉም የጋራ 🌐">Enter = send · Shift+Enter = new line · Shared for everyone 🌐</p>
+        <p class="gc-hint" data-am="Enter = ላክ · Shift+Enter = አዲስ መስመር · ለሁሉም የጋራ 🌐">Enter = send · Shift+Enter = new line · Log in to send 🔐 · Shared for everyone 🌐</p>
       </div>
     </div>
   </section>
@@ -3199,7 +3273,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     {k:["dark mode","light mode","dark theme","night mode"],a:"Tap the **🌙 Dark / ☀️ Light** button at the top of the page (in the menu bar) to switch the whole hub."},
     {k:["hello","hi ","hey","selam","salam"],a:"Hello! Ask me about **layers, floors, the stair, axis sizes, scale, tasks** or AutoCAD tips. Or tap a question below."},
     {k:["thank","thanks","okay"],a:"You are welcome! Ask me anything else about the assignment — layers, floors, stair, scale…"},
-    {k:["group chat","reply","message the group","chat with the group","send message"],a:"Open [Group Chat](#chat): choose your name, write a message, and tap **Reply** on any message to answer it with a quote, or tap 👍 ❤️ 😂 🎉 to react. The chat is **shared for everyone** — anyone who opens this link sees the same messages, and new ones appear by themselves every few seconds. If you are offline, your message is saved on your phone and sends by itself when you are back online."},
+    {k:["group chat","reply","message the group","chat with the group","send message"],a:"Open [Group Chat](#chat): log in with your username, write a message, and tap **Reply** on any message to answer it with a quote, or tap 👍 ❤️ 😂 🎉 to react. The chat is **shared for everyone** — anyone who opens this link sees the same messages, and new ones appear by themselves every few seconds. If you are offline, your message is saved on your phone and sends by itself when you are back online."},
     {k:["who are you","are you ai","real ai","chatgpt"],a:"I am the **simple AI assistant built into this hub**. I answer instantly from Group 1's own assignment information — no account, no waiting. For new decisions, the group and **Edl, the leader**, decide together."},
     {k:["help","what can you do","menu","options"],a:"I can help with:\n• **Layers** — “which layer for doors?”\n• **Floors & rooms** — “third floor rooms”\n• **Stair** — “UP or DN?”\n• **Sizes** — axis, column, wall, scale\n• **Tasks & decisions** — what to do next\n• **AutoCAD tips** and quick calculations — “2302 cm at 1:50”\n\nPages: **Home** (deadline, members, tasks) · **Plans** (axis, floors, layers) · **Chat** (message + reply) · **Tools** (calculators, print, links) — tap the buttons at the bottom."}
   ];
@@ -4511,6 +4585,34 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
 })();
 </script>
 
+<!-- Login (Supabase Auth, username + password; accounts are
+     created by the admin — there is no sign-up here) -->
+<div class="auth-overlay" id="authOverlay" hidden>
+  <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button type="button" class="auth-close" id="authClose" aria-label="Close login">✕</button>
+    <h2 id="authTitle">Log in</h2>
+    <p class="auth-sub" id="authSub">Log in with your Group 1 username to send messages. Everyone can read the chat without logging in.</p>
+    <p class="auth-msg" id="authMsg" role="status" hidden></p>
+    <form id="authForm" novalidate>
+      <div class="auth-account" id="authAccount" hidden>
+        <span class="gc-av" id="authAccountAv" aria-hidden="true">?</span>
+        <span><b id="authAccountName"></b><span id="authAccountEmail"></span></span>
+      </div>
+      <label class="auth-field" id="authUserWrap">Username
+        <input id="authUsername" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="e.g. hamza">
+      </label>
+      <label class="auth-field" id="authPassWrap">Password
+        <input id="authPassword" type="password" autocomplete="current-password" placeholder="Your password">
+      </label>
+      <button class="auth-submit" type="submit" id="authSubmit">Log in</button>
+    </form>
+    <p class="auth-forgot-note" id="authForgotNote">Forgot your password? Ask the leader (Edl) to reset it for you.</p>
+    <div class="auth-links">
+      <button type="button" id="authLogout" hidden>Log out</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ---------- Group chat: SHARED for everyone (Supabase) ----------
    Messages live in the free Supabase table public.messages, so
@@ -4557,8 +4659,16 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     try{localStorage.setItem(key,value);return true;}catch(e){return false;}
   }
 
-  var myName=load(KEY_NAME,MEMBERS[0].name);
-  if(!MEMBERS.some(function(m){return m.name===myName;}))myName=MEMBERS[0].name;
+  /* Login state (Supabase Auth). myName is the Group 1 name of the
+     logged-in person; it stays null while logged out, so nobody can
+     send or react until they log in. Reading is open to everyone. */
+  var KEY_SESSION="group1-hub-auth-session";
+  var authUser=null, authSession=null, authMode="login",
+      refreshTimer=null;
+  var myName=null;
+  function validMemberName(name){
+    return MEMBERS.some(function(m){return m.name===name;})?name:null;
+  }
 
   /* reactions are stored as {"👍":["Hamza","meli"], ...} */
   function normReactions(r){
@@ -4643,15 +4753,15 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     if(!noteEl)return;
     if(sharedOk===true){
       noteEl.textContent=t(
-        "🌐 Shared chat — everyone who opens this link sees the same messages and can reply and react. New messages appear by themselves every few seconds.",
+        "🌐 Shared chat — everyone who opens this link can read the same messages. Log in to send, reply and react. New messages appear by themselves every few seconds.",
         "🌐 የጋራ ቻት — ይህን አገናኝ የሚከፍት ሁሉ ተመሳሳይ መልእክቶችን ያያል፣ መመለስም ይችላል። አዳዲስ መልእክቶች በራሳቸው ይታያሉ።");
     }else if(sharedOk===false){
       noteEl.textContent=t(
-        "⚠ No connection to the shared chat right now — you are seeing messages saved on this phone. New messages will be saved here and sent automatically when you are back online.",
+        "⚠ No connection to the shared chat right now — you are seeing messages saved on this phone. Log in to write; messages written offline are saved here and sent automatically when you are back online.",
         "⚠ አሁን ከጋራ ቻቱ ጋር ግንኙነት የለም — በዚህ ስልክ ላይ የተቀመጡ መልእክቶችን እያዩ ነው። አዳዲስ መልእክቶች እዚህ ይቀመጣሉ፣ ግንኙነት ሲመለስ በራሳቸው ይላካሉ።");
     }else{
       noteEl.textContent=t(
-        "🌐 Shared chat — connecting… everyone who opens this link sees the same messages and can reply and react.",
+        "🌐 Shared chat — connecting… everyone can read; log in to send, reply and react.",
         "🌐 የጋራ ቻት — በመገናኘት ላይ… ይህን አገናኝ የሚከፍት ሁሉ ተመሳሳይ መልእክቶችን ያያል።");
     }
   }
@@ -4659,7 +4769,19 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   /* ----- Supabase REST ----- */
   function api(path,opts){
     opts=opts||{};
-    var headers={"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY};
+    /* Send the login token when logged in. Writes never fall back
+       to the public key: only logged-in members can write. Reading
+       may retry with the public key so everyone can read. */
+    var token=(authSession&&authSession.access_token)||SB_KEY;
+    return apiOnce(path,opts,token).catch(function(err){
+      if(token!==SB_KEY&&(!opts.method||opts.method==="GET")&&
+         (err.status===401||err.status===403))
+        return apiOnce(path,opts,SB_KEY);
+      throw err;
+    });
+  }
+  function apiOnce(path,opts,token){
+    var headers={"apikey":SB_KEY,"Authorization":"Bearer "+token};
     if(opts.body!==undefined)headers["Content-Type"]="application/json";
     if(opts.prefer)headers["Prefer"]=opts.prefer;
     return fetch(API+path,{
@@ -4768,6 +4890,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     });
   }
   function flushOutbox(){
+    if(!authUser)return Promise.resolve(false);
     if(flushing)return Promise.resolve(false);
     var next=null;
     for(var i=0;i<messages.length;i++)
@@ -4795,26 +4918,48 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     });
   }
 
-  /* ----- name chips ----- */
+  /* ----- who am I: login state in the chat card ----- */
   function renderWho(){
+    var label=$("gcWhoLabel");
     whoEl.innerHTML="";
-    MEMBERS.forEach(function(m){
-      var b=document.createElement("button");
-      b.type="button";b.className="gc-chip";
-      b.setAttribute("aria-pressed",m.name===myName?"true":"false");
-      var av=document.createElement("span");
-      av.className="gc-av";av.style.background=m.color;
-      av.textContent=m.name.charAt(0);av.setAttribute("aria-hidden","true");
-      b.appendChild(av);
-      b.appendChild(document.createTextNode(m.name+(m.tag?" · "+m.tag:"")));
-      b.addEventListener("click",function(){
-        myName=m.name;save(KEY_NAME,myName);
-        renderWho();renderList(false);
-        setStatus(t("You are writing as "+myName+".","እርስዎ እንደ "+myName+" ይጽፋሉ።"));
-        input.focus();
-      });
-      whoEl.appendChild(b);
-    });
+    if(!authUser){
+      if(label)label.textContent=t("Log in to send messages:","መልእክት ለመላክ ይግቡ:");
+      var row=document.createElement("div");row.className="gc-login-row";
+      var loginBtn=document.createElement("button");
+      loginBtn.type="button";loginBtn.className="btn primary";
+      loginBtn.textContent=t("Log in","ግባ");
+      loginBtn.addEventListener("click",function(){openAuth("login");});
+      row.appendChild(loginBtn);
+      whoEl.appendChild(row);
+      return;
+    }
+    if(!myName){
+      if(label)label.textContent=t(
+        "Your account has no Group 1 name yet — ask the leader (Edl).",
+        "መለያዎ የቡድን 1 ስም የለውም — መሪውን (Edl) ይጠይቁ።");
+      var crow=document.createElement("div");crow.className="gc-login-row";
+      var outBtn0=document.createElement("button");
+      outBtn0.type="button";outBtn0.className="btn";
+      outBtn0.textContent=t("Log out","ውጣ");
+      outBtn0.addEventListener("click",function(){logout();});
+      crow.appendChild(outBtn0);whoEl.appendChild(crow);
+      return;
+    }
+    if(label)label.textContent=t("You are writing as:","እንደዚህ ይጽፋሉ:");
+    var mem=member(myName);
+    var chip=document.createElement("span");
+    chip.className="gc-chip as-label";chip.setAttribute("aria-pressed","true");
+    var av=document.createElement("span");
+    av.className="gc-av";av.style.background=mem.color;
+    av.textContent=myName.charAt(0);av.setAttribute("aria-hidden","true");
+    chip.appendChild(av);
+    chip.appendChild(document.createTextNode(myName+(mem.tag?" · "+mem.tag:"")));
+    whoEl.appendChild(chip);
+    var outBtn=document.createElement("button");
+    outBtn.type="button";outBtn.className="gc-chip";
+    outBtn.textContent=t("Log out","ውጣ");
+    outBtn.addEventListener("click",function(){logout();});
+    whoEl.appendChild(outBtn);
   }
 
   /* ----- message list ----- */
@@ -4841,7 +4986,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       b.textContent=t("No messages yet","እስካሁን መልእክት የለም");
       empty.appendChild(b);
       empty.appendChild(document.createTextNode(
-        t("Choose your name above, write the first message below, and tap Send. Everyone with this link will see it. Tap Reply on a message to answer it.",
+        t("Log in above, write the first message below, and tap Send. Everyone with this link will see it. Tap Reply on a message to answer it.",
           "ከላይ ስምዎን ይምረጡ፣ ከታች የመጀመሪያውን መልእክት ይጻፉ፣ «ላክ» ይንኩ። ይህን አገናኝ ያለው ሁሉ ያየዋል። ለመመለስ «መልስ» ይንኩ።")));
       listEl.appendChild(empty);
       return;
@@ -4948,6 +5093,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     return out;
   }
   function toggleReact(m,emoji){
+    if(!requireLogin())return;
     if(m.pending||m.local){
       m.reactions=toggled(m.reactions,emoji);
       persist();renderList(false);
@@ -4997,6 +5143,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
 
   /* ----- reply ----- */
   function startReply(m){
+    if(!requireLogin())return;
     replying={id:m.id,author:m.author,text:m.text};
     replyText.innerHTML="";
     var b=document.createElement("b");
@@ -5016,7 +5163,18 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   form.addEventListener("submit",function(e){
     e.preventDefault();
     var text=input.value.trim();
+    if(!requireLogin())return;
     if(!text){input.focus();return;}
+    ensureFreshSession().then(function(ok){
+      if(!ok){
+        setStatus(t("Your login expired — log in again to send. Your message is still here.",
+                    "ግባትዎ አልቋል — ለመላክ እንደገና ይግቡ። መልእክትዎ እዚህ አለ።"));
+        openAuth("login");return;
+      }
+      doSend(text);
+    });
+  });
+  function doSend(text){
     var msg={
       id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
       author:myName,text:text.slice(0,1000),ts:Date.now(),
@@ -5038,7 +5196,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       fetchRemote();
     });
     input.focus();
-  });
+  }
   input.addEventListener("keydown",function(e){
     if(e.key==="Enter"&&!e.shiftKey){
       e.preventDefault();
@@ -5130,10 +5288,324 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
 
   /* re-render dynamic labels when Amharic/English toggles */
   new MutationObserver(function(){
-    updateNote();renderWho();renderList(false);resetClear();
+    updateNote();renderAuthUI();resetClear();
   }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
-  renderWho();updateNote();renderList(false);
+
+  /* ============================================================
+     LOGIN — Supabase Auth with USERNAME + password.
+     Members only ever see a username. Inside, each username maps
+     to username@group1.nexusvoidlab.eu.org for Supabase Auth:
+       edl      -> Edl (leader)      lastvoid -> Last void | K
+       hamza    -> Hamza             abreham  -> ABREHAM
+       abna     -> Abna              meli     -> meli
+       yosa16   -> yosa 16
+     Accounts are created by the admin — there is no sign-up here.
+     Log in:  POST /auth/v1/token?grant_type=password
+     Refresh: POST /auth/v1/token?grant_type=refresh_token
+     Log out: POST /auth/v1/logout
+     The session is saved in localStorage on this phone, so the
+     person stays logged in. Reading the chat needs no login;
+     sending, replying and reacting do. Forgot password: ask the
+     leader (Edl) — no email is shown anywhere.
+     ============================================================ */
+  var AUTH=SB_URL+"/auth/v1";
+  var USER_DOMAIN="@group1.nexusvoidlab.eu.org";
+  var USERNAME_NAMES={
+    "edl":"Edl","lastvoid":"Last void | K","hamza":"Hamza",
+    "abreham":"ABREHAM","abna":"Abna","meli":"meli","yosa16":"yosa 16"
+  };
+  var authOverlay=$("authOverlay"),authBtn=$("authBtn");
+
+  function usernameOf(user){
+    var email=(user&&user.email)||"";
+    var at=email.indexOf("@");
+    return at>0?email.slice(0,at).toLowerCase():"";
+  }
+  function displayNameOf(user){
+    var fromUsername=USERNAME_NAMES[usernameOf(user)];
+    if(fromUsername)return fromUsername;
+    var meta=(user&&user.user_metadata)||{};
+    return validMemberName(meta.member_name);
+  }
+
+  function authFetch(path,opts){
+    opts=opts||{};
+    var headers={"apikey":SB_KEY,"Content-Type":"application/json",
+                 "Authorization":"Bearer "+(opts.token||SB_KEY)};
+    return fetch(AUTH+path,{
+      method:opts.method||"POST",headers:headers,
+      body:opts.body!==undefined?JSON.stringify(opts.body):undefined
+    }).then(function(res){
+      return res.text().then(function(txt){
+        var data=null;
+        try{data=txt?JSON.parse(txt):null;}catch(e){data=null;}
+        if(!res.ok){
+          var raw=(data&&(data.msg||data.message||data.error_description||
+                         data.error))||("HTTP "+res.status);
+          var err=new Error(friendlyAuthError(String(raw)));
+          err.status=res.status;err.raw=String(raw);
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+  function friendlyAuthError(raw){
+    var r=raw.toLowerCase();
+    if(r.indexOf("invalid login credentials")>=0)
+      return "Username or password is wrong. Check them and try again.";
+    if(r.indexOf("email not confirmed")>=0)
+      return "Your account is not ready yet — ask the leader (Edl).";
+    if(r.indexOf("rate limit")>=0||r.indexOf("too many")>=0)
+      return "Too many tries. Wait a minute, then try again.";
+    return "Could not log in. Check your connection and try again.";
+  }
+
+  /* ----- session storage ----- */
+  function saveSession(data){
+    if(!data||!data.access_token)return false;
+    authSession={
+      access_token:data.access_token,
+      refresh_token:data.refresh_token||null,
+      expires_at:data.expires_at||
+        Math.floor(Date.now()/1000)+(data.expires_in||3600),
+      user:data.user||authUser||null
+    };
+    authUser=authSession.user;
+    save(KEY_SESSION,JSON.stringify(authSession));
+    applyMyName();
+    scheduleRefresh();
+    return true;
+  }
+  function loadSession(){
+    try{
+      var raw=load(KEY_SESSION,null);
+      if(!raw)return;
+      var data=JSON.parse(raw);
+      if(data&&data.access_token&&data.user){
+        authSession=data;authUser=data.user;applyMyName();
+      }
+    }catch(e){authSession=null;authUser=null;}
+  }
+  function clearSession(){
+    authSession=null;authUser=null;myName=null;
+    try{localStorage.removeItem(KEY_SESSION);}catch(e){}
+    clearTimeout(refreshTimer);
+  }
+  function applyMyName(){
+    myName=authUser?displayNameOf(authUser):null;
+    if(myName)save(KEY_NAME,myName);
+  }
+  function sessionExpiredSoon(){
+    return !authSession||!authSession.expires_at||
+           authSession.expires_at*1000<Date.now()+60000;
+  }
+  function scheduleRefresh(){
+    clearTimeout(refreshTimer);
+    if(!authSession||!authSession.expires_at)return;
+    var wait=authSession.expires_at*1000-Date.now()-60000;
+    if(wait<5000)wait=5000;
+    if(wait>2147483647)wait=2147483647;
+    refreshTimer=setTimeout(function(){ensureFreshSession();},wait);
+  }
+  function refreshSession(){
+    if(!authSession||!authSession.refresh_token)
+      return Promise.resolve(false);
+    return authFetch("/token?grant_type=refresh_token",
+                     {body:{refresh_token:authSession.refresh_token}})
+      .then(function(data){return saveSession(data);})
+      .catch(function(err){
+        /* Only a real "no" from the server ends the login;
+           a network failure keeps the saved session. */
+        if(err.status===400||err.status===401||err.status===403){
+          clearSession();renderAuthUI();
+        }
+        return false;
+      });
+  }
+  function ensureFreshSession(){
+    if(!authUser)return Promise.resolve(false);
+    if(!sessionExpiredSoon())return Promise.resolve(true);
+    return refreshSession().then(function(ok){
+      renderAuthUI();
+      return ok||(!!authUser&&!sessionExpiredSoon());
+    });
+  }
+
+  /* ----- gate: sending / replying / reacting need a login ----- */
+  function requireLogin(){
+    if(authUser&&myName)return true;
+    if(authUser&&!myName){
+      setStatus(t("Your account has no Group 1 name yet — ask the leader (Edl).",
+                  "መለያዎ የቡድን 1 ስም የለውም — መሪውን (Edl) ይጠይቁ።"));
+      openAuth("account");
+    }else{
+      setStatus(t("Log in first to send, reply and react. Reading is free for everyone.",
+                  "ለመላክ፣ ለመመለስ እና ምላሽ ለመስጠት መጀመሪያ ይግቡ።"));
+      openAuth("login");
+    }
+    return false;
+  }
+
+  /* ----- header button + chat card reflect the login ----- */
+  function renderAuthUI(){
+    if(authBtn){
+      authBtn.innerHTML="";
+      if(authUser){
+        var name=myName||usernameOf(authUser)||"Account";
+        var av=document.createElement("span");
+        av.className="auth-av";av.setAttribute("aria-hidden","true");
+        av.style.background=member(name).color;
+        av.textContent=name.charAt(0).toUpperCase();
+        var label=document.createElement("span");
+        label.className="auth-btn-name";label.textContent=name;
+        authBtn.appendChild(av);authBtn.appendChild(label);
+        authBtn.setAttribute("aria-label","Your account: "+name);
+      }else{
+        var text=document.createElement("span");
+        text.className="auth-btn-name";text.textContent=t("Log in","ግባ");
+        authBtn.appendChild(text);
+        authBtn.setAttribute("aria-label","Log in");
+      }
+    }
+    renderWho();renderList(false);
+  }
+
+  /* ----- the modal: login, or your account + log out ----- */
+  function authMsg(text,kind){
+    var el=$("authMsg");
+    el.textContent=text||"";
+    el.className="auth-msg"+(kind?" "+kind:"");
+    el.hidden=!text;
+  }
+  function setAuthMode(mode){
+    authMode=mode;
+    var account=mode==="account";
+    $("authTitle").textContent=account?"Your account":"Log in";
+    $("authSub").textContent=account
+      ? "You are logged in. Your name shows on every message you send."
+      : "Log in with your Group 1 username to send messages. Everyone can read the chat without logging in.";
+    $("authAccount").hidden=!account;
+    $("authUserWrap").hidden=account;
+    $("authPassWrap").hidden=account;
+    $("authSubmit").hidden=account;
+    $("authForgotNote").hidden=account;
+    $("authLogout").hidden=!account;
+    if(account&&authUser){
+      var name=myName||"No Group 1 name yet";
+      $("authAccountAv").textContent=name.charAt(0).toUpperCase();
+      $("authAccountAv").style.background=member(name).color;
+      $("authAccountName").textContent=name;
+      var uname=usernameOf(authUser);
+      $("authAccountEmail").textContent=uname?"Username: "+uname:"";
+    }
+  }
+  function openAuth(mode){
+    if(!authOverlay)return;
+    authMsg("");
+    $("authPassword").value="";
+    setAuthMode(mode||(authUser?"account":"login"));
+    authOverlay.hidden=false;
+    if(authMode==="login")
+      setTimeout(function(){$("authUsername").focus();},60);
+  }
+  function closeAuth(){
+    if(authOverlay)authOverlay.hidden=true;
+    $("authPassword").value="";
+  }
+  function afterLogin(){
+    renderAuthUI();
+    if(!myName){
+      openAuth("account");
+      authMsg("Your account has no Group 1 name yet — ask the leader (Edl).","err");
+      return;
+    }
+    closeAuth();
+    setStatus(t("✓ Logged in as "+myName+" — you can send, reply and react now.",
+                "✓ እንደ "+myName+" ገብተዋል።"));
+    flushOutbox();fetchRemote();
+    if(document.documentElement.getAttribute("data-page")==="chat")
+      input.focus();
+  }
+  function logout(){
+    var token=authSession&&authSession.access_token;
+    clearSession();closeAuth();renderAuthUI();
+    setStatus(t("Logged out. You can still read the chat — log in to write.",
+                "ወጥተዋል። ቻቱን ማንበብ ይችላሉ።"));
+    if(token)authFetch("/logout",{token:token}).catch(function(){});
+  }
+  function authBusy(busy){
+    var submit=$("authSubmit");
+    submit.disabled=busy;
+    submit.textContent=busy?"Logging in…":"Log in";
+  }
+
+  if(authOverlay){
+    $("authClose").addEventListener("click",closeAuth);
+    authOverlay.addEventListener("click",function(e){
+      if(e.target===authOverlay)closeAuth();
+    });
+    document.addEventListener("keydown",function(e){
+      if(e.key==="Escape"&&!authOverlay.hidden)closeAuth();
+    });
+    if(authBtn)authBtn.addEventListener("click",function(){
+      openAuth(authUser?"account":"login");
+    });
+    $("authLogout").addEventListener("click",logout);
+    $("authForm").addEventListener("submit",function(e){
+      e.preventDefault();
+      if(authMode!=="login")return;
+      var username=$("authUsername").value.trim().toLowerCase();
+      var password=$("authPassword").value;
+      if(!USERNAME_NAMES[username]){
+        authMsg("Username not found. Use your Group 1 username: edl, lastvoid, hamza, abreham, abna, meli or yosa16.","err");
+        $("authUsername").focus();return;
+      }
+      if(!password){
+        authMsg("Write your password.","err");
+        $("authPassword").focus();return;
+      }
+      authBusy(true);
+      authFetch("/token?grant_type=password",
+                {body:{email:username+USER_DOMAIN,password:password}})
+        .then(function(data){
+          authBusy(false);
+          if(saveSession(data))afterLogin();
+          else authMsg("Login did not finish. Try again.","err");
+        })
+        .catch(function(err){
+          authBusy(false);
+          authMsg(err.message,"err");
+        });
+    });
+  }
+
+  /* ----- start: saved session + validation ----- */
+  function initAuth(){
+    loadSession();
+    renderAuthUI();
+    if(!authUser)return;
+    scheduleRefresh();
+    if(sessionExpiredSoon()){
+      refreshSession().then(function(){renderAuthUI();});
+    }else{
+      /* Check the saved login is still good. */
+      authFetch("/user",{method:"GET",token:authSession.access_token})
+        .then(function(user){
+          if(user&&user.id){
+            authUser=user;authSession.user=user;
+            save(KEY_SESSION,JSON.stringify(authSession));
+            applyMyName();renderAuthUI();
+          }
+        })
+        .catch(function(err){
+          if(err.status===401)refreshSession().then(function(){renderAuthUI();});
+        });
+    }
+  }
+
+  updateNote();initAuth();
 
   /* Shared chat: load now, then check for new messages every
      3 seconds (paused while the tab is hidden). */
