@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Group 1 — 4-floor building AutoCAD group assignment hub: axis grid, layers, floors, decisions and calculators.">
+<link rel="icon" href="data:,">
+<title>Group Assignment Hub — Group 1</title>
+<style>
+  :root{
+    --paper:#f7f5ee; --paper2:#fffdf7; --ink:#17324f; --ink2:#41607f; --muted:#6b7f93;
+    --blue:#1d6fb8; --blue-d:#14548e; --sky:#e3eef7; --sky2:#eef4fa;
+    --red:#c8452c; --green:#2e7d4f; --amber:#b7791f; --line:#c9d6e2; --line2:#dde6ee;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(23,50,79,.06),0 8px 24px -18px rgba(23,50,79,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px; line-height:1.55;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(rgba(29,111,184,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(29,111,184,.055) 1px,transparent 1px),
+      linear-gradient(rgba(29,111,184,.09) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(29,111,184,.09) 1px,transparent 1px);
+    background-size:24px 24px,24px 24px,120px 120px,120px 120px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  a{color:var(--blue-d)}
+  button,input,select{font:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid rgba(29,111,184,.45);outline-offset:2px}
+
+  /* ---------- header ---------- */
+  header.hero{
+    background:linear-gradient(160deg,#123c63 0%,#1d6fb8 78%);
+    color:#fff; position:relative; overflow:hidden;
+  }
+  header.hero::after{ /* faint blueprint grid */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);
+    background-size:28px 28px;
+  }
+  .hero-in{max-width:1040px;margin:0 auto;padding:34px 20px 30px;position:relative;z-index:1}
+  .brand{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#bcd9f2;font-weight:700;margin:0 0 10px}
+  h1{margin:0;font-size:clamp(1.9rem,6vw,3rem);line-height:1.12;letter-spacing:-.01em}
+  .subtitle{margin:10px 0 0;font-size:clamp(1rem,3vw,1.15rem);color:#dcebf7;max-width:42rem}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:10px 14px;min-width:118px}
+  .stat b{display:block;font-size:1.18rem;line-height:1.2}
+  .stat span{font-size:.8rem;color:#cfe4f4}
+
+  /* ---------- nav ---------- */
+  nav.toc{
+    position:sticky;top:0;z-index:20;background:rgba(247,245,238,.94);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+  }
+  .toc-in{max-width:1040px;margin:0 auto;padding:8px 12px;display:flex;gap:6px;flex-wrap:wrap}
+  .toc a{
+    text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem;
+    padding:9px 12px;border-radius:999px;border:1px solid transparent;min-height:40px;display:inline-flex;align-items:center;
+  }
+  .toc a:hover{background:var(--sky);border-color:var(--line)}
+
+  main{max-width:1040px;margin:0 auto;padding:26px 16px 10px}
+  section{margin:0 0 34px;scroll-margin-top:72px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  h2{margin:0;font-size:clamp(1.35rem,4vw,1.7rem);letter-spacing:-.01em}
+  .sec-no{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--blue);font-weight:700;font-size:.95rem;
+    border:1.5px solid var(--blue);border-radius:8px;padding:1px 8px;background:var(--paper2)}
+  .lede{color:var(--ink2);margin:4px 0 16px;max-width:46rem}
+  .card{background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .grid2{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+
+  /* members */
+  .members{display:flex;flex-wrap:wrap;gap:10px}
+  .member{display:flex;align-items:center;gap:10px;background:var(--paper2);border:1px solid var(--line);
+    border-radius:999px;padding:7px 16px 7px 7px;box-shadow:var(--shadow);font-weight:600}
+  .avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.95rem;flex:none}
+  .owner-tag{font-size:.72rem;font-weight:700;color:var(--blue-d);background:var(--sky);border-radius:999px;padding:2px 8px}
+
+  /* axis */
+  .axis-wrap{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:860px){.axis-wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+  .axis-fig{margin:0;background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 10px 8px}
+  .axis-fig svg{width:100%;height:auto;display:block}
+  .axis-fig figcaption{color:var(--muted);font-size:.86rem;padding:6px 8px 8px;text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:.94rem}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top}
+  th{color:var(--ink2);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .total-row td{font-weight:700;background:var(--sky2)}
+  .fact{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;border-bottom:1px dashed var(--line)}
+  .fact:last-child{border-bottom:none}
+  .fact span{color:var(--ink2)} .fact b{text-align:right;font-variant-numeric:tabular-nums}
+
+  /* layers */
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+  .search{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff;color:var(--ink)}
+  .seg{display:flex;background:var(--sky2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+  .seg button{border:none;background:transparent;border-radius:999px;padding:9px 16px;min-height:40px;font-weight:600;color:var(--ink2)}
+  .seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+  .layer-count{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+  .layer-list{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:760px){.layer-list{grid-template-columns:1fr 1fr}}
+  .layer{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+  .layer-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .swatch{width:22px;height:22px;border-radius:6px;border:1.5px solid rgba(23,50,79,.35);flex:none}
+  .layer-name{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:1rem;letter-spacing:.01em}
+  .tag{margin-left:auto;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+  .tag.shared{background:#e2f0e7;color:var(--green)}
+  .tag.personal{background:#f7ecd4;color:var(--amber)}
+  .layer-meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:9px;color:var(--ink2);font-size:.88rem}
+  .layer-meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .layer-use{margin:8px 0 0;color:var(--ink2);font-size:.94rem}
+  .empty{color:var(--muted);padding:22px;text-align:center;border:1px dashed var(--line);border-radius:12px;background:var(--paper2)}
+  .note{margin-top:14px;background:var(--sky2);border:1px solid var(--line);border-radius:12px;padding:13px 16px;color:var(--ink2);font-size:.95rem}
+  .note b{color:var(--ink)}
+
+  /* notes / floors */
+  .note-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.note-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.note-grid{grid-template-columns:1fr 1fr 1fr}}
+  .note-card{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:15px 16px;box-shadow:var(--shadow)}
+  .note-card h3{margin:0 0 5px;font-size:1.02rem}
+  .note-card p{margin:0;color:var(--ink2);font-size:.94rem}
+  .floors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(min-width:760px){.floors{grid-template-columns:repeat(4,1fr)}}
+  .floor{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);text-align:center}
+  .floor .fnum{font-size:1.7rem;font-weight:800;color:var(--blue);line-height:1}
+  .floor h3{margin:6px 0 2px;font-size:1rem}
+  .floor p{margin:0;color:var(--muted);font-size:.88rem}
+  .status{display:inline-block;margin-top:10px;font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    background:#eef1f4;color:var(--ink2);border-radius:999px;padding:4px 11px}
+
+  /* checklists */
+  .check-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+  .progress{flex:1 1 180px;height:10px;background:var(--sky);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .progress i{display:block;height:100%;width:0;background:var(--green);border-radius:999px;transition:width .3s ease}
+  .progress-label{font-weight:700;font-variant-numeric:tabular-nums}
+  ul.check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:9px}
+  @media(min-width:760px){ul.check{grid-template-columns:1fr 1fr}}
+  ul.check label{display:flex;gap:12px;align-items:flex-start;background:var(--paper2);border:1px solid var(--line);
+    border-radius:12px;padding:13px 15px;cursor:pointer;box-shadow:var(--shadow);min-height:48px}
+  ul.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--green);flex:none;cursor:pointer}
+  ul.check .t{font-weight:600}
+  ul.check .d{display:block;color:var(--muted);font-size:.88rem;font-weight:400}
+  ul.check label.done .t{text-decoration:line-through;color:var(--muted)}
+  .next-step{margin-top:14px;background:#fdf3e3;border:1px solid #ecd9ae;border-radius:12px;padding:14px 16px;color:#6d5312}
+  .next-step b{color:#54400c}
+
+  /* calculators */
+  .calc-grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:760px){.calc-grid{grid-template-columns:1fr 1fr}}
+  .calc h3{margin:0 0 4px;font-size:1.08rem}
+  .calc .hint{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:5px;color:var(--ink2)}
+  .field input,.field select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:#fff;color:var(--ink)}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .result{background:var(--sky2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.97rem}
+  .result b{font-variant-numeric:tabular-nums}
+  .result .big{font-size:1.25rem;color:var(--blue-d)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--blue);background:#fff;color:var(--blue-d);
+    font-weight:700;border-radius:10px;padding:10px 16px;min-height:44px;margin-bottom:12px}
+  .btn:hover{background:var(--sky)}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-d)}
+
+  footer{border-top:1px solid var(--line);margin-top:10px;background:rgba(255,253,247,.7)}
+  .foot-in{max-width:1040px;margin:0 auto;padding:26px 20px 34px;color:var(--ink2);font-size:.94rem}
+  .foot-in p{margin:0 0 8px}
+  .foot-brand{font-weight:800;color:var(--ink)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress i{transition:none}}
+  @media print{
+    nav.toc,.controls,.btn{display:none}
+    body{background:#fff}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <p class="brand">Nexus Void Lab</p>
+    <h1>Group Assignment Hub — Group 1</h1>
+    <p class="subtitle">4-floor building, AutoCAD group assignment. One page for the whole group: the axis grid, the layer standard, the floors, the decisions still to make, and drafting calculators.</p>
+    <div class="stats">
+      <div class="stat"><b>20.12 × 23.02 m</b><span>building footprint</span></div>
+      <div class="stat"><b>463.16 m²</b><span>per floor</span></div>
+      <div class="stat"><b>1,852.65 m²</b><span>4 floors total</span></div>
+      <div class="stat"><b>7 members</b><span>Group 1</span></div>
+      <div class="stat"><b>25 layers</b><span>in the AutoCAD file</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Page sections">
+  <div class="toc-in">
+    <a href="#members">Members</a>
+    <a href="#axis">Axis grid</a>
+    <a href="#layers">Layers</a>
+    <a href="#notes">Building notes</a>
+    <a href="#floors">Floors</a>
+    <a href="#decisions">Decisions</a>
+    <a href="#tasks">Tasks</a>
+    <a href="#calculators">Calculators</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- Members -->
+  <section id="members">
+    <div class="sec-head"><span class="sec-no">01</span><h2>Group 1 members</h2></div>
+    <p class="lede">Seven members. Edl is the group owner.</p>
+    <div class="members" id="memberList"></div>
+  </section>
+
+  <!-- Axis -->
+  <section id="axis">
+    <div class="sec-head"><span class="sec-no">02</span><h2>Axis grid</h2></div>
+    <p class="lede">Drawn to proportion from the group’s measurements, in centimetres. Across: four bays of 503 cm. Down: 600 + 200 + 702 + 200 + 600 cm. Everyone draws on this same grid.</p>
+    <div class="axis-wrap">
+      <figure class="axis-fig">
+        <div id="axisSvg" role="img" aria-label="Axis grid diagram: horizontal spacings 503, 503, 503, 503 centimetres totalling 2012; vertical spacings 600, 200, 702, 200, 600 totalling 2302 centimetres."></div>
+        <figcaption>Axis grid to proportion · dimensions in cm · red = overall size</figcaption>
+      </figure>
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <h3 style="margin:0 0 8px">Cumulative distances</h3>
+          <table>
+            <thead><tr><th>Axis</th><th class="num">From start (cm)</th><th class="num">From start (m)</th></tr></thead>
+            <tbody id="cumBody"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="fact"><span>Width (1 → 5)</span><b>2012 cm = 20.12 m</b></div>
+          <div class="fact"><span>Depth (A → F)</span><b>2302 cm = 23.02 m</b></div>
+          <div class="fact"><span>Footprint per floor</span><b>463.16 m²</b></div>
+          <div class="fact"><span>4 floors total</span><b>1,852.65 m²</b></div>
+          <div class="fact"><span>Bay width</span><b>503 cm = 5.03 m</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layers -->
+  <section id="layers">
+    <div class="sec-head"><span class="sec-no">03</span><h2>AutoCAD layer standard</h2></div>
+    <p class="lede">The same layers for everyone, so the drawings match when the group puts them together. <b>Shared</b> = every member uses it. <b>Personal</b> = only one member’s drawing needs it. There are 25 layers in the file in total.</p>
+    <div class="controls">
+      <input class="search" id="layerSearch" type="search" placeholder="Search layers — try “wall”, “hatch”, “glass”…" aria-label="Search layers">
+      <div class="seg" role="group" aria-label="Filter layers">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="shared" aria-pressed="false">Shared</button>
+        <button type="button" data-filter="personal" aria-pressed="false">Personal</button>
+      </div>
+    </div>
+    <p class="layer-count" id="layerCount" aria-live="polite"></p>
+    <div class="layer-list" id="layerList"></div>
+    <div class="note"><b>How to use this:</b> before you draw, check the layer name, colour and lineweight here. If your drawing needs a layer that is not on this list, tell the group first — do not invent a new one alone. The group compares and fixes layers together at the next meeting.</div>
+  </section>
+
+  <!-- Building notes -->
+  <section id="notes">
+    <div class="sec-head"><span class="sec-no">04</span><h2>Building notes</h2></div>
+    <p class="lede">What the group knows about the building so far.</p>
+    <div class="note-grid">
+      <div class="note-card"><h3>Dean’s office + secretary</h3><p>The entrance from the dean’s office to the secretary is divided by a glass partition. The glass is blurred, not normal — that is why it is <span class="mono">GLASS FROSTED</span>.</p></div>
+      <div class="note-card"><h3>Garden</h3><p>Short, low-level glass screens around the garden place (<span class="mono">GLASS SCREEN</span>), with grass hatch (<span class="mono">HATCH GRASS</span>). Keep both separate from normal glass and floor hatch.</p></div>
+      <div class="note-card"><h3>Studio</h3><p>The studio’s inner material is wood, so its wall is different from a normal wall: <span class="mono">WALL ACOUSTIC</span>. It does not mean soundproofing — it is the wood material.</p></div>
+      <div class="note-card"><h3>Balcony</h3><p>The balcony gets its own layer, and the railing you lean on is the parapet: <span class="mono">WALL PARAPET</span>.</p></div>
+      <div class="note-card"><h3>Toilets</h3><p>Toilet floor material is not the same as normal rooms, so it is separated as <span class="mono">HATCH TOILET</span>. Yosa’s toilet may have high windows — those may need hidden lines.</p></div>
+      <div class="note-card"><h3>Store near the stair</h3><p>Going up the stair there is a store (or unknown room) divided by a steel partition: <span class="mono">WALL STEEL</span>. It may be personal to one drawing.</p></div>
+      <div class="note-card"><h3>Windows</h3><p>As far as the group knows, ground, first and second floors have no special windows — all the same, on the <span class="mono">WINDOW</span> layer.</p></div>
+      <div class="note-card"><h3>Doors</h3><p>Doors use different materials, so they must be separated: there are four door types, each on its own layer. The four materials are still to be confirmed.</p></div>
+      <div class="note-card"><h3>Partitions — wood or masonry?</h3><p>Take photos and remember which partitions are wood and which are masonry (block/brick). Wood partitions go on <span class="mono">WALL WOOD</span>; do not mix them with normal walls.</p></div>
+    </div>
+  </section>
+
+  <!-- Floors -->
+  <section id="floors">
+    <div class="sec-head"><span class="sec-no">05</span><h2>Floors</h2></div>
+    <p class="lede">Four floors, same footprint. Details are not discussed yet, and who draws which floor is still to be decided.</p>
+    <div class="floors">
+      <div class="floor"><div class="fnum">1</div><h3>Floor 1</h3><p>Ground floor</p><span class="status">Not started</span></div>
+      <div class="floor"><div class="fnum">2</div><h3>Floor 2</h3><p>First floor</p><span class="status">Not started</span></div>
+      <div class="floor"><div class="fnum">3</div><h3>Floor 3</h3><p>Second floor</p><span class="status">Not started</span></div>
+      <div class="floor"><div class="fnum">4</div><h3>Floor 4</h3><p>Third floor</p><span class="status">Not started</span></div>
+    </div>
+  </section>
+
+  <!-- Decisions -->
+  <section id="decisions">
+    <div class="sec-head"><span class="sec-no">06</span><h2>Decisions to discuss</h2></div>
+    <p class="lede">Nothing here is decided yet. Tick each one off during the group discussion (ticks stay on this device only).</p>
+    <div class="check-head">
+      <div class="progress" aria-hidden="true"><i id="decisionBar"></i></div>
+      <span class="progress-label" id="decisionLabel">0 of 12 decided</span>
+    </div>
+    <ul class="check" id="decisionList"></ul>
+    <div class="next-step"><b>Next step:</b> the group meets <b>Monday or Tuesday</b> to compare drawings and fix the layers together. Bring your layer list and your photos of the partitions.</div>
+  </section>
+
+  <!-- Tasks -->
+  <section id="tasks">
+    <div class="sec-head"><span class="sec-no">07</span><h2>Starter tasks</h2></div>
+    <p class="lede">The order of work for each floor plan. Divide these between the 7 members.</p>
+    <div class="check-head">
+      <div class="progress" aria-hidden="true"><i id="taskBar"></i></div>
+      <span class="progress-label" id="taskLabel">0 of 8 done</span>
+    </div>
+    <ul class="check" id="taskList"></ul>
+    <p style="margin:16px 0 0">
+      <button class="btn primary" type="button" id="copySummary">Copy group plan summary</button>
+      <span id="copyMsg" role="status" style="color:var(--green);font-weight:600"></span>
+    </p>
+    <p class="lede" style="margin-top:4px">Paste it into the group chat so everyone has the same plan.</p>
+  </section>
+
+  <!-- Calculators -->
+  <section id="calculators">
+    <div class="sec-head"><span class="sec-no">08</span><h2>Drafting calculators</h2></div>
+    <p class="lede">Quick helpers for the drawing work. Type a number — the answer updates as you type.</p>
+    <div class="calc-grid">
+
+      <div class="card calc">
+        <h3>Scale converter</h3>
+        <p class="hint">Real size ↔ size on paper.</p>
+        <div class="field-row">
+          <div class="field"><label for="scaleReal">Real length (m)</label><input id="scaleReal" type="number" inputmode="decimal" step="any" value="5.03"></div>
+          <div class="field"><label for="scaleSel">Scale</label>
+            <select id="scaleSel">
+              <option value="20">1:20</option><option value="25">1:25</option>
+              <option value="50" selected>1:50</option><option value="75">1:75</option>
+              <option value="100">1:100</option><option value="200">1:200</option>
+              <option value="500">1:500</option>
+            </select></div>
+        </div>
+        <div class="result" id="scaleOut" aria-live="polite"></div>
+        <div class="field" style="margin-top:12px"><label for="scalePaper">Or: length on paper (mm) → real size</label>
+          <input id="scalePaper" type="number" inputmode="decimal" step="any" value="100.6"></div>
+        <div class="result" id="scaleOut2" aria-live="polite"></div>
+      </div>
+
+      <div class="card calc">
+        <h3>Area calculator</h3>
+        <p class="hint">Length × width × floors.</p>
+        <button class="btn" type="button" id="areaPreset">Use building footprint (20.12 × 23.02 m, 4 floors)</button>
+        <div class="field-row">
+          <div class="field"><label for="areaL">Length (m)</label><input id="areaL" type="number" inputmode="decimal" step="any" value="20.12"></div>
+          <div class="field"><label for="areaW">Width (m)</label><input id="areaW" type="number" inputmode="decimal" step="any" value="23.02"></div>
+        </div>
+        <div class="field"><label for="areaF">Number of floors</label><input id="areaF" type="number" inputmode="numeric" step="1" min="1" value="4"></div>
+        <div class="result" id="areaOut" aria-live="polite"></div>
+      </div>
+
+      <div class="card calc">
+        <h3>Unit converter</h3>
+        <p class="hint">Centimetres, metres and millimetres — the axis numbers are in cm.</p>
+        <div class="field-row">
+          <div class="field"><label for="unitVal">Value</label><input id="unitVal" type="number" inputmode="decimal" step="any" value="503"></div>
+          <div class="field"><label for="unitFrom">From</label>
+            <select id="unitFrom"><option value="mm">mm</option><option value="cm" selected>cm</option><option value="m">m</option></select></div>
+        </div>
+        <div class="result" id="unitOut" aria-live="polite"></div>
+      </div>
+
+      <div class="card calc">
+        <h3>Stair helper</h3>
+        <p class="hint">Comfort rule: 2 × riser + tread ≈ 63 cm. Riser 15–18 cm, tread 25–30 cm feels right.</p>
+        <div class="field-row">
+          <div class="field"><label for="stairH">Floor height (m)</label><input id="stairH" type="number" inputmode="decimal" step="any" value="3.2"></div>
+          <div class="field"><label for="stairR">Target riser (cm)</label><input id="stairR" type="number" inputmode="decimal" step="any" value="17"></div>
+        </div>
+        <div class="result" id="stairOut" aria-live="polite"></div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <p class="foot-brand">Made with Nexus Void Lab</p>
+    <p>This page is a snapshot for sharing. The live, editable hub — with assignments and progress — is with the group leader. If something here changes, ask for an updated page.</p>
+    <p>Group 1 · 4-floor building · 20.12 m × 23.02 m · 463.16 m² per floor</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){return document.getElementById(id);}
+  function fmt(n,d){return n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+
+  /* ---------- members ---------- */
+  var members=[
+    {name:"Last void | K",color:"#1d6fb8"},
+    {name:"Hamza",color:"#2e9db8"},
+    {name:"ABREHAM",color:"#14548e"},
+    {name:"Abna",color:"#7a5fb5"},
+    {name:"Edl",color:"#c8452c",owner:true},
+    {name:"yosa 16",color:"#2e7d4f"},
+    {name:"meli",color:"#c2557a"}
+  ];
+  $("memberList").innerHTML=members.map(function(m){
+    return '<span class="member"><span class="avatar" style="background:'+m.color+'">'+m.name.charAt(0)+'</span>'+m.name+
+      (m.owner?' <span class="owner-tag">Owner</span>':"")+"</span>";
+  }).join("");
+
+  /* ---------- axis diagram (drawn to proportion) ---------- */
+  var hx=[503,503,503,503], vy=[600,200,702,200,600];
+  function cum(a){var out=[0],s=0;a.forEach(function(v){s+=v;out.push(s);});return out;}
+  var cx=cum(hx), cy=cum(vy), W=cx[cx.length-1], H=cy[cy.length-1];
+  var x0=104,y0=104,plotW=452,scale=plotW/W,plotH=H*scale;
+  var vbW=x0+plotW+78, vbH=y0+plotH+86;
+  function X(v){return x0+v*scale;} function Y(v){return y0+v*scale;}
+  var s='<svg viewBox="0 0 '+vbW.toFixed(0)+' '+vbH.toFixed(0)+'" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,Consolas,monospace">';
+  /* bays shading */
+  for(var i=0;i<hx.length;i++)for(var j=0;j<vy.length;j++){
+    if((i+j)%2===0)s+='<rect x="'+X(cx[i]).toFixed(1)+'" y="'+Y(cy[j]).toFixed(1)+'" width="'+(hx[i]*scale).toFixed(1)+'" height="'+(vy[j]*scale).toFixed(1)+'" fill="#eef4fa"/>';
+  }
+  /* grid lines */
+  cx.forEach(function(v){s+='<line x1="'+X(v).toFixed(1)+'" y1="'+(y0-34)+'" x2="'+X(v).toFixed(1)+'" y2="'+(y0+plotH+34)+'" stroke="#1d6fb8" stroke-width="1.4" stroke-dasharray="14 5 3 5"/>';});
+  cy.forEach(function(v){s+='<line x1="'+(x0-34)+'" y1="'+Y(v).toFixed(1)+'" x2="'+(x0+plotW+34)+'" y2="'+Y(v).toFixed(1)+'" stroke="#1d6fb8" stroke-width="1.4" stroke-dasharray="14 5 3 5"/>';});
+  /* outline */
+  s+='<rect x="'+x0+'" y="'+y0+'" width="'+plotW+'" height="'+plotH.toFixed(1)+'" fill="none" stroke="#17324f" stroke-width="2.6"/>';
+  /* axis bubbles: numbers on top, letters on left */
+  cx.forEach(function(v,i){
+    s+='<circle cx="'+X(v).toFixed(1)+'" cy="'+(y0-52)+'" r="15" fill="#fffdf7" stroke="#17324f" stroke-width="1.6"/>';
+    s+='<text x="'+X(v).toFixed(1)+'" y="'+(y0-47)+'" text-anchor="middle" font-size="15" font-weight="bold" fill="#17324f">'+(i+1)+'</text>';
+  });
+  cy.forEach(function(v,j){
+    s+='<circle cx="'+(x0-52)+'" cy="'+Y(v).toFixed(1)+'" r="15" fill="#fffdf7" stroke="#17324f" stroke-width="1.6"/>';
+    s+='<text x="'+(x0-52)+'" y="'+(Y(v)+5).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="bold" fill="#17324f">'+"ABCDEF".charAt(j)+'</text>';
+  });
+  /* segment dimensions: top and left */
+  function dimH(xa,xb,y,label,color){
+    var out='<line x1="'+xa.toFixed(1)+'" y1="'+y+'" x2="'+xb.toFixed(1)+'" y2="'+y+'" stroke="'+color+'" stroke-width="1.3"/>';
+    [xa,xb].forEach(function(x){out+='<line x1="'+x.toFixed(1)+'" y1="'+(y-6)+'" x2="'+x.toFixed(1)+'" y2="'+(y+6)+'" stroke="'+color+'" stroke-width="1.3"/>';});
+    out+='<text x="'+((xa+xb)/2).toFixed(1)+'" y="'+(y-7)+'" text-anchor="middle" font-size="14.5" fill="'+color+'">'+label+'</text>';
+    return out;
+  }
+  function dimV(ya,yb,x,label,color){
+    var out='<line x1="'+x+'" y1="'+ya.toFixed(1)+'" x2="'+x+'" y2="'+yb.toFixed(1)+'" stroke="'+color+'" stroke-width="1.3"/>';
+    [ya,yb].forEach(function(y){out+='<line x1="'+(x-6)+'" y1="'+y.toFixed(1)+'" x2="'+(x+6)+'" y2="'+y.toFixed(1)+'" stroke="'+color+'" stroke-width="1.3"/>';});
+    out+='<text x="'+(x-9)+'" y="'+((ya+yb)/2).toFixed(1)+'" text-anchor="middle" font-size="14.5" fill="'+color+'" transform="rotate(-90 '+(x-9)+' '+((ya+yb)/2).toFixed(1)+')">'+label+'</text>';
+    return out;
+  }
+  hx.forEach(function(v,i){s+=dimH(X(cx[i]),X(cx[i+1]),y0-22,v,"#41607f");});
+  vy.forEach(function(v,j){s+=dimV(Y(cy[j]),Y(cy[j+1]),x0-22,v,"#41607f");});
+  /* overall dimensions: bottom and right, in red */
+  s+=dimH(X(0),X(W),y0+plotH+34,"2012 cm = 20.12 m","#c8452c");
+  var oy=y0+plotH/2;
+  s+='<line x1="'+(x0+plotW+30)+'" y1="'+Y(0).toFixed(1)+'" x2="'+(x0+plotW+30)+'" y2="'+Y(H).toFixed(1)+'" stroke="#c8452c" stroke-width="1.3"/>';
+  [Y(0),Y(H)].forEach(function(y){s+='<line x1="'+(x0+plotW+24)+'" y1="'+y.toFixed(1)+'" x2="'+(x0+plotW+36)+'" y2="'+y.toFixed(1)+'" stroke="#c8452c" stroke-width="1.3"/>';});
+  s+='<text x="'+(x0+plotW+48)+'" y="'+oy.toFixed(1)+'" text-anchor="middle" font-size="14.5" fill="#c8452c" transform="rotate(-90 '+(x0+plotW+48)+' '+oy.toFixed(1)+')">2302 cm = 23.02 m</text>';
+  s+="</svg>";
+  $("axisSvg").innerHTML=s;
+
+  /* cumulative table */
+  var rows="";
+  cx.forEach(function(v,i){rows+="<tr><td>Axis "+(i+1)+'</td><td class="num">'+v+'</td><td class="num">'+fmt(v/100,2)+"</td></tr>";});
+  cy.forEach(function(v,j){rows+="<tr><td>Axis "+"ABCDEF".charAt(j)+'</td><td class="num">'+v+'</td><td class="num">'+fmt(v/100,2)+"</td></tr>";});
+  $("cumBody").innerHTML=rows;
+
+  /* ---------- layers ---------- */
+  var layers=[
+    {name:"GRID",color:"41",sw:"#e8833a",type:"CENTER2",weight:"0.13",tag:"shared",use:"The axis grid — for drawing to measure."},
+    {name:"HATCH FLOOR",color:"253",sw:"#d4d4d4",type:"Continuous",weight:"0.13",tag:"shared",use:"Rooms are hatched, not left plain."},
+    {name:"HATCH GRASS",color:"82",sw:"#3fae5a",type:"Continuous",weight:"0.13",tag:"personal",use:"Garden greenery hatch."},
+    {name:"HATCH TOILET",color:"cyan",sw:"#19c8c8",type:"Continuous",weight:"0.13",tag:"shared",use:"Toilet floor — its material differs from normal rooms, so it is separate."},
+    {name:"HATCH WALL",color:"254",sw:"#e6e6e6",type:"Continuous",weight:"0.13",tag:"shared",use:"Walls are hatched too."},
+    {name:"HIDDEN",color:"254",sw:"#e6e6e6",type:"HIDDEN2",weight:"0.13",tag:"shared",use:"Hidden lines — everyone has them at the stair; one drawing has an extra hidden part."},
+    {name:"STAIR",color:"221",sw:"#f06bb5",type:"Continuous",weight:"0.25",tag:"shared",use:"The stair, on its own layer."},
+    {name:"TEXT",color:"204",sw:"#3a3ab0",type:"Continuous",weight:"0.18",tag:"shared",use:"All text and labels."},
+    {name:"WALL",color:"white",sw:"#ffffff",type:"Continuous",weight:"0.40",tag:"shared",use:"Normal (masonry) walls — the thickest line."},
+    {name:"WALL ACOUSTIC",color:"magenta",sw:"#e600e6",type:"Continuous",weight:"0.40",tag:"personal",use:"Studio wall — inner material is wood. Not soundproofing."},
+    {name:"WALL PARAPET",color:"253",sw:"#d4d4d4",type:"Continuous",weight:"0.40",tag:"shared",use:"Balcony parapet — the railing you lean on."},
+    {name:"WALL STEEL",color:"253",sw:"#d4d4d4",type:"Continuous",weight:"0.30",tag:"personal",maybe:true,use:"Steel partition by the stair / store. May be personal to one drawing."},
+    {name:"WALL WOOD",color:"17",sw:"#8a3324",type:"Continuous",weight:"0.30",tag:"shared",use:"Wood partitions — distinguish them from masonry partitions."},
+    {name:"WINDOW",color:"cyan",sw:"#19c8c8",type:"Continuous",weight:"0.25",tag:"shared",use:"Windows — the same on ground, first and second floors."},
+    {name:"DOOR",color:"—",sw:"#b9c6d2",type:"—",weight:"—",tag:"shared",use:"Four door types by material, each on its own layer. Materials to confirm."},
+    {name:"GLASS FROSTED",color:"—",sw:"#cfe6ee",type:"—",weight:"—",tag:"shared",use:"Blurred glass partition — dean’s office to secretary."},
+    {name:"GLASS SCREEN",color:"—",sw:"#a8d8c8",type:"—",weight:"—",tag:"personal",use:"Short, low glass screens at the garden only."},
+    {name:"BALCONY",color:"—",sw:"#b9c6d2",type:"—",weight:"—",tag:"shared",use:"The balcony, separated on its own layer."}
+  ];
+  var filter="all";
+  function renderLayers(){
+    var q=$("layerSearch").value.trim().toLowerCase();
+    var shown=layers.filter(function(l){
+      if(filter!=="all"&&l.tag!==filter)return false;
+      if(q&&(l.name+" "+l.use+" "+l.color).toLowerCase().indexOf(q)===-1)return false;
+      return true;
+    });
+    $("layerCount").textContent="Showing "+shown.length+" of "+layers.length+" listed layers (25 in the file).";
+    if(!shown.length){$("layerList").innerHTML='<div class="empty">No layer matches. Try another word.</div>';return;}
+    $("layerList").innerHTML=shown.map(function(l){
+      var tagLabel=l.tag==="shared"?"Shared":(l.maybe?"Maybe personal":"Personal");
+      return '<article class="layer"><div class="layer-top">'+
+        '<span class="swatch" style="background:'+l.sw+'" aria-hidden="true"></span>'+
+        '<span class="layer-name">'+l.name+'</span>'+
+        '<span class="tag '+l.tag+'">'+tagLabel+'</span></div>'+
+        '<div class="layer-meta"><span>Colour <b>'+l.color+'</b></span><span>Linetype <b>'+l.type+'</b></span><span>Lineweight <b>'+l.weight+'</b></span></div>'+
+        '<p class="layer-use">'+l.use+"</p></article>";
+    }).join("");
+  }
+  $("layerSearch").addEventListener("input",renderLayers);
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"),function(btn){
+    btn.addEventListener("click",function(){
+      filter=btn.getAttribute("data-filter");
+      Array.prototype.forEach.call(document.querySelectorAll(".seg button"),function(b){
+        b.setAttribute("aria-pressed",b===btn?"true":"false");
+      });
+      renderLayers();
+    });
+  });
+  renderLayers();
+
+  /* ---------- checklists ---------- */
+  function checklist(listId,barId,labelId,items,verb){
+    var ul=$(listId);
+    ul.innerHTML=items.map(function(it,i){
+      return '<li><label><input type="checkbox" data-i="'+i+'"><span><span class="t">'+it.t+'</span>'+
+        (it.d?'<span class="d">'+it.d+"</span>":"")+"</span></label></li>";
+    }).join("");
+    function update(){
+      var boxes=ul.querySelectorAll("input"),done=0;
+      Array.prototype.forEach.call(boxes,function(b){
+        b.closest("label").classList.toggle("done",b.checked);
+        if(b.checked)done++;
+      });
+      $(barId).style.width=(items.length?done/items.length*100:0)+"%";
+      $(labelId).textContent=done+" of "+items.length+" "+verb;
+    }
+    ul.addEventListener("change",update);update();
+  }
+  checklist("decisionList","decisionBar","decisionLabel",[
+    {t:"Building use",d:"What is the building for, floor by floor?"},
+    {t:"Floor height",d:"Needed before the stair can be drawn."},
+    {t:"Stair position and size",d:"Where it sits on the grid, and how wide."},
+    {t:"Lift — yes or no?",d:"And if yes, where the shaft goes."},
+    {t:"Rooms per floor",d:"Which rooms on ground, first, second, third."},
+    {t:"Wall thickness",d:"External and internal walls."},
+    {t:"Door and window sizes",d:"Standard sizes for everyone."},
+    {t:"Roof type",d:"Flat or pitched, and how it is drawn."},
+    {t:"Scale and sheet size",d:"For example 1:50 on A2 — agree once."},
+    {t:"Deadline",d:"The submission date — still unknown."},
+    {t:"Who draws which floor",d:"Divide Floors 1–4 between 7 members."},
+    {t:"Four door materials",d:"Confirm each material for the DOOR layers."}
+  ],"decided");
+  checklist("taskList","taskBar","taskLabel",[
+    {t:"Set up the axis grid",d:"GRID layer, 503 × 4 across, 600+200+702+200+600 down."},
+    {t:"Draw the walls",d:"WALL, WALL WOOD, WALL STEEL, WALL ACOUSTIC, WALL PARAPET."},
+    {t:"Doors and windows",d:"Four door types; same windows on ground, first, second."},
+    {t:"Stairs",d:"STAIR layer, hidden lines on HIDDEN."},
+    {t:"Hatching",d:"HATCH FLOOR, HATCH WALL, HATCH TOILET, HATCH GRASS."},
+    {t:"Text and dimensions",d:"TEXT layer — room names, sizes, axis labels."},
+    {t:"Check layers",d:"Compare with this page; fix together Monday or Tuesday."},
+    {t:"Plot / print",d:"Agreed scale and sheet size, checked before printing."}
+  ],"done");
+
+  /* ---------- copy summary ---------- */
+  $("copySummary").addEventListener("click",function(){
+    var text=[
+      "GROUP 1 — 4-FLOOR BUILDING (AutoCAD assignment)",
+      "Members: Last void | K, Hamza, ABREHAM, Abna, Edl (owner), yosa 16, meli",
+      "",
+      "Axis grid (cm): across 503+503+503+503 = 2012 (20.12 m); down 600+200+702+200+600 = 2302 (23.02 m)",
+      "Footprint: 463.16 m² per floor, 1,852.65 m² for 4 floors",
+      "",
+      "Layers: everyone uses the same standard (GRID, WALL, WINDOW, STAIR, TEXT, HIDDEN, HATCH layers...). 25 layers in the file. Personal layers: HATCH GRASS, GLASS SCREEN, WALL ACOUSTIC (and maybe WALL STEEL).",
+      "",
+      "Tasks: 1) axis grid  2) walls  3) doors/windows  4) stairs  5) hatching  6) text/dimensions  7) check layers  8) plot/print",
+      "",
+      "Still to decide: building use, floor height, stair position/size, lift, rooms per floor, wall thickness, door/window sizes, roof type, scale/sheet, deadline, who draws which floor, four door materials.",
+      "Next step: meet Monday or Tuesday to compare and fix layers.",
+      "— Nexus Void Lab"
+    ].join("\n");
+    function done(){$("copyMsg").textContent="Copied — paste it in the group chat.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}catch(e){$("copyMsg").textContent="Copy did not work on this device.";}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- calculators ---------- */
+  function num(id){var v=parseFloat($(id).value);return isNaN(v)?null:v;}
+
+  function scaleCalc(){
+    var real=num("scaleReal"),den=parseFloat($("scaleSel").value),paper=num("scalePaper");
+    if(real!==null&&real>=0){
+      var mm=real*1000/den;
+      $("scaleOut").innerHTML='<span class="big"><b>'+fmt(mm,1)+' mm</b></span> on paper at 1:'+den+
+        ' &nbsp;('+fmt(mm/10,2)+' cm).<br>'+fmt(real,2)+' m real = '+fmt(mm,1)+' mm drawn.';
+    }else $("scaleOut").textContent="Type a real length in metres.";
+    if(paper!==null&&paper>=0){
+      var rm=paper*den/1000;
+      $("scaleOut2").innerHTML=fmt(paper,1)+' mm on paper at 1:'+den+' = <b>'+fmt(rm,2)+' m</b> real ('+fmt(rm*100,0)+' cm).';
+    }else $("scaleOut2").textContent="Type a paper length in millimetres.";
+  }
+  ["scaleReal","scaleSel","scalePaper"].forEach(function(id){
+    $(id).addEventListener("input",scaleCalc);$(id).addEventListener("change",scaleCalc);
+  });scaleCalc();
+
+  function areaCalc(){
+    var l=num("areaL"),w=num("areaW"),f=num("areaF");
+    if(l===null||w===null||f===null||l<0||w<0||f<1){$("areaOut").textContent="Type length, width and floors.";return;}
+    var per=l*w;
+    $("areaOut").innerHTML='<span class="big"><b>'+fmt(per,2)+' m²</b></span> per floor<br>'+
+      fmt(l,2)+' × '+fmt(w,2)+' m, × '+f+' floor'+(f===1?"":"s")+' = <b>'+fmt(per*f,2)+' m²</b> total.';
+  }
+  ["areaL","areaW","areaF"].forEach(function(id){$(id).addEventListener("input",areaCalc);});
+  $("areaPreset").addEventListener("click",function(){
+    $("areaL").value="20.12";$("areaW").value="23.02";$("areaF").value="4";areaCalc();
+  });areaCalc();
+
+  function unitCalc(){
+    var v=num("unitVal"),from=$("unitFrom").value;
+    if(v===null){$("unitOut").textContent="Type a value.";return;}
+    var mm=from==="mm"?v:from==="cm"?v*10:v*1000;
+    $("unitOut").innerHTML='<b>'+fmt(mm,1)+' mm</b> &nbsp;=&nbsp; <b>'+fmt(mm/10,2)+' cm</b> &nbsp;=&nbsp; <b>'+fmt(mm/1000,3)+' m</b>';
+  }
+  ["unitVal","unitFrom"].forEach(function(id){
+    $(id).addEventListener("input",unitCalc);$(id).addEventListener("change",unitCalc);
+  });unitCalc();
+
+  function stairCalc(){
+    var h=num("stairH"),target=num("stairR");
+    if(h===null||target===null||h<=0||target<=0){$("stairOut").textContent="Type floor height and target riser.";return;}
+    var hcm=h*100,risers=Math.max(2,Math.round(hcm/target)),riser=hcm/risers;
+    var tread=63-2*riser,treads=risers-1,run=treads*tread;
+    var ok=riser>=15&&riser<=18&&tread>=25&&tread<=30;
+    $("stairOut").innerHTML='<span class="big"><b>'+risers+' risers</b></span> of <b>'+fmt(riser,1)+' cm</b> each<br>'+
+      'Tread (2r + t = 63): <b>'+fmt(tread,1)+' cm</b> · '+treads+' treads<br>'+
+      'Total run, one straight flight: <b>'+fmt(run,0)+' cm ('+fmt(run/100,2)+' m)</b><br>'+
+      (ok?'✓ Comfortable stair.':'⚠ Outside the comfortable range (riser 15–18, tread 25–30) — adjust the target riser.');
+  }
+  ["stairH","stairR"].forEach(function(id){$(id).addEventListener("input",stairCalc);});
+  stairCalc();
+})();
+</script>
+</body>
+</html>
