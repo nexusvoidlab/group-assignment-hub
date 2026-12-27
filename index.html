@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#072a44">
 <meta name="description" content="Group 1 — 4-floor building AutoCAD group assignment hub: axis grid, layers, floors, decisions and calculators.">
 <link rel="icon" href="data:,">
@@ -275,6 +275,56 @@
   .chat-send:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   @media (prefers-reduced-motion:reduce){.chat-fab:active,.chat-send:active{transform:none}}
   @media print{nav.toc,.controls,.btn,.chat-fab,.chat-panel{display:none!important}body{background:#fff}section{break-inside:avoid}}
+
+  /* ---------- deadline / progress / print / theme ---------- */
+  .toc .toc-theme{margin-left:auto;border:1.5px solid var(--ink);background:var(--sheet);color:var(--ink);font-weight:800;font-size:.88rem;padding:9px 14px;min-height:40px}
+  .dash{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:860px){.dash{grid-template-columns:1fr 1.15fr}}
+  .deadline-card{background:linear-gradient(155deg,var(--navy),var(--navy2));color:#fff;border:2px solid var(--ink);box-shadow:var(--shadow);padding:22px}
+  .deadline-card h3{margin:0 0 6px;font-size:1.35rem}
+  .deadline-card p{color:#cfe4f4;margin:0 0 16px}
+  .deadline-card label{font-weight:800;display:block;margin-bottom:7px}
+  .deadline-row{display:flex;gap:10px;flex-wrap:wrap}
+  .deadline-row input{flex:1 1 190px;min-height:50px;padding:10px 13px;border:2px solid #fff;background:#fff;color:#0b2436;font-family:var(--mono)}
+  .deadline-row button{min-height:50px;padding:10px 16px;border:2px solid #fff;background:transparent;color:#fff;font-weight:800}
+  .count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+  .count-box{border:1.5px solid rgba(255,255,255,.55);background:rgba(4,32,52,.4);padding:12px 6px;text-align:center}
+  .count-box b{display:block;font-family:var(--display);font-size:clamp(1.5rem,6vw,2.3rem);line-height:1}
+  .count-box span{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#b9d9ee}
+  .deadline-status{margin-top:14px!important;font-weight:700;color:#ffb59d!important}
+  .floor-progress{display:grid;gap:15px;margin-top:6px}
+  .fp-row{display:grid;grid-template-columns:86px 1fr 52px;gap:12px;align-items:center}
+  .fp-row label{font-weight:800}
+  .fp-row output{font-family:var(--mono);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+  .fp-row input[type=range]{width:100%;accent-color:var(--accent);min-height:36px;cursor:pointer}
+  .overall{margin-top:18px;border-top:1.5px dashed var(--line);padding-top:16px}
+  .overall-top{display:flex;justify-content:space-between;gap:12px;font-weight:800;margin-bottom:8px}
+  .overall-top output{font-family:var(--display);font-size:1.5rem;color:var(--blue)}
+  .big-progress{height:20px;background:var(--sky2);border:1.5px solid var(--ink);overflow:hidden}
+  .big-progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--green) 0 12px,#2a9a63 12px 24px);transition:width .3s ease}
+  .session-note{color:var(--muted);font-size:.9rem;margin:12px 0 0}
+  /* dark theme */
+  html[data-theme="dark"]{color-scheme:dark}
+  html[data-theme="dark"] body{--ink:#e8f2f8;--ink2:#bcd4e4;--muted:#8fb0c4;--blue:#5db2e8;--blue-d:#9fd0f2;--sky:#173d5a;--sky2:#102e45;--paper:#071c2d;--sheet:#0d2a40;--line:#35617f;--line2:#234a63;--shadow:6px 6px 0 rgba(0,0,0,.35);background-image:linear-gradient(rgba(157,208,242,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(157,208,242,.07) 1px,transparent 1px)}
+  html[data-theme="dark"] nav.toc{background:rgba(7,28,45,.95)}
+  html[data-theme="dark"] .search,html[data-theme="dark"] .seg,html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .empty,html[data-theme="dark"] .btn,html[data-theme="dark"] .chat-chips,html[data-theme="dark"] .chat-form,html[data-theme="dark"] .chat-form input,html[data-theme="dark"] .msg.bot{background:var(--sheet);color:var(--ink)}
+  html[data-theme="dark"] .note,html[data-theme="dark"] .total-row td{background:var(--sky2)}
+  html[data-theme="dark"] .next-step,html[data-theme="dark"] .warn{background:#3a2d10;color:#f2d492}
+  html[data-theme="dark"] .next-step b,html[data-theme="dark"] .warn b{color:#ffe9b0}
+  html[data-theme="dark"] .correction{background:#3d1a12;color:#f5c2b2}
+  html[data-theme="dark"] .correction b{color:#ffb59d}
+  html[data-theme="dark"] .tag.shared,html[data-theme="dark"] .badge.ok{background:#123c28;color:#7fe0ab}
+  html[data-theme="dark"] .tag.personal,html[data-theme="dark"] .badge.convert{background:#3a2d10;color:#f2d492}
+  html[data-theme="dark"] .badge.dxf{background:#173d5a;color:#9fd0f2}
+  html[data-theme="dark"] .badge.free{background:#1c3448;color:#bcd4e4}
+  html[data-theme="dark"] .chat-chips button{background:var(--sky2);color:var(--blue-d)}
+  html[data-theme="dark"] .overall-top output{color:#9fd0f2}
+  @media print{
+    .chat-fab,.chat-panel,nav.toc,.toc-theme{display:none!important}
+    body{background:#fff!important;color:#000}
+    #print-check{break-before:page}
+    #print-check label{box-shadow:none;break-inside:avoid}
+  }
 </style>
 </head>
 <body>
@@ -304,6 +354,7 @@
 
 <nav class="toc" aria-label="Page sections">
   <div class="toc-in">
+    <a href="#deadline">Deadline &amp; progress</a>
     <a href="#members">Members</a>
     <a href="#axis">Axis grid</a>
     <a href="#layers">Layers</a>
@@ -312,12 +363,56 @@
     <a href="#decisions">Decisions</a>
     <a href="#tasks">Tasks</a>
     <a href="#calculators">Calculators</a>
+    <a href="#print-check">Print checklist</a>
     <a href="#links">Useful links</a>
+    <button type="button" class="toc-theme" id="themeToggle" aria-pressed="false">🌙 Dark</button>
     <button type="button" class="toc-chat" data-open-chat>AI Chat</button>
   </div>
 </nav>
 
 <main>
+
+
+  <!-- Deadline + progress -->
+  <section id="deadline">
+    <div class="sec-head"><span class="sec-no">★</span><h2>Deadline &amp; progress</h2></div>
+    <p class="lede">Set the submission date when the group knows it — the countdown starts at once. Then move each floor slider as the drawing grows.</p>
+    <div class="dash">
+      <div class="deadline-card">
+        <h3>⏳ Deadline countdown</h3>
+        <p>The deadline is <b>still unknown</b> — pick the date here as soon as Edl / the teacher confirms it.</p>
+        <label for="deadlineDate">Submission date</label>
+        <div class="deadline-row">
+          <input type="date" id="deadlineDate">
+          <button type="button" id="deadlineClear">Clear</button>
+        </div>
+        <div class="count-grid" aria-live="polite">
+          <div class="count-box"><b id="cdDays">—</b><span>days</span></div>
+          <div class="count-box"><b id="cdHours">—</b><span>hours</span></div>
+          <div class="count-box"><b id="cdMins">—</b><span>mins</span></div>
+          <div class="count-box"><b id="cdSecs">—</b><span>secs</span></div>
+        </div>
+        <p class="deadline-status" id="deadlineStatus">No date set yet — ask Edl, the leader.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 4px;font-size:1.35rem">📐 Progress per floor</h3>
+        <p style="margin:0;color:var(--ink2)">Slide to how finished each floor drawing is: 0% not started, 100% ready to plot.</p>
+        <div class="floor-progress" id="floorProgress">
+          <div class="fp-row"><label for="fpG">Ground</label><input type="range" id="fpG" data-floor="Ground" min="0" max="100" step="5" value="0"><output id="fpGOut">0%</output></div>
+          <div class="fp-row"><label for="fp1">First</label><input type="range" id="fp1" data-floor="First" min="0" max="100" step="5" value="0"><output id="fp1Out">0%</output></div>
+          <div class="fp-row"><label for="fp2">Second</label><input type="range" id="fp2" data-floor="Second" min="0" max="100" step="5" value="0"><output id="fp2Out">0%</output></div>
+          <div class="fp-row"><label for="fp3">Third</label><input type="range" id="fp3" data-floor="Third" min="0" max="100" step="5" value="0"><output id="fp3Out">0%</output></div>
+        </div>
+        <div class="overall">
+          <div class="overall-top"><span>Overall — all 4 floors</span><output id="overallOut">0%</output></div>
+          <div class="big-progress" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallBarWrap"><i id="overallBar"></i></div>
+          <p class="session-note" id="overallMsg">Not started yet. First step: axis grid + columns.</p>
+          <p style="margin:14px 0 0"><button class="btn primary" type="button" id="copyProgress" style="margin-bottom:0">Copy deadline + progress for group chat</button>
+          <span id="copyProgressMsg" role="status" style="color:var(--green);font-weight:600"></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Members -->
   <section id="members">
@@ -575,6 +670,19 @@
       </div>
 
     </div>
+  </section>
+
+
+  <!-- Print checklist -->
+  <section id="print-check">
+    <div class="sec-head"><span class="sec-no">✓</span><h2>Print checklist — before you plot</h2></div>
+    <p class="lede">Tick every line for <b>each floor sheet</b> before plotting. When all are ticked, print this page from your browser menu if you want the checklist on paper.</p>
+    <div class="check-head">
+      <div class="progress" aria-hidden="true"><i id="printBar"></i></div>
+      <span class="progress-label" id="printLabel">0 of 10 checked</span>
+    </div>
+    <ul class="check" id="printList"></ul>
+    <div class="next-step" id="printReady" hidden><b>✅ Ready to plot.</b> All checks done — plot at 1:50 and check the first sheet against this list before printing the rest.</div>
   </section>
 
   <!-- Useful links -->
@@ -1115,7 +1223,10 @@ You can also tap a question below.</div>
     {k:["wont open","won't open","cannot open","can't open","newer autocad","convert dwg","2007"],a:"CAD 2007 cannot open newer DWG files. Free fix:\n• **ODA File Converter** — converts to ACAD2007 (best choice)\n• **Autodesk DWG TrueView** — official, bigger download\n• Or download the **DXF** version of the block\n\nLinks are in [Useful links](#links)."},
     {k:["offset","trim","extend","array","mirror","command","autocad tip","cad tip","how to draw"],a:"**Quick AutoCAD tips:**\n• **OFFSET** — walls 20 thick, recesses 120 deep\n• **TRIM / EXTEND** — clean wall corners and door openings\n• **ARRAY** — repeat columns, recesses, stair treads (10 treads of 30 per flight)\n• **MIRROR** — B–C strip to D–E strip (check rooms after!)\n• Always check your **current layer** before you draw\n• Save a copy often, and keep the 2007 format"},
     {k:["hatch"],a:"Hatch layers (all lineweight 0.13):\n• **HATCH FLOOR** — rooms\n• **HATCH WALL** — walls\n• **HATCH TOILET** — toilets\n• **HATCH GRASS** — garden green areas\n• **HATCH VERRENDAH** — verandah (spelled VERRENDAH in the file!)"},
-    {k:["deadline","when is it due","due date","submit"],a:"The **deadline is not known yet** on this page. Ask **Edl, the leader**, and tell the group so it can be added here."},
+    {k:["deadline","when is it due","due date","submit","countdown","days left"],a:"The **deadline is not known yet** — ask **Edl, the leader**.\nWhen you know the date, set it in [Deadline & progress](#deadline) and the countdown starts at once."},
+    {k:["progress","how finished","percent","% done","slider"],a:"Move the **progress sliders** for Ground, First, Second and Third in [Deadline & progress](#deadline) — the overall % updates by itself. Tap **Copy deadline + progress** to send it to the group chat."},
+    {k:["print checklist","before print","before plot","checklist"],a:"Before plotting, tick the [Print checklist](#print-check): **scale 1:50**, **north down**, axis labels, **25 layers**, **stair UP (no door on 1st/2nd/3rd)**, columns 40×40, room names, dimensions, title block, plot preview."},
+    {k:["dark mode","light mode","dark theme","night mode"],a:"Tap the **🌙 Dark / ☀️ Light** button at the top of the page (in the menu bar) to switch the whole hub."},
     {k:["hello","hi ","hey","selam","salam"],a:"Hello! Ask me about **layers, floors, the stair, axis sizes, scale, tasks** or AutoCAD tips. Or tap a question below."},
     {k:["thank","thanks","okay"],a:"You are welcome! Ask me anything else about the assignment — layers, floors, stair, scale…"},
     {k:["who are you","are you ai","real ai","chatgpt"],a:"I am the **simple AI assistant built into this hub**. I answer instantly from Group 1's own assignment information — no account, no waiting. For new decisions, the group and **Edl, the leader**, decide together."},
@@ -1192,5 +1303,132 @@ You can also tap a question below.</div>
 })();
 </script>
 
+
+<script>
+(function(){
+  "use strict";
+  function $(id){return document.getElementById(id);}
+
+  /* dark / light toggle (follows system first) */
+  var toggle=$("themeToggle");
+  function setTheme(dark){
+    document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+    toggle.textContent=dark?"☀️ Light":"🌙 Dark";
+    toggle.setAttribute("aria-pressed",dark?"true":"false");
+  }
+  setTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  toggle.addEventListener("click",function(){
+    setTheme(document.documentElement.getAttribute("data-theme")!=="dark");
+  });
+
+  /* deadline countdown */
+  var dateInput=$("deadlineDate"), timer=null;
+  function pad(n){return (n<10?"0":"")+n;}
+  function tick(){
+    if(!dateInput.value){return;}
+    var target=new Date(dateInput.value+"T23:59:59");
+    var diff=target-new Date();
+    var nice=target.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    if(diff<=0){
+      $("cdDays").textContent="0";$("cdHours").textContent="00";$("cdMins").textContent="00";$("cdSecs").textContent="00";
+      $("deadlineStatus").textContent="⚠️ Deadline reached ("+nice+") — submit now if you have not!";
+      return;
+    }
+    var days=Math.floor(diff/86400000), hours=Math.floor(diff%86400000/3600000),
+        mins=Math.floor(diff%3600000/60000), secs=Math.floor(diff%60000/1000);
+    $("cdDays").textContent=days;$("cdHours").textContent=pad(hours);
+    $("cdMins").textContent=pad(mins);$("cdSecs").textContent=pad(secs);
+    $("deadlineStatus").textContent=(days===0?"🔴 Due today/tomorrow — finish and plot now! ":
+      days<=3?"🟠 Only "+days+" day"+(days===1?"":"s")+" left — no new changes, check and plot. ":
+      days<=7?"🟡 "+days+" days left — finish drawings, then layers check together. ":
+      "🟢 "+days+" days left — keep drawing floor by floor. ")+"Deadline: "+nice+".";
+  }
+  dateInput.addEventListener("change",function(){
+    if(timer)clearInterval(timer);
+    if(dateInput.value){tick();timer=setInterval(tick,1000);}
+  });
+  $("deadlineClear").addEventListener("click",function(){
+    dateInput.value="";if(timer)clearInterval(timer);
+    ["cdDays","cdHours","cdMins","cdSecs"].forEach(function(id){$(id).textContent="—";});
+    $("deadlineStatus").textContent="No date set yet — ask Edl, the leader.";
+  });
+
+  /* progress per floor */
+  var sliders=Array.prototype.slice.call(document.querySelectorAll("#floorProgress input[type=range]"));
+  function updateProgress(){
+    var total=0;
+    sliders.forEach(function(sl){
+      total+=Number(sl.value);
+      $(sl.id+"Out").textContent=sl.value+"%";
+    });
+    var overall=Math.round(total/sliders.length);
+    $("overallOut").textContent=overall+"%";
+    $("overallBar").style.width=overall+"%";
+    $("overallBarWrap").setAttribute("aria-valuenow",overall);
+    $("overallMsg").textContent=
+      overall===0?"Not started yet. First step: axis grid + columns.":
+      overall<25?"Started — grid, columns and walls first on every floor.":
+      overall<50?"Good progress — doors, windows and stair next (stair UP!).":
+      overall<75?"More than half — hatching, text and dimensions now.":
+      overall<100?"Almost there — check layers together, then the print checklist below.":
+      "🎉 All 4 floors at 100% — run the print checklist and plot at 1:50!";
+    return overall;
+  }
+  sliders.forEach(function(sl){sl.addEventListener("input",updateProgress);});
+  updateProgress();
+
+  $("copyProgress").addEventListener("click",function(){
+    var lines=["GROUP 1 — DEADLINE + PROGRESS"];
+    if(dateInput.value){
+      var target=new Date(dateInput.value+"T23:59:59");
+      var days=Math.ceil((target-new Date())/86400000);
+      lines.push("Deadline: "+target.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+
+        (days>=0?" ("+days+" days left)":" (passed)"));
+    }else lines.push("Deadline: not set yet — ask Edl, the leader.");
+    sliders.forEach(function(sl){lines.push(sl.getAttribute("data-floor")+" floor: "+sl.value+"%");});
+    lines.push("Overall: "+updateProgress()+"%");
+    var text=lines.join("\n");
+    function done(){$("copyProgressMsg").textContent=" Copied — paste it in the group chat.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}catch(e){$("copyProgressMsg").textContent=" Copy did not work on this device.";}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* print checklist */
+  var items=[
+    {t:"Scale 1:50 on the sheet",d:"Decided scale. Old 1:100 on A3 is finished — do not use it. Sheet size A1 to confirm."},
+    {t:"North arrow pointing DOWN ↓",d:"Axis-1 side (bottom) is north — to confirm as a group before final plot."},
+    {t:"Axis grid + labels A–F, 5–1",d:"Axis 5 at the top (stair), axis 1 at the bottom (entrance). 600+200+702+200+600 across; 503 × 4 down."},
+    {t:"Layers checked against the standard",d:"Exact 25 layers from the DWG — names, colours, lineweights. HATCH VERRENDAH spelling!"},
+    {t:"Stair arrow UP — not DN",d:"UP on Ground, First, Second and Third. No door / no room at the stair on First, Second, Third (Ground only)."},
+    {t:"Columns 40 × 40 at all 30 crossings",d:"A–F × 1–5, centred on intersections, COLUMN layer. Wall 20 thick."},
+    {t:"Room names on every room",d:"TEXT layer. Check each floor's room list in the Floors section."},
+    {t:"Dimensions complete",d:"DIMENSION layer — axis spacings, room sizes, overall 2302 × 2012 cm."},
+    {t:"Title block filled in",d:"Group 1, floor name, scale 1:50, date, members / leader Edl — as your teacher asks."},
+    {t:"Plot preview checked",d:"Preview before printing: nothing cut off, lines not too light, hatch visible, correct sheet size."}
+  ];
+  var ul=$("printList");
+  ul.innerHTML=items.map(function(it,i){
+    return '<li><label><input type="checkbox" data-i="'+i+'"><span><span class="t">'+it.t+'</span><span class="d">'+it.d+'</span></span></label></li>';
+  }).join("");
+  function updatePrint(){
+    var boxes=ul.querySelectorAll("input"),done=0;
+    Array.prototype.forEach.call(boxes,function(b){
+      b.closest("label").classList.toggle("done",b.checked);
+      if(b.checked)done++;
+    });
+    $("printBar").style.width=(done/items.length*100)+"%";
+    $("printLabel").textContent=done+" of "+items.length+" checked";
+    $("printReady").hidden=done!==items.length;
+  }
+  ul.addEventListener("change",updatePrint);updatePrint();
+})();
+</script>
 </body>
 </html>
