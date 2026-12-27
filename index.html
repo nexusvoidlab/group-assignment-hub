@@ -8,9 +8,6 @@
 <meta name="description" content="Group 1 — 4-floor building AutoCAD group assignment hub: axis grid, layers, floors, decisions and calculators.">
 <link rel="icon" href="data:,">
 <title>Group 1 — Assignment Hub</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#0b2436; --ink2:#33566e; --muted:#64808f;
@@ -1400,6 +1397,575 @@
     .sec-head::after{transform:scaleX(1)}
     .stack{transform:rotateX(57deg) rotateZ(-37deg)}
   }
+
+  /* ============================================================
+     MATCH THE EDITABLE HUB — same look & motion as the main hub:
+     deep navy #050816, glass sheet cards with travelling edge
+     beam, drifting neon orbs, two rising particle fields, a
+     travelling scanline + horizon glow over a flowing grid,
+     direction-aware page transitions with staggered cards,
+     pulsing deadline ring with echo rings, shimmering progress,
+     floating building slabs with twinkling windows that slide,
+     ripple + glow buttons, animated bottom nav, spring AI panel.
+     Normal-size readable text throughout.
+     ============================================================ */
+  :root{
+    --ease-spring:cubic-bezier(.22,1.36,.36,1);
+    --ease-out:cubic-bezier(.22,1,.36,1);
+    --glow-cyan:rgba(34,211,238,.35); --glow-violet:rgba(167,139,250,.35);
+    --display:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  body{font-family:var(--body);font-size:16px;line-height:1.55;
+    padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* light mode = same look on pale background (editable light palette) */
+  html[data-theme="light"] body{
+    --ink:#101736;--ink2:#46537a;--muted:#46537a;--blue:#0e7490;--blue-d:#0e7490;
+    --navy:#16204a;--sky:#dde6ff;--sky2:#dde6ff;--paper:#e9eeff;--sheet:rgba(255,255,255,.88);
+    --accent:#7c3aed;--accent-d:#7c3aed;--line:#b9c6f5;--line2:#ccd7f8;
+    --glow-cyan:rgba(14,116,144,.25);--glow-violet:rgba(124,58,237,.25);
+    background-color:#e9eeff;
+    background-image:
+      radial-gradient(560px 380px at 12% -6%,rgba(14,116,144,.22),transparent 65%),
+      radial-gradient(560px 420px at 96% 12%,rgba(124,58,237,.20),transparent 65%),
+      linear-gradient(rgba(14,116,144,.10) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(14,116,144,.10) 1px,transparent 1px);
+    background-size:100% 100%,100% 100%,44px 44px,44px 44px;
+    animation:cyberGridFlow 5s linear infinite}
+  html[data-theme="dark"] body{
+    --ink:#f4f7ff;--ink2:#aebadd;--muted:#aebadd;--blue:#22d3ee;--blue-d:#67e8f9;
+    --navy:#0d1430;--navy2:#16204a;--sky:#16204a;--sky2:rgba(34,211,238,.08);
+    --paper:#050816;--sheet:rgba(13,20,48,.82);--accent:#a78bfa;--accent-d:#c4b5fd;
+    --line:#2b3f7d;--line2:rgba(43,63,125,.55);
+    --shadow:0 0 22px rgba(34,211,238,.08),0 10px 28px rgba(2,4,15,.28);
+    background-color:#050816;
+    background-image:
+      radial-gradient(560px 380px at 12% -6%,rgba(34,211,238,.35),transparent 65%),
+      radial-gradient(560px 420px at 96% 12%,rgba(167,139,250,.35),transparent 65%),
+      linear-gradient(rgba(34,211,238,.10) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(34,211,238,.10) 1px,transparent 1px);
+    background-size:100% 100%,100% 100%,44px 44px,44px 44px;
+    background-attachment:scroll;animation:cyberGridFlow 5s linear infinite}
+  @keyframes cyberGridFlow{
+    from{background-position:0 0,0 0,0 0,0 0}
+    to{background-position:60px 30px,-60px 40px,0 44px,44px 0}}
+
+  /* --- ambient fx layer (same as editable: orbs, particles, scan) --- */
+  .cyber-fx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  html[data-theme="light"] .cyber-fx{opacity:.45}
+  .cyber-fx .cyber-orb{position:absolute;border-radius:9999px;will-change:transform}
+  .cyber-orb-a{width:340px;height:340px;top:-120px;left:-90px;
+    background:radial-gradient(circle,var(--glow-cyan),transparent 65%);
+    animation:orbDriftA 14s ease-in-out infinite alternate}
+  .cyber-orb-b{width:400px;height:400px;top:34%;right:-170px;
+    background:radial-gradient(circle,var(--glow-violet),transparent 65%);
+    animation:orbDriftB 18s ease-in-out infinite alternate}
+  .cyber-orb-c{width:280px;height:280px;bottom:-110px;left:18%;opacity:.7;
+    background:radial-gradient(circle,var(--glow-cyan),transparent 65%);
+    animation:orbDriftA 20s ease-in-out infinite alternate-reverse}
+  @keyframes orbDriftA{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,90px) scale(1.18)}}
+  @keyframes orbDriftB{from{transform:translate(0,0) scale(1.12)}to{transform:translate(-80px,110px) scale(.94)}}
+  .cyber-particles{position:absolute;left:0;right:0;top:-25%;height:150%;will-change:transform}
+  .cyber-particles-a{opacity:.55;animation:particlesRise 16s linear infinite;
+    background-image:
+      radial-gradient(2px 2px at 30px 50px,#22d3ee 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 130px 160px,#a78bfa 50%,transparent 51%),
+      radial-gradient(2px 2px at 220px 90px,#22d3ee 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 70px 240px,#ffffff 50%,transparent 51%),
+      radial-gradient(2px 2px at 180px 290px,#a78bfa 50%,transparent 51%);
+    background-size:260px 340px}
+  .cyber-particles-b{opacity:.4;animation:particlesRiseB 26s linear infinite reverse;
+    background-image:
+      radial-gradient(3px 3px at 60px 120px,#a78bfa 50%,transparent 51%),
+      radial-gradient(2.5px 2.5px at 200px 40px,#22d3ee 50%,transparent 51%),
+      radial-gradient(3px 3px at 300px 220px,#22d3ee 50%,transparent 51%),
+      radial-gradient(2.5px 2.5px at 120px 320px,#ffffff 50%,transparent 51%);
+    background-size:380px 420px}
+  @keyframes particlesRise{from{transform:translateY(0)}to{transform:translateY(-340px)}}
+  @keyframes particlesRiseB{from{transform:translateY(0)}to{transform:translateY(-420px)}}
+  .cyber-fx .cyber-scan{position:absolute;left:0;right:0;top:-160px;height:160px;z-index:auto;
+    background:linear-gradient(180deg,transparent,rgba(34,211,238,.07) 55%,
+      rgba(34,211,238,.22) 92%,rgba(167,139,250,.30) 100%);
+    animation:scanSweepFx 9s linear infinite;will-change:transform}
+  @keyframes scanSweepFx{from{transform:translateY(0)}to{transform:translateY(calc(100dvh + 320px))}}
+  .cyber-fx::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;
+    background:linear-gradient(0deg,var(--glow-violet),transparent);opacity:.35;
+    animation:horizonBreathe 6s ease-in-out infinite}
+  @keyframes horizonBreathe{0%,100%{opacity:.22}50%{opacity:.45}}
+  #scrollProgress{display:none}
+
+  /* --- layout width like editable (max-w-3xl) --- */
+  html[data-page] .hero-in{max-width:768px;padding:12px 16px 0}
+  @media(min-width:640px){html[data-page] .hero-in{padding-left:24px;padding-right:24px}}
+  main{max-width:768px;padding:8px 16px 24px}
+  @media(min-width:640px){main{padding-left:24px;padding-right:24px}}
+  .foot-in{max-width:768px}
+  main section{margin-bottom:36px}
+
+  /* --- header: small label, title + Ask AI, full-width search --- */
+  .topbar{flex-wrap:nowrap;gap:8px}
+  .topbar-name{font-size:.875rem;font-weight:400;color:var(--ink2);letter-spacing:0}
+  .topbar-name::before{display:none}
+  .top-actions{flex-wrap:nowrap;gap:8px}
+  .top-btn,.toc-theme{min-height:40px;padding:6px 14px;font-size:1rem;font-weight:600;
+    border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:2px}
+  html[data-page] h1{font-size:2.25rem;font-weight:700;margin:0;line-height:1.15}
+  h1 .cyber-title-text,.page-title .cyber-title-text{
+    background:linear-gradient(92deg,var(--blue),var(--accent),var(--blue));
+    background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:titleFlow 5s linear infinite,titleGlow 3.2s ease-in-out infinite}
+  html[data-theme="light"] h1 .cyber-title-text,
+  html[data-theme="light"] .page-title .cyber-title-text{
+    background:linear-gradient(92deg,#0e7490,#7c3aed,#0e7490);background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text}
+  @keyframes titleFlow{from{background-position:0% 0}to{background-position:220% 0}}
+  @keyframes titleGlow{0%,100%{filter:drop-shadow(0 0 6px var(--glow-cyan))}
+    50%{filter:drop-shadow(0 0 17px var(--glow-violet))}}
+  .cyber-cursor{color:var(--blue);animation:cursorBlink 1.1s steps(1) infinite}
+  @keyframes cursorBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+  .ask-ai-btn{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;
+    padding:6px 16px;border:none;border-radius:999px;color:#fff;font-weight:700;font-size:1rem;
+    background:linear-gradient(92deg,#0e7490,#7c3aed,#0e7490);background-size:220% 100%;
+    animation:btnFlow 4s linear infinite,askPulse 2.6s ease-out infinite;cursor:pointer}
+  @keyframes btnFlow{from{background-position:0% 0}to{background-position:220% 0}}
+  @keyframes askPulse{0%{box-shadow:0 0 0 0 var(--glow-violet),0 0 18px var(--glow-violet)}
+    70%{box-shadow:0 0 0 11px transparent,0 0 26px var(--glow-cyan)}
+    100%{box-shadow:0 0 0 0 transparent,0 0 18px var(--glow-violet)}}
+  .search-bar{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;
+    min-height:52px;padding:10px 16px;text-align:left;cursor:pointer;font:inherit;
+    border:1px solid var(--line);border-radius:16px;background:var(--sheet);color:var(--ink2);
+    font-size:1rem;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 0 22px rgba(34,211,238,.08),0 10px 28px rgba(2,4,15,.28)}
+  .search-bar svg{flex:none;color:var(--ink2)}
+  .search-bar:hover{border-color:var(--blue)}
+  .hero-sub{font-size:1rem;color:var(--ink2);margin:6px 0 0}
+  .page-title{font-size:2.25rem;font-weight:700;margin:2px 0 0;line-height:1.15}
+  .hero-home>*{animation:heroIn .45s var(--ease-out) backwards}
+  .hero-home>*:nth-child(1){animation-delay:0ms}
+  .hero-home>*:nth-child(2){animation-delay:35ms}
+  .hero-home>*:nth-child(3){animation-delay:70ms}
+  .hero-home>*:nth-child(4){animation-delay:105ms}
+  .hero-home>*:nth-child(5){animation-delay:140ms}
+  .hero-home>*:nth-child(6){animation-delay:175ms}
+
+  /* --- glass sheet cards + travelling edge beam (editable) --- */
+  .card,.member,.layer,.note-card,.floor,.link-card,.plan,.stat,.adv-card,
+  .menu-card,.dash-stat,.deadline-card,.howfar,ul.check label,.calc{
+    position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;
+    background:var(--sheet);color:var(--ink);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 0 22px rgba(34,211,238,.08),0 10px 28px rgba(2,4,15,.28);
+    transition:border-color .3s ease,box-shadow .3s ease,transform .35s var(--ease-out)}
+  .card,.adv-card,.deadline-card{border-radius:20px}
+  .card::before,.adv-card::before,.menu-card::before,.dash-stat::before,.howfar::before,
+  .note-card::before,.floor::before,.link-card::before,.layer::before,.member::before{
+    content:"";position:absolute;top:0;left:0;width:45%;height:2px;border-radius:9999px;
+    background:linear-gradient(90deg,transparent,var(--blue),var(--accent),transparent);
+    opacity:.75;pointer-events:none;animation:edgeBeam 5.5s ease-in-out infinite alternate;z-index:1}
+  @keyframes edgeBeam{from{transform:translateX(-60%);opacity:.25}50%{opacity:.85}
+    to{transform:translateX(190%);opacity:.25}}
+  @media(hover:hover){
+    .menu-card:hover,.dash-stat:hover,.howfar:hover,.member:hover,.layer:hover,
+    .note-card:hover,.floor:hover,.link-card:hover,ul.check label:hover{
+      border-color:var(--blue);transform:translateY(-3px) scale(1.008);
+      box-shadow:0 0 30px var(--glow-cyan),0 0 52px var(--glow-violet)}}
+  .menu-card:active,.dash-stat:active,.howfar:active{transform:scale(.985);
+    border-color:var(--blue);box-shadow:0 0 30px var(--glow-cyan),0 0 52px var(--glow-violet)}
+
+  /* --- section headings: pulsing neon bar (editable) --- */
+  .sec-head{display:flex;align-items:center;gap:10px;border-bottom:none;padding-bottom:0;margin-bottom:4px}
+  .sec-head::before{content:"";flex:none;width:6px;height:28px;border-radius:9999px;
+    background:linear-gradient(180deg,var(--blue),var(--accent));
+    animation:barPulse 2.8s ease-in-out infinite}
+  .sec-head::after{display:none}
+  @keyframes barPulse{0%,100%{box-shadow:0 0 8px var(--glow-cyan);transform:scaleY(1)}
+    50%{box-shadow:0 0 18px var(--glow-violet);transform:scaleY(1.18)}}
+  h2{font-size:1.5rem;font-weight:700;color:var(--ink);text-shadow:none}
+  .lede{color:var(--ink2);font-size:1rem;margin:6px 0 16px}
+
+  /* --- deadline card with ring, echo rings, pulse (editable) --- */
+  .deadline-strip{display:flex;align-items:center;gap:16px;margin:10px 0 0;padding:14px;
+    border:1px solid var(--line);border-radius:20px;background:var(--sheet);color:var(--ink);
+    text-decoration:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    animation:deadlinePulse 3.4s ease-in-out infinite}
+  .deadline-strip.deadline-urgent{animation-duration:1.6s}
+  @keyframes deadlinePulse{
+    0%,100%{border-color:var(--line);
+      box-shadow:0 0 18px rgba(34,211,238,.10),0 10px 28px rgba(2,4,15,.28)}
+    50%{border-color:var(--blue);box-shadow:0 0 34px var(--glow-cyan),0 0 58px var(--glow-violet)}}
+  .deadline-ring-wrap{position:relative;flex:none;width:88px;height:88px;
+    animation:ringBreathe 3.4s ease-in-out infinite}
+  .deadline-urgent .deadline-ring-wrap{animation-duration:1.6s}
+  @keyframes ringBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  .deadline-ring-wrap::before,.deadline-ring-wrap::after{content:"";position:absolute;inset:4px;
+    border-radius:9999px;border:2px solid var(--blue);opacity:0;pointer-events:none;
+    animation:ringEcho 3.4s ease-out infinite}
+  .deadline-ring-wrap::after{border-color:var(--accent);animation-delay:1.7s}
+  .deadline-urgent .deadline-ring-wrap::before,
+  .deadline-urgent .deadline-ring-wrap::after{animation-duration:1.6s}
+  .deadline-urgent .deadline-ring-wrap::after{animation-delay:.8s}
+  @keyframes ringEcho{0%{transform:scale(.92);opacity:.55}70%{opacity:.12}
+    100%{transform:scale(1.28);opacity:0}}
+  .deadline-ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring-orbit{transform-origin:center;animation:ringSpin 10s linear infinite}
+  @keyframes ringSpin{to{transform:rotate(360deg)}}
+  .ring-arc{transition:stroke-dashoffset 1.1s var(--ease-out)}
+  .ring-days{position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center}
+  .ring-days b{font-size:1.875rem;line-height:1;font-weight:700;color:var(--ink);
+    animation:daysGlow 3.4s ease-in-out infinite}
+  @keyframes daysGlow{0%,100%{text-shadow:0 0 4px var(--glow-cyan)}
+    50%{text-shadow:0 0 16px var(--glow-violet)}}
+  .ring-days small{font-size:.75rem;color:var(--ink2)}
+  .ds-main{min-width:0;flex:1}
+  .ds-label{display:flex;align-items:center;gap:8px;font-size:1rem;font-weight:600;color:var(--blue)}
+  .ds-days{display:block;font-size:1.875rem;line-height:1.15;font-weight:700;color:var(--ink)}
+  .ds-date{display:block;font-size:1rem;font-weight:400;color:var(--ink2)}
+  .ds-change{display:inline-block;margin-top:6px;padding:2px 14px;border:1px solid var(--line);
+    border-radius:999px;font-size:.875rem;font-weight:600;color:var(--blue)}
+
+  /* --- dashboard: how-far card + stat cards (editable) --- */
+  .dash-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+    gap:8px;padding:14px 4px 0}
+  .dash-title{display:flex;align-items:center;gap:10px;font-size:1.5rem;font-weight:700;margin:0}
+  .dash-title::before{content:"";width:6px;height:28px;border-radius:9999px;
+    background:linear-gradient(180deg,var(--blue),var(--accent));
+    animation:barPulse 2.8s ease-in-out infinite}
+  .dash-head span{font-size:.875rem;color:var(--ink2)}
+  .howfar{display:block;margin-top:8px;padding:14px;text-decoration:none}
+  .howfar-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .howfar-top b{font-size:1.125rem}
+  .howfar-top output{font-size:1.5rem;font-weight:700;color:var(--blue)}
+  .howfar-bar{display:block;height:12px;margin-top:6px;border-radius:9999px;overflow:hidden;
+    background:var(--sky)}
+  .howfar-bar i{display:block;height:100%;width:0;border-radius:9999px}
+  .howfar-sub{display:block;margin-top:6px;font-size:.875rem;color:var(--ink2)}
+  .dash-stats{grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0 0}
+  @media(min-width:640px){.dash-stats{grid-template-columns:repeat(4,1fr)}}
+  .dash-stat{display:block;padding:14px;text-align:left;text-decoration:none}
+  .stat-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
+    border-radius:9999px;color:#fff;box-shadow:0 0 14px var(--glow-cyan);
+    transition:transform .3s var(--ease-spring)}
+  .dash-stat:hover .stat-icon{transform:scale(1.14) rotate(-6deg)}
+  .dash-stat b{display:block;margin-top:8px;font-size:1.5rem;line-height:1;color:var(--blue)}
+  .dash-stat .ds-name{display:block;margin-top:4px;font-size:1rem;font-weight:600;color:var(--ink)}
+  .dash-stat .ds-sub{display:block;margin-top:2px;font-size:.875rem;color:var(--ink2);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dash-actions{margin:10px 0 0}
+  .choose{display:none}
+
+  /* --- page choice rows (editable) --- */
+  .page-menu{grid-template-columns:1fr;gap:8px;margin:8px 0 28px}
+  @media(min-width:760px){.page-menu{grid-template-columns:1fr}}
+  .menu-card{flex-direction:row;align-items:center;gap:14px;min-height:60px;padding:10px 14px;
+    border-radius:16px}
+  .menu-card::after{content:"›";margin-left:auto;font-size:1.625rem;line-height:1;color:var(--ink2);
+    transition:transform .3s var(--ease-spring),color .3s ease}
+  .menu-card:hover::after{transform:translateX(5px);color:var(--blue)}
+  .mc-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;
+    width:40px;height:40px;border-radius:9999px;color:#fff;font-size:1.1rem;
+    box-shadow:0 0 16px var(--glow-cyan);animation:none}
+  .page-menu .menu-card:nth-child(1) .mc-icon{background:linear-gradient(135deg,#6d28d9,#a78bfa)}
+  .page-menu .menu-card:nth-child(2) .mc-icon{background:linear-gradient(135deg,#b45309,#f59e0b)}
+  .page-menu .menu-card:nth-child(3) .mc-icon{background:linear-gradient(135deg,#0e7490,#22d3ee)}
+  .mc-title{font-size:1.125rem;font-weight:700;line-height:1.2;margin:0}
+  .mc-text{font-size:.875rem;color:var(--ink2)}
+  .mc-go{display:none}
+
+  /* --- progress: flowing gradient + shimmer (editable) --- */
+  .progress,.big-progress,.howfar-bar{border:none;background:var(--sky)}
+  .progress i,.big-progress i,.howfar-bar i{position:relative;overflow:hidden;
+    background:linear-gradient(90deg,var(--blue),var(--accent),var(--blue));
+    background-size:220% 100%;box-shadow:0 0 14px var(--glow-cyan);
+    transition:width .8s var(--ease-out);animation:progressFlow 3.2s linear infinite}
+  @keyframes progressFlow{from{background-position:0% 0}to{background-position:220% 0}}
+  .progress i::after,.big-progress i::after,.howfar-bar i::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.45) 50%,transparent 80%);
+    transform:translateX(-110%);animation:progressShimmer 2.4s ease-in-out infinite}
+  @keyframes progressShimmer{0%{transform:translateX(-110%)}55%,100%{transform:translateX(110%)}}
+
+  /* --- buttons: ripple + glow, flowing primary (editable) --- */
+  .btn,.btn.primary,.chat-send,.page-nav a.next{
+    background:linear-gradient(92deg,#0e7490,#7c3aed,#0e7490);background-size:220% 100%;
+    border:none;color:#fff;border-radius:999px;font-weight:700;
+    animation:btnFlow 4s linear infinite,btnGlowPulse 3s ease-in-out infinite}
+  @keyframes btnGlowPulse{0%,100%{box-shadow:0 0 16px var(--glow-cyan)}
+    50%{box-shadow:0 0 28px var(--glow-violet)}}
+  .btn:not(.primary){background:var(--sheet);border:1px solid var(--line);color:var(--ink);
+    animation:none;box-shadow:none}
+  .btn:active,.top-btn:active,.toc-theme:active,.ask-ai-btn:active{transform:scale(.97)}
+  .ripple{background:radial-gradient(circle,rgba(255,255,255,.32) 0%,var(--glow-cyan) 42%,transparent 68%)}
+  input[type=checkbox]{accent-color:var(--accent);transition:transform .2s var(--ease-spring)}
+  input[type=checkbox]:checked{transform:scale(1.18)}
+  input,select,textarea{transition:border-color .25s ease,box-shadow .25s ease}
+  input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px var(--glow-cyan),0 0 18px var(--glow-violet)}
+  .search,.field input,.field select,.assign-row select,.meet-grid select,.meet-grid input,
+  .deadline-row input,.search-big{background:var(--sheet);color:var(--ink);
+    border:1px solid var(--line);border-radius:12px}
+  .subnav a{background:var(--sheet);border:1px solid var(--line);color:var(--ink);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .subnav a.active{background:linear-gradient(92deg,#0e7490,#7c3aed,#0e7490);
+    background-size:220% 100%;color:#fff;border-color:transparent;
+    box-shadow:0 0 16px var(--glow-cyan),0 0 26px var(--glow-violet)}
+  .page-nav a{background:var(--sheet);border:1px solid var(--line);color:var(--ink);border-radius:16px}
+  .deadline-card{background:var(--sheet);color:var(--ink)}
+  .deadline-card p{color:var(--ink2)}
+  .deadline-status{color:var(--blue)!important}
+  .count-box{background:var(--sky);border:1px solid var(--line);border-radius:16px}
+  .count-box b{color:var(--ink)}
+  .count-box span{color:var(--ink2)}
+
+  /* --- building: floating slabs, twinkling windows, slide (editable) --- */
+  .stack-stage{height:auto;padding:16px 14px 12px;overflow:hidden;border:1px solid var(--line);
+    border-radius:20px;background:var(--sheet);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .stack{position:relative;width:100%;height:auto;display:flex;flex-direction:column;gap:6px;
+    transform:none;animation:stackFloat 6s ease-in-out infinite;will-change:transform}
+  @keyframes stackFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .stack::after{content:"";height:8px;border-radius:9999px;margin-top:2px;
+    background:linear-gradient(90deg,var(--blue),var(--accent),var(--blue));
+    background-size:220% 100%;animation:btnFlow 3.5s linear infinite,groundGlow 3s ease-in-out infinite}
+  @keyframes groundGlow{0%,100%{box-shadow:0 0 12px var(--glow-cyan)}
+    50%{box-shadow:0 0 26px var(--glow-violet)}}
+  .slab{position:relative;inset:auto;width:100%;min-height:64px;padding:10px 14px;
+    border:1px solid var(--line);border-radius:8px;background:var(--sky);color:var(--ink);
+    transform:none;box-shadow:0 0 14px rgba(34,211,238,.10);overflow:hidden;
+    animation:slabIn .55s var(--ease-spring) backwards;
+    transition:border-color .3s ease,box-shadow .3s ease,transform .35s var(--ease-spring)}
+  .slab[data-floor="3"]{animation-delay:0ms}.slab[data-floor="2"]{animation-delay:70ms}
+  .slab[data-floor="1"]{animation-delay:140ms}.slab[data-floor="0"]{animation-delay:210ms}
+  @keyframes slabIn{from{opacity:.15;transform:translateY(-26px) scale(.96)}
+    to{opacity:1;transform:translateY(0) scale(1)}}
+  .slab::before{content:"";position:absolute;top:6px;bottom:6px;right:64px;width:72px;
+    border:none;transform:none;opacity:.5;pointer-events:none;
+    background-image:
+      radial-gradient(2.5px 2.5px at 8px 8px,#fbbf24 50%,transparent 51%),
+      radial-gradient(2.5px 2.5px at 30px 8px,#22d3ee 50%,transparent 51%),
+      radial-gradient(2.5px 2.5px at 52px 8px,#ffffff 50%,transparent 51%),
+      radial-gradient(2.5px 2.5px at 19px 24px,#a78bfa 50%,transparent 51%),
+      radial-gradient(2.5px 2.5px at 41px 24px,#fbbf24 50%,transparent 51%),
+      radial-gradient(2.5px 2.5px at 63px 24px,#22d3ee 50%,transparent 51%);
+    background-size:72px 36px;animation:windowsTwinkle 3.6s ease-in-out infinite}
+  @keyframes windowsTwinkle{0%,100%{opacity:.28}50%{opacity:.65}}
+  .slab::after{display:none}
+  .slab:hover,.slab:active{border-color:var(--blue);transform:translateX(7px) scale(1.015);
+    box-shadow:0 0 24px var(--glow-cyan),0 0 38px var(--glow-violet)}
+  .slab.selected{border-color:var(--blue);transform:none;
+    box-shadow:0 0 24px var(--glow-cyan),0 0 38px var(--glow-violet);
+    animation:slabIn .55s var(--ease-spring) backwards}
+  .slab .sl-name{position:static;display:block;font-size:1.05rem;font-weight:700;text-shadow:none}
+  .slab .sl-sub{position:static;display:block;font-size:.9rem;font-weight:400;color:var(--ink2)}
+  .slab .sl-pct{position:absolute;right:14px;top:50%;bottom:auto;transform:translateY(-50%);
+    background:var(--sheet);border:1px solid var(--line);color:var(--blue)}
+  .slab.selected .sl-pct{transform:translateY(-50%) scale(1.1)}
+  .stack-hint{position:static;margin:10px 0 0}
+  .stack-stage::before{display:none}
+
+  /* --- bottom nav: glass, travelling beam, icon pill (editable) --- */
+  nav.toc{background:var(--sheet);border-top:1px solid var(--line);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 -6px 28px rgba(34,211,238,.12)}
+  nav.toc::before{content:"";position:absolute;top:-1px;left:0;width:34%;height:2px;
+    background:linear-gradient(90deg,transparent,var(--blue),var(--accent),transparent);
+    animation:navBeam 4.5s ease-in-out infinite alternate;pointer-events:none;z-index:1}
+  @keyframes navBeam{from{transform:translateX(-40%);opacity:.3}50%{opacity:1}
+    to{transform:translateX(240%);opacity:.3}}
+  .toc-in{max-width:768px;padding:4px 8px}
+  .toc a.page-link{min-height:64px;gap:2px;padding:8px 6px;font-size:1rem;font-weight:600;
+    color:var(--ink2);background:transparent;border-radius:0;box-shadow:none}
+  .toc a.page-link:hover{background:transparent;color:var(--ink)}
+  .toc a.page-link .nav-icon{display:inline-flex;align-items:center;justify-content:center;
+    padding:4px 16px;border-radius:9999px;font-size:1.15rem;line-height:1.2;
+    transition:transform .3s var(--ease-spring)}
+  .toc a.page-link:hover .nav-icon{transform:translateY(-3px) scale(1.1)}
+  .toc a.page-link.active{background:transparent;color:var(--blue);box-shadow:none;animation:none}
+  .toc a.page-link.active .nav-icon{color:#fff;
+    background:linear-gradient(92deg,#0e7490,#7c3aed,#0e7490);background-size:220% 100%;
+    box-shadow:0 0 16px var(--glow-cyan),0 0 26px var(--glow-violet);
+    animation:navPop .45s var(--ease-spring) backwards,btnFlow 4s linear infinite}
+  @keyframes navPop{0%{transform:scale(.8) translateY(4px)}
+    60%{transform:scale(1.12) translateY(-2px)}100%{transform:scale(1) translateY(0)}}
+  #backTop{background:var(--sheet);border:1px solid var(--line);color:var(--ink);
+    bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+  /* --- AI panel: spring slide, greeting fully visible (editable) --- */
+  .chat-fab{display:none!important}
+  .chat-panel{right:12px;left:12px;width:auto;max-width:400px;margin-left:auto;
+    bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    height:auto;max-height:calc(100dvh - 11rem);min-height:min(420px,calc(100dvh - 11rem));
+    border:1px solid var(--line);border-radius:20px;background:var(--sheet);color:var(--ink);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 0 22px rgba(34,211,238,.08),0 10px 28px rgba(2,4,15,.28);
+    transform-origin:bottom right}
+  @media(min-width:640px){.chat-panel{right:20px;left:auto;width:400px}}
+  .chat-panel:not([hidden]){animation:aiSlide .5s var(--ease-spring) backwards}
+  @keyframes aiSlide{from{opacity:.15;transform:translateY(46px) scale(.94)}
+    to{opacity:1;transform:translateY(0) scale(1)}}
+  .chat-head{background:var(--sky);border-bottom:1.5px solid var(--line);padding:16px;
+    align-items:center}
+  .chat-head h2{font-size:1.125rem;color:var(--ink)}
+  .chat-head p{font-size:.875rem;color:var(--ink2)}
+  .chat-close{border:1px solid var(--line);border-radius:12px;color:var(--ink2);
+    background:transparent;width:36px;height:36px}
+  .chat-msgs{flex:1;min-height:0;overflow-y:auto;padding:14px 12px 12px;gap:10px;
+    background:transparent;background-image:none;scroll-padding-top:14px}
+  .msg{flex:none;max-width:88%;padding:8px 12px;border-radius:16px;font-size:.9375rem;
+    line-height:1.55;animation:chatMsgIn .4s var(--ease-spring) backwards}
+  @keyframes chatMsgIn{from{opacity:.15;transform:translateY(12px) scale(.95)}
+    to{opacity:1;transform:translateY(0) scale(1)}}
+  .msg.bot{background:var(--sky);border:1px solid var(--line);color:var(--ink);box-shadow:none}
+  .msg.user{background:var(--blue);border:1px solid var(--line);color:#03202b}
+  html[data-theme="light"] .msg.user{color:#fff}
+  .msg.typing::after{content:"";animation:typingDots 1.2s steps(4) infinite}
+  .chat-chips{background:transparent;padding:0 12px 8px;gap:6px}
+  .chat-chips button{min-height:36px;padding:4px 10px;font-size:.75rem;font-weight:500;
+    border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink)}
+  .chat-form{background:transparent;border-top:1px solid var(--line);padding:12px;
+    padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .chat-form input{border:1px solid var(--line);border-radius:12px;background:var(--sheet);
+    color:var(--ink);min-height:48px}
+  .chat-mic{width:48px;min-height:48px;border:1px solid var(--line);background:var(--sheet);
+    color:var(--blue)}
+
+  /* --- page transitions + staggered entrances (editable timing) --- */
+  @keyframes pageInRight{from{opacity:.12;transform:translate(22px,16px) scale(.985)}
+    to{opacity:1;transform:translate(0,0) scale(1)}}
+  @keyframes pageInLeft{from{opacity:.12;transform:translate(-22px,16px) scale(.985)}
+    to{opacity:1;transform:translate(0,0) scale(1)}}
+  main.enter-right,main.enter-up{animation:pageInRight .45s var(--ease-out) backwards}
+  main.enter-left{animation:pageInLeft .45s var(--ease-out) backwards}
+  .hero-in.enter-right,.hero-in.enter-up{animation:pageInRight .45s var(--ease-out) backwards}
+  .hero-in.enter-left{animation:pageInLeft .45s var(--ease-out) backwards}
+  @keyframes cardIn{from{opacity:.12;transform:translateY(18px) scale(.94)}
+    to{opacity:1;transform:translateY(0) scale(1)}}
+  html.anim-ready .reveal.in{animation:cardIn .45s var(--ease-spring) backwards;
+    animation-delay:calc(var(--i,0)*55ms)}
+
+  @media print{
+    .cyber-fx,.search-bar,.ask-ai-btn,.dash-head,.howfar{display:none!important}
+    body{animation:none!important}
+    .deadline-strip{animation:none!important}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important}
+    .cyber-fx{display:none!important}
+    body{animation:none!important}
+    .slab:hover,.slab:active,.menu-card:active{transform:none}
+    html.anim-ready .reveal{opacity:1!important}
+  }
+
+  /* re-assert editable look over older dark-mode rules (specificity) */
+  html[data-theme] h1,html[data-theme] .page-title{background:none;animation:none;filter:none;color:var(--ink)}
+  html[data-theme="dark"] .topbar-name,html[data-theme="light"] .topbar-name{color:var(--ink2)}
+  html[data-theme] h2{color:var(--ink);text-shadow:none}
+  html[data-theme] .card,html[data-theme] .member,html[data-theme] .layer,
+  html[data-theme] .note-card,html[data-theme] .floor,html[data-theme] .link-card,
+  html[data-theme] .plan,html[data-theme] .stat,html[data-theme] .adv-card,
+  html[data-theme] .menu-card,html[data-theme] .dash-stat,html[data-theme] .howfar,
+  html[data-theme] ul.check label{
+    background:var(--sheet);border:1px solid var(--line);color:var(--ink);
+    box-shadow:0 0 22px rgba(34,211,238,.08),0 10px 28px rgba(2,4,15,.28)}
+  html[data-theme] .page-menu .menu-card:nth-child(1),
+  html[data-theme] .page-menu .menu-card:nth-child(2),
+  html[data-theme] .page-menu .menu-card:nth-child(3){
+    background:var(--sheet);border:1px solid var(--line);
+    box-shadow:0 0 22px rgba(34,211,238,.08),0 10px 28px rgba(2,4,15,.28)}
+  html[data-theme] .menu-card:hover{border-color:var(--blue);
+    box-shadow:0 0 30px var(--glow-cyan),0 0 52px var(--glow-violet)}
+  html[data-theme] .mc-title{color:var(--ink)}
+  html[data-theme] .dash-stat b,html[data-theme] .dash-stat:nth-child(2) b,
+  html[data-theme] .dash-stat:nth-child(3) b{color:var(--blue);text-shadow:none}
+  html[data-theme] .deadline-strip{background:var(--sheet);border:1px solid var(--line);
+    color:var(--ink);animation:deadlinePulse 3.4s ease-in-out infinite}
+  html[data-theme] .deadline-strip.deadline-urgent{animation-duration:1.6s}
+  html[data-theme] .hero-home>.deadline-strip{
+    animation:heroIn .45s var(--ease-out) backwards,deadlinePulse 3.4s ease-in-out infinite}
+  html[data-theme] .hero-home>.deadline-strip.deadline-urgent{animation-duration:.45s,1.6s}
+  html[data-theme] .ds-label{color:var(--blue)}
+  html[data-theme] .ds-days{color:var(--ink);text-shadow:none}
+  html[data-theme] .ds-date{color:var(--ink2)}
+  html[data-theme] .deadline-card{background:var(--sheet);border:1px solid var(--line);
+    color:var(--ink);animation:none}
+  html[data-theme] .deadline-card p{color:var(--ink2)}
+  html[data-theme] .deadline-status{color:var(--blue)!important}
+  html[data-theme] .count-box{background:var(--sky);border:1px solid var(--line);box-shadow:none}
+  html[data-theme] .count-box b{color:var(--ink);animation:none}
+  html[data-theme] .count-box span{color:var(--ink2)}
+  html[data-theme] .progress,html[data-theme] .big-progress{background:var(--sky);border:none}
+  html[data-theme] .progress i,html[data-theme] .big-progress i{
+    background:linear-gradient(90deg,var(--blue),var(--accent),var(--blue));
+    background-size:220% 100%;animation:progressFlow 3.2s linear infinite;
+    box-shadow:0 0 14px var(--glow-cyan)}
+  html[data-theme] .overall-top output{color:var(--blue);text-shadow:none}
+  html[data-theme] nav.toc{background:var(--sheet);border-top:1px solid var(--line);
+    box-shadow:0 -6px 28px rgba(34,211,238,.12)}
+  html[data-theme] .toc a.page-link{color:var(--ink2);background:transparent;box-shadow:none}
+  html[data-theme] .toc a.page-link:hover{background:transparent;color:var(--ink)}
+  html[data-theme] .toc a.page-link.active{background:transparent;color:var(--blue);
+    box-shadow:none;animation:none}
+  html[data-theme] .subnav a{background:var(--sheet);border:1px solid var(--line);color:var(--ink)}
+  html[data-theme] .subnav a.active{background:linear-gradient(92deg,#0e7490,#7c3aed,#0e7490);
+    background-size:220% 100%;color:#fff;border-color:transparent;animation:btnFlow 4s linear infinite}
+  html[data-theme] .btn.primary,html[data-theme] .chat-send,html[data-theme] .page-nav a.next{
+    background:linear-gradient(92deg,#0e7490,#7c3aed,#0e7490);background-size:220% 100%;color:#fff}
+  html[data-theme] .btn:not(.primary){background:var(--sheet);border:1px solid var(--line);color:var(--ink)}
+  html[data-theme] .top-btn,html[data-theme] .toc-theme{background:var(--sheet);
+    border:1px solid var(--line);color:var(--ink)}
+  html[data-theme] .search,html[data-theme] .field input,html[data-theme] .field select,
+  html[data-theme] .chat-form input,html[data-theme] .assign-row select,
+  html[data-theme] .meet-grid select,html[data-theme] .meet-grid input,
+  html[data-theme] .deadline-row input,html[data-theme] .search-big{
+    background:var(--sheet);color:var(--ink);border:1px solid var(--line)}
+  html[data-theme] .deadline-row button{color:var(--blue);border:1px solid var(--line);
+    background:transparent;border-radius:999px}
+  html[data-theme] .chat-panel{background:var(--sheet);border:1px solid var(--line)}
+  html[data-theme] .chat-head{background:var(--sky)}
+  html[data-theme] .chat-msgs{background:transparent}
+  html[data-theme] .msg.bot{background:var(--sky);border:1px solid var(--line);color:var(--ink)}
+  html[data-theme] .msg.user{background:var(--blue)}
+  html[data-theme] .chat-chips,html[data-theme] .chat-form{background:transparent}
+  html[data-theme] .chat-chips button{background:var(--sheet);border:1px solid var(--line);color:var(--ink)}
+  html[data-theme] .chat-mic{background:var(--sheet);border:1px solid var(--line);color:var(--blue)}
+  html[data-theme] .result{background:var(--sky2);border:1px solid var(--line);color:var(--ink)}
+  html[data-theme] .page-nav a{background:var(--sheet);border:1px solid var(--line);color:var(--ink)}
+  html[data-theme] a{color:var(--blue)}
+  html[data-theme] .deadline-strip,html[data-theme] .dash-stat,html[data-theme] .howfar,
+  html[data-theme] .menu-card{color:var(--ink);text-decoration:none}
+  .title-row{animation:heroIn .45s var(--ease-out) 35ms backwards}
+  .search-bar{animation:heroIn .45s var(--ease-out) 70ms backwards}
+  @media (prefers-reduced-motion:reduce){
+    html[data-theme] .deadline-strip,html[data-theme] .hero-home>.deadline-strip{animation:none!important}
+  }
+
+  /* audit fixes: icons centred, no truncated stat text, meeting fields fit */
+  .dash-stat .stat-icon{display:inline-flex;margin-top:0}
+  .stat-icon svg,.mc-icon svg,.nav-icon svg,.search-bar svg,.ask-ai-btn svg{display:block}
+  .dash-stat .ds-sub{white-space:normal;overflow:visible;text-overflow:clip}
+  .search-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meet-grid>*{min-width:0}
+  .meet-grid select,.meet-grid input,.assign-row select{min-width:0;max-width:100%}
+  .dash-head{flex-wrap:nowrap}
+  .dash-head>span{white-space:nowrap;text-align:right}
+  @media(max-width:480px){.dash-title{font-size:1.35rem}.dash-head>span{font-size:.8125rem}}
+
+  /* Plans/Tools header like editable: page title replaces Group 1,
+     subtitle under it, then search */
+  .hero-in{display:flex;flex-direction:column}
+  .topbar{order:1}.title-row{order:2}.search-bar{order:3}
+  .hero-home{order:4}.hero-page{order:5}
+  .plans-title,.tools-title{display:none}
+  html[data-page="plans"] .title-row h1,html[data-page="tools"] .title-row h1{display:none}
+  html[data-page="plans"] .plans-title,html[data-page="tools"] .tools-title{display:block}
+  html[data-page="plans"] .hero-plans,html[data-page="tools"] .hero-tools{order:3}
+  html[data-page="plans"] .search-bar,html[data-page="tools"] .search-bar{order:4}
+
+  html[data-theme] .slab[data-floor]{background:var(--sky);color:var(--ink)}
+  .slab::before{left:auto}
+
 </style>
 <script>
 /* Pick the starting page before first paint: #home / #plans / #tools,
@@ -1417,48 +1983,78 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
 <header class="hero">
   <div class="hero-in">
     <div class="topbar">
-      <span class="topbar-name">Nexus Void Lab</span>
+      <span class="topbar-name">Architectural drafting</span>
       <span class="top-actions">
-        <button type="button" class="top-btn" id="searchOpen" aria-haspopup="dialog" aria-controls="searchSheet">🔍 <span data-am="ፈልግ">Search</span></button>
         <button type="button" class="top-btn" id="langToggle" aria-pressed="false" title="Amharic / English">አማርኛ</button>
-        <button type="button" class="toc-theme" id="themeToggle" aria-pressed="false" aria-label="Switch dark or light mode" title="Dark / light mode">🌙 Dark</button>
+        <button type="button" class="toc-theme" id="themeToggle" aria-pressed="false" aria-label="Switch dark or light mode" title="Dark / light mode">☾ Dark</button>
       </span>
     </div>
+    <div class="title-row">
+      <h1><span class="cyber-title-text">Group 1</span><span class="cyber-cursor" aria-hidden="true">_</span></h1>
+      <p class="page-title plans-title"><span class="cyber-title-text plans-title-text">Plans</span></p>
+      <p class="page-title tools-title"><span class="cyber-title-text tools-title-text">Tools</span></p>
+      <button type="button" class="ask-ai-btn" id="askAiTop" aria-haspopup="dialog" aria-controls="chatPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Ask AI</button>
+    </div>
+    <button type="button" class="search-bar" id="searchOpen" aria-haspopup="dialog" aria-controls="searchSheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-am="ሁሉንም ፈልግ… አባል፣ ንብርብር፣ ሥራ፣ ክፍል">Search everything… member, layer, task, room</span></button>
     <div class="hero-home">
-      <h1>Group 1</h1>
-      <p class="hero-sub">4-floor building · AutoCAD assignment.<br>Everything our group needs, in one place.</p>
-      <a class="deadline-strip" href="#deadline">
-        <span class="ds-label">⏳ Deadline</span>
-        <span class="ds-date" id="heroDate">Saturday 2 January 2027</span>
-        <span class="ds-days" id="heroDays">Tap to see the countdown and progress →</span>
+      <a class="deadline-strip" href="#deadline" aria-label="Deadline — tap for countdown and progress">
+        <span class="deadline-ring-wrap" aria-hidden="true">
+          <svg viewBox="0 0 88 88">
+            <defs><linearGradient id="deadlineRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#a78bfa"/>
+            </linearGradient></defs>
+            <circle cx="44" cy="44" r="34" fill="none" stroke="var(--sky)" stroke-width="7"/>
+            <circle class="ring-arc" id="heroRingArc" cx="44" cy="44" r="34" fill="none"
+              stroke="url(#deadlineRingGrad)" stroke-width="7" stroke-linecap="round"
+              stroke-dasharray="213.63" stroke-dashoffset="122.07"
+              style="filter:drop-shadow(0 0 6px var(--glow-cyan))"/>
+            <circle class="ring-orbit" cx="44" cy="44" r="41" fill="none"
+              stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="3 7" opacity="0.65"/>
+          </svg>
+          <span class="ring-days"><b id="heroRingDays">6</b><small id="heroRingUnit">days</small></span>
+        </span>
+        <span class="ds-main">
+          <span class="ds-label"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M12 14v4M10 16h4"/></svg> <span data-am="የመጨረሻ ቀን">Deadline</span></span>
+          <span class="ds-days" id="heroDays">6 days left</span>
+          <span class="ds-date" id="heroDate">Saturday, January 2, 2027</span>
+          <span class="ds-change">Change date</span>
+        </span>
+      </a>
+      <div class="dash-head">
+        <p class="dash-title">Project dashboard</p>
+        <span>Tap a card to go there</span>
+      </div>
+      <a class="howfar" href="#deadline" aria-label="Progress — tap to see progress">
+        <span class="howfar-top"><b>How far are we?</b><output id="heroOverall">0%</output></span>
+        <span class="howfar-bar" aria-hidden="true"><i id="heroOverallBar"></i></span>
+        <span class="howfar-sub" id="heroOverallSub">Floors 0% drawn · Tasks 0 of 8 done</span>
       </a>
       <div class="dash-stats" aria-label="Project at a glance">
-        <div class="dash-stat"><b>07</b><span>Members</span></div>
-        <div class="dash-stat"><b>25</b><span>CAD layers</span></div>
-        <div class="dash-stat"><b>04</b><span>Floor levels</span></div>
+        <a class="dash-stat" href="#members"><span class="stat-icon" style="background:linear-gradient(135deg,#0e7490,#22d3ee)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b>7</b><span class="ds-name">Members</span><span class="ds-sub">Edl · leader</span></a>
+        <a class="dash-stat" href="#floors"><span class="stat-icon" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg></span><b>4</b><span class="ds-name">Floor plans</span><span class="ds-sub" id="heroFloorsSub">0% drawn · scale 1:50</span></a>
+        <a class="dash-stat" href="#layers"><span class="stat-icon" style="background:linear-gradient(135deg,#0f766e,#34d399)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><b>25</b><span class="ds-name">CAD layers</span><span class="ds-sub">Exact group standard</span></a>
+        <a class="dash-stat" href="#tasks"><span class="stat-icon" style="background:linear-gradient(135deg,#b45309,#f59e0b)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg></span><b id="heroTasks">0/8</b><span class="ds-name">Tasks done</span><span class="ds-sub" id="heroTasksSub">8 still open</span></a>
       </div>
       <div class="dash-actions">
-        <a class="btn primary" href="#floors">📐 See the floor plans</a>
-        <button class="btn" type="button" id="printSummaryBtn">📋 Project summary</button>
+        <a class="btn primary" href="#floors">See the floor plans</a>
+        <button class="btn" type="button" id="printSummaryBtn">Project summary</button>
       </div>
       <p class="choose">What do you need? Tap one card:</p>
     </div>
     <div class="hero-page hero-plans">
-      <p class="page-title">📐 Plans</p>
-      <p class="hero-sub">Floor plans, axis sizes, layer names and building notes.<br>Tap a button to jump to that part.</p>
+      <p class="hero-sub">Your floor plans first, then floors, building size and the layers list.</p>
     </div>
     <div class="hero-page hero-tools">
-      <p class="page-title">🧰 Tools</p>
-      <p class="hero-sub">Calculators, the print checklist, decisions and free links.<br>Tap a button to jump to that part.</p>
+      <p class="hero-sub">Clean summary first, then check before printing, calculators, decisions, links and notes.</p>
     </div>
   </div>
 </header>
 
 <nav class="toc" aria-label="Pages">
   <div class="toc-in">
-    <a class="page-link" href="#home" data-page-link="home"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></a>
-    <a class="page-link" href="#plans" data-page-link="plans"><span class="nav-icon" aria-hidden="true">📐</span><span>Plans</span></a>
-    <a class="page-link" href="#tools" data-page-link="tools"><span class="nav-icon" aria-hidden="true">🧰</span><span>Tools</span></a>
+    <a class="page-link" href="#home" data-page-link="home"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span>Home</span></a>
+    <a class="page-link" href="#plans" data-page-link="plans"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg></span><span>Plans</span></a>
+    <a class="page-link" href="#tools" data-page-link="tools"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 8.7 15.3 2.7a1 1 0 0 0-1.4 0L2.7 13.9a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10.1a1 1 0 0 0 0-1.4Z"/><path d="m7.5 10.5 2 2M10.5 7.5l2 2M13.5 4.5l2 2"/></svg></span><span>Tools</span></a>
   </div>
 </nav>
 
@@ -1713,7 +2309,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   <!-- Floors -->
   <section id="floors">
     <div class="sec-head"><span class="sec-no">05</span><h2>Floor plans</h2></div>
-    <p class="lede">These are the <b>group’s own floor plans</b> from the All Floor Plans sheets, scale <b>1:50</b> — tap or click any plan to open it full size. Axes <b>A–F</b> across (600 + 200 + 702 + 200 + 600 = 2302 cm), axis <b>5 at the top to 1 at the bottom</b> (503 × 4 = 2012 cm), stair + verandah at the axis-5 end between C–D, entrance at the centre of the axis-1 side into the courtyard. <b>N ↓ north points down</b> (axis-1 side at the bottom is north — <b>to confirm</b>). Who draws which floor: <b>Ground = Edl, First = Abdu, Second = meli, Third = yosa 16</b> (change it in Team plan on Home).</p>
+    <p class="lede">These are the <b>group’s own floor plans</b> from the All Floor Plans sheets, scale <b>1:50</b> — tap or click any plan to open it full size. Axes <b>A–F</b> across (600 + 200 + 702 + 200 + 600 = 2302 cm), axis <b>5 at the top to 1 at the bottom</b> (503 × 4 = 2012 cm), stair + verandah at the axis-5 end between C–D, entrance at the centre of the axis-1 side into the courtyard. <b>N ↓ north points down</b> (axis-1 side at the bottom is north — <b>to confirm</b>). Who draws which floor: <b>Ground = Edl, First = Last void | K (Abdu), Second = meli, Third = yosa 16</b> (change it in Team plan on Home).</p>
     <div class="correction" role="note">
       <span class="corr-title">Correction applied in the plans below — stair UP, no door on 1st, 2nd, 3rd</span>
       <p><b>Fixed in the plan images:</b> the stair arrow now points <b>UP</b> with an <b>UP</b> label on <b>all floors</b> (Ground, First, Second and Third — <b>not DN</b>), and the <b>door and bottom wall at the stair/verandah have been removed on First, Second and Third</b> — there is <b>no door and no room</b> there on the upper floors. The door/room at the stair stays <b>only on the Ground floor</b>. Draw it the same way in CAD.</p>
@@ -2038,7 +2634,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
 
   /* ---------- members ---------- */
   var members=[
-    {name:"Last void | K",color:"#1d6fb8"},
+    {name:"Last void | K",color:"#1d6fb8",tag:"Abdu"},
     {name:"Hamza",color:"#2e9db8"},
     {name:"ABREHAM",color:"#14548e"},
     {name:"Abna",color:"#7a5fb5"},
@@ -2048,7 +2644,8 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   ];
   $("memberList").innerHTML=members.map(function(m){
     return '<span class="member"><span class="avatar" style="background:'+m.color+'">'+m.name.charAt(0)+'</span>'+m.name+
-      (m.leader?' <span class="leader-tag">Leader</span>':"")+"</span>";
+      (m.leader?' <span class="leader-tag">Leader</span>':"")+
+      (m.tag?' <span class="leader-tag">'+m.tag+"</span>":"")+"</span>";
   }).join("");
 
   /* ---------- axis data (cumulative distances) ---------- */
@@ -2167,6 +2764,13 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       });
       $(barId).style.width=(items.length?done/items.length*100:0)+"%";
       $(labelId).textContent=done+" of "+items.length+" "+verb;
+      if(listId==="taskList"){
+        var ht=document.getElementById("heroTasks"),hts=document.getElementById("heroTasksSub"),
+            sub=document.getElementById("heroOverallSub"),ho=document.getElementById("heroOverall");
+        if(ht)ht.textContent=done+"/"+items.length;
+        if(hts)hts.textContent=(items.length-done)+" still open";
+        if(sub&&ho)sub.textContent="Floors "+ho.textContent.replace("%","")+"% drawn · Tasks "+done+" of "+items.length+" done";
+      }
     }
     ul.addEventListener("change",update);update();
   }
@@ -2185,7 +2789,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     {t:"Roof type",d:"Flat or pitched, and how it is drawn."},
     {t:"Scale 1:50 — decided; sheet size to confirm",d:"All Floor Plans sheets are 1:50 — use 1:50. An earlier sheet’s 1:100 on A3 is superseded; confirm sheet size (A1) before plotting, and put the north arrow pointing down (axis-1 side at the bottom is north — to confirm) on every plan."},
     {t:"Deadline — Saturday 2 January 2027",d:"6 days from Sunday 27 December 2026. Countdown is at the top of this page — finish, check layers together, and plot before this date."},
-    {t:"Who draws which floor — decided",d:"Ground = Edl, First = Abdu, Second = meli, Third = yosa 16. Change it any time in Team plan on the Home page."},
+    {t:"Who draws which floor — decided",d:"Ground = Edl, First = Last void | K (Abdu), Second = meli, Third = yosa 16. Change it any time in Team plan on the Home page."},
     {t:"Four door materials — decided from the DWG",d:"DOOR ALUMINIUM, DOOR STEEL, DOOR WOOD and DOOR GLASS (all 0.25). Still to agree: which doors are which material. Also agree the balcony slab/floor layer — there is no BALCONY layer in the file."}
   ],"decided");
   checklist("taskList","taskBar","taskLabel",[
@@ -2203,7 +2807,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   $("copySummary").addEventListener("click",function(){
     var text=[
       "GROUP 1 — 4-FLOOR BUILDING (AutoCAD assignment)",
-      "Members: Last void | K, Hamza, ABREHAM, Abna, Edl (leader), yosa 16, meli",
+      "Members: Last void | K (Abdu), Hamza, ABREHAM, Abna, Edl (leader), yosa 16, meli",
       "",
       "Axis grid (cm): across 600+200+702+200+600 = 2302 (23.02 m); down 503+503+503+503 = 2012 (20.12 m). Columns: one at every axis crossing (A-F x 1-5 = 30), centred on the intersection.",
       "Dimensions decided: use the earlier dimensions everywhere in AutoCAD.",
@@ -2299,15 +2903,13 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
 <section class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
   <div class="chat-head">
     <div>
-      <h2 id="chatTitle">Ask AI</h2>
-      <p>Ask about layers, floors, the stair or scale. Simple English, quick answers.</p>
+      <h2 id="chatTitle">Ask Group 1 AI</h2>
+      <p>Simple answers from this hub</p>
     </div>
     <button type="button" class="chat-close" id="chatClose" aria-label="Close AI chat">&times;</button>
   </div>
   <div class="chat-msgs" id="chatMsgs" aria-live="polite">
-    <div class="msg bot">Hello! I am the Group 1 assistant.
-Ask me, for example: “Which layer for doors?” or “Stair UP or DN?”
-You can also tap a question below.</div>
+    <div class="msg bot">Hello, Group 1! Ask me about members, axis dimensions, layers, floors and rooms, the stair, scale, tasks, decisions, calculators, or AutoCAD tips.</div>
   </div>
   <div class="chat-chips" id="chatChips" aria-label="Suggested questions">
     <button type="button">Stair UP or DN?</button>
@@ -2336,13 +2938,17 @@ You can also tap a question below.</div>
   function openChat(){
     lastFocus=document.activeElement;
     panel.hidden=false; fab.hidden=true; fab.setAttribute("aria-expanded","true");
-    msgs.scrollTop=msgs.scrollHeight;
+    /* greeting first: never open scrolled past its top */
+    msgs.scrollTop=msgs.children.length<=1?0:msgs.scrollHeight;
     setTimeout(function(){ input.focus(); },30);
   }
   function closeChat(){
     panel.hidden=true; fab.hidden=false; fab.setAttribute("aria-expanded","false");
-    fab.focus();
+    var top=document.getElementById("askAiTop");
+    if(top)top.focus(); else fab.focus();
   }
+  var askTop=document.getElementById("askAiTop");
+  if(askTop)askTop.addEventListener("click",openChat);
   fab.addEventListener("click",openChat);
   closeBtn.addEventListener("click",closeChat);
   document.querySelectorAll("[data-open-chat]").forEach(function(b){ b.addEventListener("click",openChat); });
@@ -2398,8 +3004,8 @@ You can also tap a question below.</div>
   var INTENTS=[
     {k:["stair up","up or dn","dn or up","arrow","stair direction","up or down"],a:"**Stair arrow = UP on all 4 floors** — Ground, First, Second and Third. **Not DN** on the upper floors.\n\nAlso: the door/room at the stair is **only on Ground**. On First, Second and Third there is **no door and no room** there — draw none in CAD.\n\nSee [Floors](#floors)."},
     {k:["door at the stair","door near stair","room at the stair","no door","door on first","door on second","door on third","upper floor door"],a:"The door/room at the stair/verandah is **only on the Ground floor**.\nOn **First, Second and Third: no door, no room** there. The plans on this page already have it removed — draw it the same way in CAD."},
-    {k:["who is the leader","leader","owner","who leads","edl"],a:"**Edl is the group leader** of Group 1.\nThe 7 members: Last void | K, Hamza, ABREHAM, Abna, **Edl (Leader)**, yosa 16 and meli.\n\nSee [Members](#members)."},
-    {k:["member","who is in","group members","how many people","how many members","team"],a:"Group 1 has **7 members**:\n• Last void | K\n• Hamza\n• ABREHAM\n• Abna\n• **Edl — Leader**\n• yosa 16\n• meli"},
+    {k:["who is the leader","leader","owner","who leads","edl"],a:"**Edl is the group leader** of Group 1.\nThe 7 members: Last void | K (Abdu), Hamza, ABREHAM, Abna, **Edl (Leader)**, yosa 16 and meli.\n\nSee [Members](#members)."},
+    {k:["member","who is in","group members","how many people","how many members","team"],a:"Group 1 has **7 members**:\n• Last void | K (Abdu)\n• Hamza\n• ABREHAM\n• Abna\n• **Edl — Leader**\n• yosa 16\n• meli"},
     {k:["axis","grid size","dimensions","dimension of building","building size","footprint","how big","width","depth","2302","2012","503","600","702"],a:"**Axis sizes (decided — use these everywhere):**\n• Across A→F: **600 + 200 + 702 + 200 + 600 = 2302 cm = 23.02 m**\n• Down 5→1: **503 × 4 = 2012 cm = 20.12 m**\n• Footprint: **463.16 m²** per floor, **1,852.65 m²** for 4 floors\n• Axis **5 at the top** (stair end), axis **1 at the bottom** (entrance)\n\nSee [Axis grid](#axis)."},
     {k:["scale","1:50","1:100","plot","print size","paper size","a1","a3"],a:"**Scale is 1:50 — decided.** ✅\nThe old 1:100 on A3 is finished — do not use it.\nSheet size **A1** still needs group confirmation before plotting.\n\nQuick check: 2302 cm at 1:50 = **460.4 mm** on paper. Try the [Calculators](#calculators)."},
     {k:["north","compass"],a:"**North points down** ↓ — the axis-1 side (bottom of the plan) is north. This is **to confirm** as a group, so check before final plotting."},
@@ -2414,7 +3020,7 @@ You can also tap a question below.</div>
     {k:["first floor","floor 1","classroom"],a:"**First floor:**\n• A–B: Toilet + Store (4–5), Secretary (3–4), Industry Extension Dean (1–3)\n• E–F: Toilet + Store (4–5), Classroom 1 (3–4), Classroom 2 (1–3)\n• Middle: open to below over the garden\n• Stair **UP**, **no door/room at the stair**"},
     {k:["second floor","floor 2"],a:"**Second floor:**\n• A–B: Two Offices (4–5), Secretary (3–4), Dean Office (1–3)\n• E–F: Conference (3–5), Secretary (2–3), Capacity Building Dean (1–2)\n• Middle: open to below\n• Stair **UP**, **no door/room at the stair**"},
     {k:["third floor","floor 3","library"],a:"**Third floor:**\n• **Library** across axes 1–4 — Book Stacks (A–B), reading tables (middle), Study Room (E–F)\n• Librarian Office (E–F, 4–5)\n• Women toilet (B–C) and Men toilet (D–E) beside the stair\n• Stair **UP**, **no door/room at the stair**"},
-    {k:["which floor","who draws","my floor","assign"],a:"**Who draws which floor:**\n• Ground — **Edl**\n• First — **Abdu**\n• Second — **meli**\n• Third — **yosa 16**\nChange it in [Team plan](#team) on Home. Room lists: [Floors](#floors)."},
+    {k:["which floor","who draws","my floor","assign"],a:"**Who draws which floor:**\n• Ground — **Edl**\n• First — **Last void | K (Abdu)**\n• Second — **meli**\n• Third — **yosa 16**\nChange it in [Team plan](#team) on Home. Room lists: [Floors](#floors)."},
     {k:["list layers","all layers","how many layers","25 layers","layer list","layers list"],a:"There are **25 layers** in the group DWG file:\n0, WALL, DIMENSION, WINDOW, DOOR ALUMINIUM, COLUMN, HATCH FLOOR, HATCH VERRENDAH, HATCH TOILET, TEXT, FURNITURE, GRID, HIDDEN, STAIR, WALL WOOD, WALL STEEL, GLASS FROSTED, WALL ACOUSTIC, GLASS SCREEN, DOOR STEEL, WALL PARAPET, HATCH GRASS, DOOR WOOD, DOOR GLASS, HATCH WALL.\n\nSearch them in [Layers](#layers). Ask me about any one, e.g. “COLUMN layer?”"},
     {k:["door layer","which layer for door","layers for door","door material"],a:"Doors have **4 layers** by material (all lineweight 0.25):\n• **DOOR ALUMINIUM**\n• **DOOR STEEL** (colour 20)\n• **DOOR WOOD** (colour 17)\n• **DOOR GLASS** (colour cyan 4)\n\nThe group still needs to agree which doors are which material."},
     {k:["balcony"],a:"Balcony railing = **WALL PARAPET** (colour 253, lineweight 0.40).\n⚠️ There is **no BALCONY layer** in the DWG file — do not invent one alone. The group must agree which layer the balcony slab is on."},
@@ -2545,7 +3151,7 @@ You can also tap a question below.</div>
   var toggle=$("themeToggle");
   function setTheme(dark){
     document.documentElement.setAttribute("data-theme",dark?"dark":"light");
-    toggle.textContent=dark?"☀️ Light":"🌙 Dark"; toggle.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
+    toggle.textContent=dark?"☀ Light":"☾ Dark"; toggle.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
     toggle.setAttribute("aria-pressed",dark?"true":"false");
   }
   var savedTheme=storeGet("theme");
@@ -2565,10 +3171,17 @@ You can also tap a question below.</div>
     if(!dateInput.value){return;}
     var target=new Date(dateInput.value+"T23:59:59");
     var diff=target-new Date();
-    var nice=target.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    var nice=target.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
     if(diff<=0){
       $("cdDays").textContent="0";$("cdHours").textContent="00";$("cdMins").textContent="00";$("cdSecs").textContent="00";
       $("deadlineStatus").textContent="⚠️ Deadline reached ("+nice+") — submit now if you have not!";
+      var hd0=$("heroDays"),hdate0=$("heroDate"),ring0=$("heroRingDays"),arc0=$("heroRingArc");
+      if(hdate0)hdate0.textContent=nice;
+      if(hd0)hd0.textContent="Due today!";
+      if(ring0)ring0.textContent="0";
+      if(arc0)arc0.style.strokeDashoffset="213.63";
+      var strip0=document.querySelector(".deadline-strip");
+      if(strip0)strip0.classList.add("deadline-urgent");
       return;
     }
     var days=Math.floor(diff/86400000), hours=Math.floor(diff%86400000/3600000),
@@ -2577,7 +3190,13 @@ You can also tap a question below.</div>
     $("cdMins").textContent=pad(mins);$("cdSecs").textContent=pad(secs);
     var hd=$("heroDays"), hdate=$("heroDate");
     if(hdate) hdate.textContent=nice;
-    if(hd) hd.textContent=(days===0?"Due today — finish and print now!":days+" day"+(days===1?"":"s")+" left — tap for countdown and progress →");
+    if(hd) hd.textContent=(days===0?"Due today!":days+" day"+(days===1?"":"s")+" left");
+    var ring=$("heroRingDays"),unit=$("heroRingUnit"),arc=$("heroRingArc");
+    if(ring)ring.textContent=days;
+    if(unit)unit.textContent=days===1?"day":"days";
+    if(arc)arc.style.strokeDashoffset=(213.63*(1-Math.max(0,Math.min(1,days/14)))).toFixed(2);
+    var strip=document.querySelector(".deadline-strip");
+    if(strip)strip.classList.toggle("deadline-urgent",days<=3);
     $("deadlineStatus").textContent=(days===0?"🔴 Due today/tomorrow — finish and plot now! ":
       days<=3?"🟠 Only "+days+" day"+(days===1?"":"s")+" left — no new changes, check and plot. ":
       days<=7?"🟡 "+days+" days left — finish drawings, then layers check together. ":
@@ -2622,6 +3241,11 @@ You can also tap a question below.</div>
     var overall=Math.round(total/sliders.length);
     $("overallOut").textContent=overall+"%";
     $("overallBar").style.width=overall+"%";
+    var ho=$("heroOverall"),hb=$("heroOverallBar"),hfs=$("heroFloorsSub");
+    if(ho)ho.textContent=overall+"%";
+    if(hb)hb.style.width=overall+"%";
+    if(hfs)hfs.textContent=overall+"% drawn · scale 1:50";
+    syncHeroSub(overall);
     $("overallBarWrap").setAttribute("aria-valuenow",overall);
     $("overallMsg").textContent=
       overall===0?"Not started yet. First step: axis grid + columns.":
@@ -2631,6 +3255,15 @@ You can also tap a question below.</div>
       overall<100?"Almost there — check layers together, then the print checklist below.":
       "🎉 All 4 floors at 100% — run the print checklist and plot at 1:50!";
     return overall;
+  }
+  function syncHeroSub(overall){
+    var sub=$("heroOverallSub");if(!sub)return;
+    var tl=$("taskLabel"),m=tl?tl.textContent.match(/(\d+) of (\d+)/):null;
+    var done=m?Number(m[1]):0,total=m?Number(m[2]):8;
+    sub.textContent="Floors "+overall+"% drawn · Tasks "+done+" of "+total+" done";
+    var ht=$("heroTasks"),hts=$("heroTasksSub");
+    if(ht)ht.textContent=done+"/"+total;
+    if(hts)hts.textContent=(total-done)+" still open";
   }
   sliders.forEach(function(sl){
     sl.addEventListener("input",function(){updateProgress();saveProgress();});
@@ -2709,9 +3342,9 @@ You can also tap a question below.</div>
 (function(){
   "use strict";
   var PAGES={
-    home:{title:"Home",icon:"⌂",sections:[["deadline","Deadline"],["building","Building"],["team","Team plan"],["share","Share"],["members","Members"],["tasks","Tasks"]]},
-    plans:{title:"Plans",icon:"📐",sections:[["axis","Axis"],["floors","Floors"],["layers","Layers"],["notes","Notes"]]},
-    tools:{title:"Tools",icon:"🧰",sections:[["calculators","Calculators"],["print-check","Print"],["decisions","Decisions"],["links","Links"]]}
+    home:{title:"Home",icon:"",sections:[["deadline","Deadline"],["building","Building"],["team","Team plan"],["share","Share"],["members","Members"],["tasks","Tasks"]]},
+    plans:{title:"Plans",icon:"",sections:[["axis","Axis"],["floors","Floors"],["layers","Layers"],["notes","Notes"]]},
+    tools:{title:"Tools",icon:"",sections:[["calculators","Calculators"],["print-check","Print"],["decisions","Decisions"],["links","Links"]]}
   };
   var ORDER=["home","plans","tools"];
   var NUMBERS={deadline:"★",building:"⬢",team:"👥",share:"▦",members:"01",tasks:"02",axis:"03",floors:"04",layers:"05",notes:"06",calculators:"07","print-check":"✓",decisions:"08",links:"09"};
@@ -2735,17 +3368,17 @@ You can also tap a question below.</div>
 
   /* Home: 3 huge cards — Plans, Tools, Ask AI. Plain words, whole card taps. */
   var menu=make("div","page-menu","home",
-    '<a class="menu-card" href="#plans"><span class="mc-icon" aria-hidden="true">📐</span><span>'+
+    '<a class="menu-card" href="#plans"><span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01"/></svg></span><span>'+
       '<span class="mc-title">Plans</span>'+
-      '<span class="mc-text">See the 4 floor plans, axis sizes and layer names.</span>'+
+      '<span class="mc-text">Floor plans · layers list</span>'+
       '<span class="mc-go">Open Plans →</span></span></a>'+
-    '<a class="menu-card" href="#tools"><span class="mc-icon" aria-hidden="true">🧰</span><span>'+
+    '<a class="menu-card" href="#tools"><span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 8.7 15.3 2.7a1 1 0 0 0-1.4 0L2.7 13.9a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10.1a1 1 0 0 0 0-1.4Z"/><path d="m7.5 10.5 2 2M10.5 7.5l2 2M13.5 4.5l2 2"/></svg></span><span>'+
       '<span class="mc-title">Tools</span>'+
-      '<span class="mc-text">Calculators, print checklist and free CAD links.</span>'+
+      '<span class="mc-text">Checklist · calculators · links</span>'+
       '<span class="mc-go">Open Tools →</span></span></a>'+
-    '<button type="button" class="menu-card ask" data-ask-ai><span class="mc-icon" aria-hidden="true">💬</span><span>'+
+    '<button type="button" class="menu-card ask" data-ask-ai><span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>'+
       '<span class="mc-title">Ask AI</span>'+
-      '<span class="mc-text">Stuck? Ask a question. Simple English answers.</span>'+
+      '<span class="mc-text">Simple answers from this hub</span>'+
       '<span class="mc-go">Ask now →</span></span></button>');
   menu.setAttribute("aria-label","What do you need?");
   var deadlineEl=document.getElementById("deadline");
@@ -2863,7 +3496,7 @@ You can also tap a question below.</div>
       <div class="sum-stat"><b>04</b><span>Floor levels</span></div>
     </div>
     <h3>Team</h3>
-    <p>Last void | K · Hamza · ABREHAM · Abna · <b>Edl (leader)</b> · yosa 16 · meli</p>
+    <p>Last void | K (Abdu) · Hamza · ABREHAM · Abna · <b>Edl (leader)</b> · yosa 16 · meli</p>
     <h3>Building facts</h3>
     <ul>
       <li>Axis grid: across 600 + 200 + 702 + 200 + 600 = <b>2302 cm (23.02 m)</b>; down 503 × 4 = <b>2012 cm (20.12 m)</b>. Footprint 463.16 m² per floor.</li>
@@ -2926,7 +3559,7 @@ You can also tap a question below.</div>
     return [
       "GROUP 1 — PROJECT SUMMARY (4-floor building, AutoCAD assignment)",
       "Deadline: Saturday 2 January 2027",
-      "Members (7): Last void | K, Hamza, ABREHAM, Abna, Edl (leader), yosa 16, meli",
+      "Members (7): Last void | K (Abdu), Hamza, ABREHAM, Abna, Edl (leader), yosa 16, meli",
       "",
       "Axis grid: across 600+200+702+200+600 = 2302 cm (23.02 m); down 503 x 4 = 2012 cm (20.12 m). Footprint 463.16 m2 per floor, 1,852.65 m2 total.",
       "Scale 1:50 (sheet A1 to confirm). North points down (axis-1 side north) — to confirm.",
@@ -3008,10 +3641,12 @@ You can also tap a question below.</div>
     }else fallback();
   }
 
-  var MEMBERS=["Last void | K","Hamza","ABREHAM","Abna","Edl","Abdu","yosa 16","meli"];
-  /* Preset by Abdu: Ground=Edl, First=Abdu, Second=meli, Third=yosa 16.
-     Saved choices on this phone win over the preset. */
-  var PRESET_ASSIGN={0:"Edl",1:"Abdu",2:"meli",3:"yosa 16"};
+  var MEMBERS=["Last void | K","Hamza","ABREHAM","Abna","Edl","yosa 16","meli"];
+  /* Last void | K is Abdu (confirmed by him) — one person, 7 members.
+     Preset: Ground=Edl, First=Last void | K (Abdu), Second=meli,
+     Third=yosa 16. Saved choices on this phone win over the preset. */
+  var PRESET_ASSIGN={0:"Edl",1:"Last void | K",2:"meli",3:"yosa 16"};
+  function whoLabel(name){return name==="Last void | K"?"Last void | K (Abdu)":name;}
   var FLOORS=[
     {en:"Ground floor",am:"ግራውንድ ፎቅ",slider:"fpG",
      rooms:"Courtyard + garden in the middle, Studio, Dean Office, Conference Room, Secretary Room, Staff Office. Entrance at axis 1, stair UP at axis 5.",
@@ -3031,12 +3666,16 @@ You can also tap a question below.</div>
 
   /* ---------- who draws which floor (saved) ---------- */
   var assigns=Object.assign({},PRESET_ASSIGN,storeJSON("assignments")||{});
+  /* migrate old saved "Abdu" entries to Last void | K (same person) */
+  Object.keys(assigns).forEach(function(k){
+    if(assigns[k]==="Abdu")assigns[k]="Last void | K";
+  });
   var assignSelects=Array.prototype.slice.call(document.querySelectorAll("[data-assign]"));
   assignSelects.forEach(function(sel){
     var idx=sel.getAttribute("data-assign");
     var html='<option value="">— Not assigned yet —</option>';
     MEMBERS.forEach(function(m){
-      html+='<option value="'+m+'">'+m+(m==="Edl"?" (leader)":m==="Abdu"?" (me)":"")+"</option>";
+      html+='<option value="'+m+'">'+whoLabel(m)+(m==="Edl"?" (leader)":"")+"</option>";
     });
     sel.innerHTML=html;
     if(assigns[idx])sel.value=assigns[idx];
@@ -3045,7 +3684,7 @@ You can also tap a question below.</div>
       storeSet("assignments",JSON.stringify(assigns));
       var msg=$("assignMsg");
       if(msg)msg.textContent=sel.value?
-        "✓ "+FLOORS[Number(idx)].en+" → "+sel.value+" (saved on this phone)":
+        "✓ "+FLOORS[Number(idx)].en+" → "+whoLabel(sel.value)+" (saved on this phone)":
         "Saved on this phone ✓";
       renderFloorInfo();
     });
@@ -3099,7 +3738,7 @@ You can also tap a question below.</div>
     var lines=["GROUP 1 — TEAM PLAN","Who draws which floor:"];
     FLOORS.forEach(function(f,i){
       var sl=$(f.slider);
-      lines.push("• "+f.en+": "+(assigns[i]||"not assigned yet")+
+      lines.push("• "+f.en+": "+(assigns[i]?whoLabel(assigns[i]):"not assigned yet")+
         (sl?" ("+sl.value+"% done)":""));
     });
     var mt=meetText();
@@ -3116,18 +3755,18 @@ You can also tap a question below.</div>
     $("fiTitle").textContent=lang==="am"?f.am:f.en;
     $("fiRooms").textContent=lang==="am"?f.roomsAm:f.rooms;
     $("fiPct").textContent=floorPct(selectedFloor)+"%";
-    $("fiWho").textContent=assigns[selectedFloor]||
+    $("fiWho").textContent=(assigns[selectedFloor]?whoLabel(assigns[selectedFloor]):null)||
       (lang==="am"?"ገና አልተመደበም":"Not assigned yet");
     document.querySelectorAll("[data-pct]").forEach(function(b){
       b.textContent=floorPct(Number(b.getAttribute("data-pct")))+"%";
     });
     document.querySelectorAll("[data-who]").forEach(function(el){
       var who=assigns[Number(el.getAttribute("data-who"))];
-      el.textContent=who?"✏️ "+who:"";
+      el.textContent=who?"✏️ "+whoLabel(who):"";
     });
     document.querySelectorAll("[data-who-card]").forEach(function(el){
       var who=assigns[Number(el.getAttribute("data-who-card"))];
-      el.textContent=who?"✏️ "+who:"";
+      el.textContent=who?"✏️ "+whoLabel(who):"";
       el.style.display=who?"":"none";
     });
   }
@@ -3288,22 +3927,22 @@ You can also tap a question below.</div>
 
   /* ---------- Amharic / English toggle (main labels) ---------- */
   var TEXT_MAP=[
-    [".ds-label","⏳ የመጨረሻ ቀን"],
-    [".dash-stat:nth-child(1) span","አባላት"],
-    [".dash-stat:nth-child(2) span","የCAD ንብርብሮች"],
-    [".dash-stat:nth-child(3) span","የፎቅ ደረጃዎች"],
-    ["#printSummaryBtn","📋 የፕሮጀክት ማጠቃለያ"],
+    [".dash-stat:nth-child(1) .ds-name","አባላት"],
+    [".dash-stat:nth-child(2) .ds-name","የፎቅ ፕላኖች"],
+    [".dash-stat:nth-child(3) .ds-name","የCAD ንብርብሮች"],
+    [".dash-stat:nth-child(4) .ds-name","የተጠናቀቁ ሥራዎች"],
+    ["#printSummaryBtn","የፕሮጀክት ማጠቃለያ"],
     [".choose","ምን ይፈልጋሉ? አንድ ካርድ ይንኩ:"],
-    [".hero-plans .page-title","📐 ፕላኖች"],
-    [".hero-tools .page-title","🧰 መሳሪያዎች"],
+    [".plans-title-text","ፕላኖች"],
+    [".tools-title-text","መሳሪያዎች"],
     ['[data-page-link="home"] span:last-child',"መነሻ"],
     ['[data-page-link="plans"] span:last-child',"ፕላኖች"],
     ['[data-page-link="tools"] span:last-child',"መሳሪያዎች"],
     [".page-menu .menu-card:nth-child(1) .mc-title","ፕላኖች"],
-    [".page-menu .menu-card:nth-child(1) .mc-text","አራቱን የፎቅ ፕላኖች፣ የዘንግ መጠኖችን እና የንብርብር ስሞችን ይመልከቱ።"],
+    [".page-menu .menu-card:nth-child(1) .mc-text","የፎቅ ፕላኖች · የንብርብር ዝርዝር"],
     [".page-menu .menu-card:nth-child(1) .mc-go","ፕላኖችን ክፈት →"],
     [".page-menu .menu-card:nth-child(2) .mc-title","መሳሪያዎች"],
-    [".page-menu .menu-card:nth-child(2) .mc-text","ማስሊያዎች፣ የህትመት ዝርዝር እና ነፃ የCAD አገናኞች።"],
+    [".page-menu .menu-card:nth-child(2) .mc-text","ዝርዝር · ማስሊያዎች · አገናኞች"],
     [".page-menu .menu-card:nth-child(2) .mc-go","መሳሪያዎችን ክፈት →"],
     [".page-menu .menu-card:nth-child(3) .mc-title","AI ጠይቅ"],
     [".page-menu .menu-card:nth-child(3) .mc-text","ተቸግረዋል? ጥያቄ ይጠይቁ። ቀላል መልሶች።"],
@@ -3332,8 +3971,7 @@ You can also tap a question below.</div>
     ['.subnav a[href="#links"]',"አገናኞች"]
   ];
   var HTML_MAP=[
-    [".hero-home .hero-sub","ባለ 4 ፎቅ ሕንፃ · የAutoCAD ሥራ።<br>ለቡድናችን የሚያስፈልገው ሁሉ በአንድ ቦታ።"],
-    [".dash-actions .btn.primary","📐 የፎቅ ፕላኖችን ይመልከቱ"]
+    [".dash-actions .btn.primary","የፎቅ ፕላኖችን ይመልከቱ"]
   ];
   var PH_MAP=[
     ["#layerSearch","ንብርብሮች ፈልግ — “column”፣ “door”፣ “hatch” ሞክር…"],
@@ -3373,7 +4011,7 @@ You can also tap a question below.</div>
     var theme=$("themeToggle");
     if(theme){
       var dark=document.documentElement.getAttribute("data-theme")==="dark";
-      theme.textContent=am?(dark?"☀️ ብርሃን":"🌙 ጨለማ"):(dark?"☀️ Light":"🌙 Dark");
+      theme.textContent=am?(dark?"☀ ብርሃን":"☾ ጨለማ"):(dark?"☀ Light":"☾ Dark");
     }
     renderFloorInfo();renderMeet();renderNet();
   }
@@ -3545,102 +4183,19 @@ You can also tap a question below.</div>
   var finePointer=window.matchMedia&&window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var root=document.documentElement;
 
-  /* ---------- ambient layers: grid, aurora orbs, scanline ---------- */
-  var scrollBar=document.createElement("div");
-  scrollBar.id="scrollProgress"; scrollBar.setAttribute("aria-hidden","true");
-  document.body.appendChild(scrollBar);
+  /* ---------- ambient fx: orbs, rising particles, scanline ---------- */
   if(!reduced){
-    ["cyber-grid","cyber-orb o1","cyber-orb o2","cyber-orb o3","cyber-scan"].forEach(function(cls){
-      var d=document.createElement("div");
-      d.className=cls; d.setAttribute("aria-hidden","true");
-      document.body.insertBefore(d,document.body.firstChild);
-    });
+    var fx=document.createElement("div");
+    fx.className="cyber-fx"; fx.setAttribute("aria-hidden","true");
+    fx.innerHTML='<span class="cyber-orb cyber-orb-a"></span>'+
+      '<span class="cyber-orb cyber-orb-b"></span>'+
+      '<span class="cyber-orb cyber-orb-c"></span>'+
+      '<span class="cyber-particles cyber-particles-a"></span>'+
+      '<span class="cyber-particles cyber-particles-b"></span>'+
+      '<span class="cyber-scan"></span>';
+    document.body.insertBefore(fx,document.body.firstChild);
   }
-
-  /* ---------- neon particle network (canvas, ~30fps, capped) ---------- */
-  if(!reduced){
-    var cv=document.createElement("canvas");
-    cv.id="cyberParticles"; cv.setAttribute("aria-hidden","true");
-    document.body.insertBefore(cv,document.body.firstChild);
-    var ctx=cv.getContext("2d"), W=0,H=0,parts=[],pointer={x:-9999,y:-9999};
-    var palette=["103,232,249","167,139,250","244,114,182"];
-    function setPalette(){
-      palette=root.getAttribute("data-theme")==="light"
-        ?["11,95,165","109,40,217","217,79,38"]
-        :["103,232,249","167,139,250","244,114,182"];
-    }
-    setPalette();
-    function sizeCanvas(){
-      var dpr=Math.min(window.devicePixelRatio||1,1.5);
-      W=window.innerWidth; H=window.innerHeight;
-      cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
-      cv.style.width=W+"px"; cv.style.height=H+"px";
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-      var n=W<640?26:(W<1024?42:58);
-      if(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)n=Math.round(n*.65);
-      parts=[];
-      for(var i=0;i<n;i++)parts.push({
-        x:Math.random()*W,y:Math.random()*H,
-        vx:(Math.random()-.5)*.35,vy:-(.12+Math.random()*.4),
-        r:.9+Math.random()*1.9,c:palette[i%palette.length],
-        ph:Math.random()*Math.PI*2});
-    }
-    sizeCanvas();
-    var resizeTimer=null;
-    window.addEventListener("resize",function(){
-      clearTimeout(resizeTimer); resizeTimer=setTimeout(sizeCanvas,180);
-    },{passive:true});
-    if(finePointer)window.addEventListener("pointermove",function(e){
-      pointer.x=e.clientX; pointer.y=e.clientY;
-    },{passive:true});
-    var lastFrame=0;
-    function drawParticles(t){
-      requestAnimationFrame(drawParticles);
-      if(document.hidden||t-lastFrame<33)return;
-      lastFrame=t;
-      var dark=root.getAttribute("data-theme")!=="light";
-      var linkDist=W<640?86:118;
-      ctx.clearRect(0,0,W,H);
-      var i,j,p,q,dx,dy,d2;
-      for(i=0;i<parts.length;i++){
-        p=parts[i];
-        p.x+=p.vx; p.y+=p.vy; p.ph+=.03;
-        if(p.y<-8){p.y=H+8;p.x=Math.random()*W;}
-        if(p.x<-8)p.x=W+8; if(p.x>W+8)p.x=-8;
-        for(j=i+1;j<parts.length;j++){
-          q=parts[j]; dx=p.x-q.x; dy=p.y-q.y; d2=dx*dx+dy*dy;
-          if(d2<linkDist*linkDist){
-            var a=(1-Math.sqrt(d2)/linkDist)*(dark?.30:.16);
-            ctx.strokeStyle="rgba("+p.c+","+a.toFixed(3)+")";
-            ctx.lineWidth=1;
-            ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
-          }
-        }
-        dx=p.x-pointer.x; dy=p.y-pointer.y; d2=dx*dx+dy*dy;
-        if(d2<19600){
-          ctx.strokeStyle="rgba("+p.c+","+((1-Math.sqrt(d2)/140)*(dark?.5:.3)).toFixed(3)+")";
-          ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(pointer.x,pointer.y); ctx.stroke();
-        }
-        var tw=.55+.45*Math.sin(p.ph);
-        ctx.fillStyle="rgba("+p.c+","+((dark?.85:.55)*tw).toFixed(3)+")";
-        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
-      }
-    }
-    requestAnimationFrame(drawParticles);
-    new MutationObserver(setPalette).observe(root,{attributes:true,attributeFilter:["data-theme"]});
-  }
-
-  /* ---------- scroll progress bar ---------- */
-  var scrollTick=false;
-  function updateScrollBar(){
-    var max=document.documentElement.scrollHeight-window.innerHeight;
-    scrollBar.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+"%";
-    scrollTick=false;
-  }
-  window.addEventListener("scroll",function(){
-    if(!scrollTick){scrollTick=true;requestAnimationFrame(updateScrollBar);}
-  },{passive:true});
-  updateScrollBar();
+  function updateScrollBar(){}
 
   /* ---------- page transitions (direction-aware) ---------- */
   var ORDER={home:0,plans:1,tools:2}, lastPage=root.getAttribute("data-page")||"home";
@@ -3713,15 +4268,16 @@ You can also tap a question below.</div>
   /* ---------- count-up dashboard numbers ---------- */
   var statNums=document.querySelectorAll(".dash-stat b");
   function countUp(el){
+    if(el.textContent.indexOf("/")>-1)return;
     var target=parseInt(el.textContent,10);
     if(isNaN(target))return;
-    if(reduced){el.textContent=(target<10?"0":"")+target;return;}
+    if(reduced){el.textContent=target;return;}
     var start=null;
     function step(t){
       if(!start)start=t;
       var p=Math.min(1,(t-start)/950), eased=1-Math.pow(1-p,3);
       var v=Math.round(target*eased);
-      el.textContent=(v<10?"0":"")+v;
+      el.textContent=v;
       if(p<1)requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -3740,7 +4296,7 @@ You can also tap a question below.</div>
   if(!reduced){
     document.addEventListener("pointerdown",function(e){
       var t=e.target.closest?e.target.closest(
-        ".btn,.top-btn,.toc-theme,.subnav a,.toc a.page-link,.chat-send,.chat-fab,"+
+        ".btn,.top-btn,.toc-theme,.ask-ai-btn,.search-bar,.subnav a,.toc a.page-link,.chat-send,.chat-fab,.dash-stat,.howfar,"+
         ".seg button,.page-nav a,.chat-chips button,.menu-card,.deadline-row button"):null;
       if(!t||t.disabled)return;
       var r=t.getBoundingClientRect(), size=Math.max(r.width,r.height)*2.2;
@@ -3752,22 +4308,6 @@ You can also tap a question below.</div>
       t.appendChild(rip);
       setTimeout(function(){if(rip.parentNode)rip.parentNode.removeChild(rip);},720);
     },{passive:true});
-  }
-
-  /* ---------- 3D tilt + glare on the 3 big cards ---------- */
-  if(!reduced&&finePointer){
-    document.querySelectorAll(".menu-card,.dash-stat").forEach(function(card){
-      card.addEventListener("pointermove",function(e){
-        var r=card.getBoundingClientRect();
-        var px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
-        card.style.setProperty("--mx",(px*100)+"%");
-        card.style.setProperty("--my",(py*100)+"%");
-        var max=card.classList.contains("menu-card")?6:4;
-        card.style.transform="perspective(900px) rotateX("+((.5-py)*max).toFixed(2)+
-          "deg) rotateY("+((px-.5)*max).toFixed(2)+"deg) translateY(-4px)";
-      });
-      card.addEventListener("pointerleave",function(){card.style.transform="";});
-    });
   }
 
   /* ---------- ticking countdown + popping progress % ---------- */
