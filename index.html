@@ -123,6 +123,11 @@
   .empty{color:var(--muted);padding:22px;text-align:center;border:1px dashed var(--line);border-radius:12px;background:var(--paper2)}
   .note{margin-top:14px;background:var(--sky2);border:1px solid var(--line);border-radius:12px;padding:13px 16px;color:var(--ink2);font-size:.95rem}
   .note b{color:var(--ink)}
+  .sketch-read{margin-top:14px}
+  .sketch-read h3{margin:0 0 8px}
+  .sketch-read ul{margin:0;padding-left:20px;color:var(--ink2)}
+  .sketch-read li{margin:5px 0}
+  .sketch-read b{color:var(--ink)}
 
   /* notes / floors */
   .note-grid{display:grid;grid-template-columns:1fr;gap:12px}
@@ -238,7 +243,7 @@
   <div class="hero-in">
     <p class="brand">Nexus Void Lab</p>
     <h1>Group Assignment Hub — Group 1</h1>
-    <p class="subtitle">4-floor building, AutoCAD group assignment — corrected from the group’s hand-drawn floor plans (scale 1:50) and flipped end-for-end — rooms too — to match Abdu’s stair sketch. One page for the whole group: the axis grid, the layer standard, what is on each floor, the decisions still to make, and drafting calculators.</p>
+    <p class="subtitle">4-floor building, AutoCAD group assignment — corrected from the group’s hand-drawn floor plans (scale 1:50) and flipped end-for-end — rooms too — to match Abdu’s stair sketch. One page for the whole group: the axis grid, the layer standard (now the exact 25 layers from the group’s DWG file), what is on each floor, the decisions still to make, and drafting calculators.</p>
     <div class="stats">
       <div class="stat"><b>23.02 × 20.12 m</b><span>building footprint</span></div>
       <div class="stat"><b>463.16 m²</b><span>per floor</span></div>
@@ -276,11 +281,11 @@
   <!-- Axis -->
   <section id="axis">
     <div class="sec-head"><span class="sec-no">02</span><h2>Axis grid</h2></div>
-    <p class="lede">Drawn to proportion from the group’s measurements, in centimetres. Across: 600 + 200 + 702 + 200 + 600 cm. Down: four bays of 503 cm. <b>Flipped end-for-end to match Abdu’s sketch:</b> axis <b>1 is now at the top</b> and axis <b>5 at the bottom</b>. The <b>stair + verandah</b> (pink) sit at the <b>axis-1 end</b> between axes C–D, with the stair projecting beyond axis 1; the <b>green area / garden</b> (green) fills the middle C–D bay between axes 2–5 on the ground floor; and <b>corridors</b> run along B–C and D–E. The <b>entrance</b> (green arrows) is on the <b>axis-5 side</b>, where the two corridors open out either side of the garden, leading towards the verandah and stair. <b>Dark squares are the columns</b> — one centred on <b>every axis crossing, A–F × 1–5 = 30 columns</b>, as in Abdu’s sketch.</p>
+    <p class="lede">Drawn to proportion from the group’s measurements, in centimetres. Across: 600 + 200 + 702 + 200 + 600 cm. Down: four bays of 503 cm. <b>Flipped end-for-end to match Abdu’s sketch:</b> axis <b>1 is now at the top</b> and axis <b>5 at the bottom</b>. The <b>stair + verandah</b> (pink) sit at the <b>axis-1 end</b> between axes C–D: a <b>two-flight stair</b> (right flight up, left flight down) with a cross-hatched <b>landing projecting beyond axis 1</b> and the <b>verandah</b> strip below the flights, before axis 2. The middle C–D bay between axes 2–5 is the open <b>courtyard / garden</b> (green) on the ground floor, with <b>“green area” planted strips along both sides</b> and a walkway down the middle; <b>corridors</b> (hatched in the sketch) run along B–C and D–E, with door blocks at both ends. The <b>entrance</b> (green arrow) is at the <b>centre of the axis-5 side</b>, into the courtyard between the green strips, leading up the walkway towards the verandah and stair, with turns into the corridors around axis 3. <b>Dark squares are the columns</b> — one centred on <b>every axis crossing, A–F × 1–5 = 30 columns</b>, as in Abdu’s sketch.</p>
     <div class="axis-wrap">
       <figure class="axis-fig">
-        <div id="axisSvg" role="img" aria-label="Axis grid diagram, flipped end-for-end: horizontal spacings 600, 200, 702, 200, 600 centimetres totalling 2302; vertical spacings 503, 503, 503, 503 totalling 2012 centimetres, axis 1 at the top and axis 5 at the bottom. The stair and verandah are at the axis-1 end between axes C and D, projecting beyond axis 1. The green area garden fills the middle C-D bay between axes 2 and 5. Corridors run along B-C and D-E. The entrance is on the axis-5 side, with arrows at both corridor openings either side of the garden."></div>
-        <figcaption>Axis grid to proportion · dimensions in cm · axis 1 at the top, axis 5 at the bottom · <b>dark squares = COLUMNS at every axis crossing (A–F × 1–5 = 30 columns)</b> · pink = STAIR + VERANDAH (axis-1 end, C–D, projecting beyond axis 1) · green = GARDEN (middle C–D, axes 2–5, ground floor) · corridors along B–C and D–E · green arrows = ENTRANCE on the axis-5 side, at both corridor openings either side of the garden · red = overall size</figcaption>
+        <div id="axisSvg" role="img" aria-label="Axis grid diagram, flipped end-for-end: horizontal spacings 600, 200, 702, 200, 600 centimetres totalling 2302; vertical spacings 503, 503, 503, 503 totalling 2012 centimetres, axis 1 at the top and axis 5 at the bottom. Columns are dark squares at every axis crossing. The two-flight stair is at the axis-1 end between axes C and D, right flight up and left flight down, with a cross-hatched landing projecting beyond axis 1 and the verandah strip below the flights. The courtyard garden fills the middle C-D bay between axes 2 and 5, with green area planted strips along both sides and a central walkway. Corridors run along B-C and D-E with door blocks at both ends. The entrance is at the centre of the axis-5 side, into the courtyard between the green strips."></div>
+        <figcaption>Axis grid to proportion · dimensions in cm · axis 1 at the top, axis 5 at the bottom · <b>dark squares = COLUMNS at every axis crossing (A–F × 1–5 = 30 columns)</b> · pink = STAIR (two flights: right UP, left DOWN) + cross-hatched LANDING beyond axis 1 + VERANDAH strip below the flights (axis-1 end, C–D) · green = COURTYARD / GARDEN (middle C–D, axes 2–5, ground floor) with “green area” planted strips along both sides · corridors along B–C and D–E, door blocks at both ends · small blocks along C and D = hatched blocks in the sketch, group to confirm · green arrow = ENTRANCE at the centre of the axis-5 side, up the central walkway · red = overall size</figcaption>
       </figure>
       <div>
         <div class="card" style="margin-bottom:14px">
@@ -299,15 +304,27 @@
         </div>
       </div>
     </div>
+    <div class="card sketch-read">
+      <h3>Reading Abdu’s sketch — what it shows</h3>
+      <ul>
+        <li><b>Grid:</b> axes <b>A–F</b> across the top, <b>1–5</b> down the left, axis 1 at the top.</li>
+        <li><b>Columns:</b> small squares centred on the axis intersections — at <b>every crossing, A–F × 1–5</b>. That is why the plans now show 30 dark column squares.</li>
+        <li><b>Corridors:</b> the hatched bands along <b>B–C</b> and <b>D–E</b>, running the full length 1–5, with <b>door blocks at both ends</b> (axis 1 and axis 5).</li>
+        <li><b>Courtyard / garden:</b> the open middle <b>C–D, axes 2–5</b>, with <b>“green area” planted strips along both sides</b> and a walkway down the centre. Arrows show entry at the <b>centre of axis 5</b>, up the walkway, turning right and left into the corridors around axis 3, and on to the verandah.</li>
+        <li><b>Small hatched blocks</b> along axes C and D between axes 2–5, between the courtyard and the corridors — <b>group to confirm</b> exactly what these are (openings / screens / blocks) before drawing them in CAD.</li>
+        <li><b>Stair + verandah:</b> between C–D at the axis-1 end — <b>two flights</b> (right flight arrow <b>up</b>, left flight arrow <b>down</b>), a <b>cross-hatched landing beyond axis 1</b>, and the cross-hatched <b>verandah</b> strip below the flights, before axis 2.</li>
+        <li><b>Rooms:</b> the A–B and E–F sides are left <b>blank and unlabelled</b> in this sketch — room names and positions still come from the group’s hand-drawn floor plans below.</li>
+      </ul>
+    </div>
     <div class="note"><b>Dimensions decided — use the earlier dimensions</b> everywhere, in AutoCAD and on this page: <span class="mono">600 + 200 + 702 + 200 + 600 = 2302 cm</span> across and <span class="mono">503 × 4 = 2012 cm</span> down.</div>
   </section>
 
   <!-- Layers -->
   <section id="layers">
     <div class="sec-head"><span class="sec-no">03</span><h2>AutoCAD layer standard</h2></div>
-    <p class="lede">The same layers for everyone, so the drawings match when the group puts them together. <b>Shared</b> = every member uses it. <b>Personal</b> = only one member’s drawing needs it. There are 25 layers in the file in total.</p>
+    <p class="lede">The same layers for everyone, so the drawings match when the group puts them together. This is now the <b>exact list of 25 layers from the group’s <span class="mono">GROUND_FLOOR_PLAN.dwg</span></b> (received 27 Dec 2026), with the colour and lineweight set in that file — guessed names have been replaced. <b>Shared</b> = every member uses it. <b>Personal</b> = only one member’s drawing needs it. Colour “default” = no special colour set in the file.</p>
     <div class="controls">
-      <input class="search" id="layerSearch" type="search" placeholder="Search layers — try “wall”, “hatch”, “glass”…" aria-label="Search layers">
+      <input class="search" id="layerSearch" type="search" placeholder="Search layers — try “column”, “door”, “hatch”…" aria-label="Search layers">
       <div class="seg" role="group" aria-label="Filter layers">
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="shared" aria-pressed="false">Shared</button>
@@ -316,6 +333,7 @@
     </div>
     <p class="layer-count" id="layerCount" aria-live="polite"></p>
     <div class="layer-list" id="layerList"></div>
+    <div class="note"><b>About the DWG file:</b> <span class="mono">GROUND_FLOOR_PLAN.dwg</span> (AutoCAD 2007 format, received 27 Dec 2026) is a <b>layers-only template</b> — it contains <b>no drawn entities yet</b> (model space and paper space are empty), so the drawing has not been started in that file. The current layer set in the file is <span class="mono">HATCH WALL</span>. There is <b>no <span class="mono">BALCONY</span> layer</b> in the file, and the four door layers are <span class="mono">DOOR ALUMINIUM</span>, <span class="mono">DOOR STEEL</span>, <span class="mono">DOOR WOOD</span> and <span class="mono">DOOR GLASS</span>. Note the verandah hatch is spelled <span class="mono">HATCH VERRENDAH</span> in the file — use that exact name.</div>
     <div class="note"><b>How to use this:</b> before you draw, check the layer name, colour and lineweight here. If your drawing needs a layer that is not on this list, tell the group first — do not invent a new one alone. The group compares and fixes layers together at the next meeting.</div>
   </section>
 
@@ -324,16 +342,16 @@
     <div class="sec-head"><span class="sec-no">04</span><h2>Building notes</h2></div>
     <p class="lede">What the group knows about the building so far.</p>
     <div class="note-grid">
-      <div class="note-card"><h3>Stair + verandah — decided</h3><p>From Abdu’s sketch: the <b>stair and verandah</b> are at the <b>axis-1 end</b> of the building, between axes C–D, and the stair projects out beyond axis 1. The whole floor plans have been <b>flipped end-for-end, rooms too</b> (1↔5, 2↔4). The <b>entrance</b> is on the <b>axis-5 side</b>, at the two corridor openings either side of the green area, leading towards the verandah and stair.</p></div>
-      <div class="note-card"><h3>Corridors</h3><p>Corridors run along <b>B–C</b> and <b>D–E</b> on the office floors, connecting the rooms to the stair and verandah at the axis-1 end.</p></div>
+      <div class="note-card"><h3>Stair + verandah — decided</h3><p>From Abdu’s sketch: the <b>stair and verandah</b> are at the <b>axis-1 end</b> of the building, between axes C–D — a <b>two-flight stair</b> (right flight up, left flight down) with a cross-hatched <b>landing projecting beyond axis 1</b> and the <b>verandah</b> strip below the flights, before axis 2. The whole floor plans have been <b>flipped end-for-end, rooms too</b> (1↔5, 2↔4). The <b>entrance</b> is at the <b>centre of the axis-5 side</b>, into the courtyard between the green-area strips, leading up the central walkway towards the verandah and stair.</p></div>
+      <div class="note-card"><h3>Corridors</h3><p>Corridors run along <b>B–C</b> and <b>D–E</b> on the office floors (the hatched bands in the sketch), connecting the rooms to the stair and verandah at the axis-1 end, with <b>door blocks at both ends</b> (axis 1 and axis 5).</p></div>
       <div class="note-card"><h3>Dean’s office + secretary</h3><p>The entrance from the dean’s office to the secretary is divided by a glass partition. The glass is blurred, not normal — that is why it is <span class="mono">GLASS FROSTED</span>.</p></div>
-      <div class="note-card"><h3>Garden / courtyard</h3><p>On the ground floor the green area / garden fills the <b>middle C–D bay between axes 2–5</b>, with planted beds either side of the way through to the verandah. Short, low-level glass screens around it (<span class="mono">GLASS SCREEN</span>), with grass hatch (<span class="mono">HATCH GRASS</span>). Keep both separate from normal glass and floor hatch.</p></div>
+      <div class="note-card"><h3>Garden / courtyard</h3><p>On the ground floor the <b>middle C–D bay between axes 2–5</b> is the open courtyard: <b>“green area” planted strips along both sides</b> and a central walkway from the axis-5 entrance to the verandah, with turns into the corridors around axis 3. Short, low-level glass screens around it (<span class="mono">GLASS SCREEN</span>), with grass hatch (<span class="mono">HATCH GRASS</span>). Keep both separate from normal glass and floor hatch. The small hatched blocks along C and D in the sketch are still <b>to be confirmed</b> by the group.</p></div>
       <div class="note-card"><h3>Studio</h3><p>The studio’s inner material is wood, so its wall is different from a normal wall: <span class="mono">WALL ACOUSTIC</span>. It does not mean soundproofing — it is the wood material.</p></div>
-      <div class="note-card"><h3>Balcony</h3><p>The balcony gets its own layer, and the railing you lean on is the parapet: <span class="mono">WALL PARAPET</span>.</p></div>
+      <div class="note-card"><h3>Balcony</h3><p>The railing you lean on is the parapet: <span class="mono">WALL PARAPET</span>. Note: there is <b>no <span class="mono">BALCONY</span> layer in the DWG file</b> — the group still needs to agree which layer the balcony slab/floor is drawn on. Do not invent a <span class="mono">BALCONY</span> layer alone.</p></div>
       <div class="note-card"><h3>Toilets</h3><p>Toilet floor material is not the same as normal rooms, so it is separated as <span class="mono">HATCH TOILET</span>. Yosa’s toilet may have high windows — those may need hidden lines.</p></div>
       <div class="note-card"><h3>Store near the stair</h3><p>Going up the stair there is a store (or unknown room) divided by a steel partition: <span class="mono">WALL STEEL</span>. It may be personal to one drawing.</p></div>
       <div class="note-card"><h3>Windows</h3><p>As far as the group knows, ground, first and second floors have no special windows — all the same, on the <span class="mono">WINDOW</span> layer.</p></div>
-      <div class="note-card"><h3>Doors</h3><p>Doors use different materials, so they must be separated: there are four door types, each on its own layer. The four materials are still to be confirmed.</p></div>
+      <div class="note-card"><h3>Doors</h3><p>Doors use different materials, so they are separated into four layers in the DWG file: <span class="mono">DOOR ALUMINIUM</span>, <span class="mono">DOOR STEEL</span>, <span class="mono">DOOR WOOD</span> and <span class="mono">DOOR GLASS</span> — all lineweight 0.25. The group still needs to agree which doors are which material.</p></div>
       <div class="note-card"><h3>Partitions — wood or masonry?</h3><p>Take photos and remember which partitions are wood and which are masonry (block/brick). Wood partitions go on <span class="mono">WALL WOOD</span>; do not mix them with normal walls.</p></div>
     </div>
   </section>
@@ -341,7 +359,7 @@
   <!-- Floors -->
   <section id="floors">
     <div class="sec-head"><span class="sec-no">05</span><h2>Floor plans — Ground, 1, 2, 3</h2></div>
-    <p class="lede">All four floors <b>flipped end-for-end, rooms too</b>, on the same grid and orientation as the axis diagram above and Abdu’s sketch: axes <b>A–F</b> across (600 + 200 + 702 + 200 + 600 cm), axes <b>1 at the top to 5 at the bottom</b> (503 × 4 cm), stair + verandah at the axis-1 end between C–D (stair projecting beyond axis 1), entrance on the axis-5 side. Every room has moved to the opposite numbered end (1↔5, 2↔4, 3 stays), keeping its A–B or E–F side — so a room that was at axes 4–5 is now at axes 1–2, near the stair. <b>Dark squares are the columns</b> — one at <b>every axis crossing (A–F × 1–5 = 30)</b> on all four plans. These are <b>schematic room blocks</b> read from the group’s hand-drawn floor plans (scale 1:50) — <b>group to confirm</b> positions and the few labels that were hard to read. Who draws which floor is still to be decided.</p>
+    <p class="lede">All four floors <b>flipped end-for-end, rooms too</b>, on the same grid and orientation as the axis diagram above and Abdu’s sketch: axes <b>A–F</b> across (600 + 200 + 702 + 200 + 600 cm), axes <b>1 at the top to 5 at the bottom</b> (503 × 4 cm), two-flight stair + verandah at the axis-1 end between C–D (landing projecting beyond axis 1), entrance at the centre of the axis-5 side into the courtyard. Every room has moved to the opposite numbered end (1↔5, 2↔4, 3 stays), keeping its A–B or E–F side — so a room that was at axes 4–5 is now at axes 1–2, near the stair. <b>Dark squares are the columns</b> — one at <b>every axis crossing (A–F × 1–5 = 30)</b> on all four plans. These are <b>schematic room blocks</b> read from the group’s hand-drawn floor plans (scale 1:50) — <b>group to confirm</b> positions and the few labels that were hard to read. Who draws which floor is still to be decided.</p>
     <div class="legend" aria-label="Plan legend">
       <span><i style="background:#e3eef7"></i>Room / office</span>
       <span><i style="background:#e8eef4"></i>Corridor</span>
@@ -353,9 +371,9 @@
       <span><i style="background:#17324f;border-color:#17324f"></i><b>Column</b> — dark square at every axis crossing (A–F × 1–5 = 30)</span>
     </div>
     <div class="plans">
-      <figure class="plan"><h3>Ground floor</h3><p class="plan-sub">Stair at axis 1 (top) · garden axes 2–5 · entrance at axis 5</p>
-        <div id="planGround" role="img" aria-label="Ground floor schematic plan, flipped end-for-end with axis 1 at the top and axis 5 at the bottom: Vocational Guidance and Counselling Office axes 1 to 2, wood-partition office axes 2 to 4 and Studio axes 4 to 5 on the A-B side; garden in the middle C-D bay axes 2 to 5; store and toilet axes 1 to 2, Trainee Development Vice Dean axes 2 to 3 and Training and Academic Affairs Vice Dean axes 3 to 5 on the E-F side; corridors along B-C and D-E; stair and verandah at the axis-1 end projecting beyond axis 1; entrance arrows on the axis-5 side."></div>
-        <figcaption>Schematic — group to confirm. Green arrows = entrance on the axis-5 side, either side of the garden.</figcaption></figure>
+      <figure class="plan"><h3>Ground floor</h3><p class="plan-sub">Stair at axis 1 (top) · courtyard + green strips axes 2–5 · entrance at centre of axis 5</p>
+        <div id="planGround" role="img" aria-label="Ground floor schematic plan, flipped end-for-end with axis 1 at the top and axis 5 at the bottom: Vocational Guidance and Counselling Office axes 1 to 2, wood-partition office axes 2 to 4 and Studio axes 4 to 5 on the A-B side; courtyard garden in the middle C-D bay axes 2 to 5 with green area strips along both sides; store and toilet axes 1 to 2, Trainee Development Vice Dean axes 2 to 3 and Training and Academic Affairs Vice Dean axes 3 to 5 on the E-F side; corridors along B-C and D-E; two-flight stair at the axis-1 end with landing projecting beyond axis 1 and verandah below the flights; entrance arrow at the centre of the axis-5 side into the courtyard."></div>
+        <figcaption>Schematic — group to confirm. Green arrow = entrance at the centre of the axis-5 side, into the courtyard between the green-area strips.</figcaption></figure>
       <figure class="plan"><h3>First floor</h3><p class="plan-sub">Vice Dean + secretary · open over the garden · stair at axis 1</p>
         <div id="planFirst" role="img" aria-label="First floor schematic plan, flipped end-for-end with axis 1 at the top: store and toilet axes 1 to 2, secretary room with glass partition axes 2 to 3 and Industry Extension and Technology Transfer Vice Dean axes 3 to 5 on the A-B side; open area over the garden in the middle C-D bay axes 2 to 5, to confirm; large open area with wood partitions on the E-F side, label unclear; corridors along B-C and D-E; stair and verandah at the axis-1 end projecting beyond axis 1."></div>
         <figcaption>Schematic — group to confirm, especially the open middle bay and the E–F area (label unclear on the sheet).</figcaption></figure>
@@ -376,9 +394,9 @@
           <li>Store + Toilet (E–F, axes 1–2, near the stair)</li>
           <li>Trainee Development Vice Dean (E–F, axes 2–3)</li>
           <li>Training and Academic Affairs Vice Dean (E–F, axes 3–5)</li>
-          <li>Green area / garden in the middle (C–D, axes 2–5), planted beds</li>
-          <li>Stair + verandah at the axis-1 end (C–D), stair projecting beyond axis 1</li>
-          <li>Entrance on the axis-5 side</li>
+          <li>Courtyard / garden in the middle (C–D, axes 2–5): “green area” planted strips along both sides, central walkway</li>
+          <li>Two-flight stair + verandah at the axis-1 end (C–D), landing projecting beyond axis 1</li>
+          <li>Entrance at the centre of the axis-5 side, into the courtyard</li>
           <li>Wood and glass partitions</li>
         </ul></div>
       <div class="floor"><div class="fhead"><div class="fnum">1</div><h3>First floor</h3></div>
@@ -389,7 +407,7 @@
           <li>Large open area on the E–F side with wood partitions (label unclear — to confirm)</li>
           <li>Open over the garden in the middle (C–D, axes 2–5) — to confirm</li>
           <li>Corridors along B–C and D–E</li>
-          <li>Stair + verandah at the axis-1 end (C–D), stair projecting beyond axis 1</li>
+          <li>Two-flight stair + verandah at the axis-1 end (C–D), landing projecting beyond axis 1</li>
         </ul></div>
       <div class="floor"><div class="fhead"><div class="fnum">2</div><h3>Second floor</h3></div>
         <ul>
@@ -401,14 +419,14 @@
           <li>Capacity Building and Administration Vice Dean (E–F, axes 4–5)</li>
           <li>Open over the garden in the middle (C–D, axes 2–5) — to confirm</li>
           <li>Corridors along B–C and D–E</li>
-          <li>Stair + verandah at the axis-1 end (C–D), stair projecting beyond axis 1</li>
+          <li>Two-flight stair + verandah at the axis-1 end (C–D), landing projecting beyond axis 1</li>
         </ul></div>
       <div class="floor"><div class="fhead"><div class="fnum">3</div><h3>Third floor</h3></div>
         <ul>
           <li>Library — most of the floor (middle C–D, axes 2–5)</li>
           <li>Toilets near the stair (B–C axes 1–2; D–E axes 1–3)</li>
           <li>Rooms on the E–F side near the stair (axes 1–3) — to confirm</li>
-          <li>Stair + verandah at the axis-1 end (C–D), stair projecting beyond axis 1</li>
+          <li>Two-flight stair + verandah at the axis-1 end (C–D), landing projecting beyond axis 1</li>
         </ul></div>
     </div>
   </section>
@@ -673,7 +691,9 @@
   var vbW=x0+plotW+78, vbH=y0+plotH+162;
   function X(v){return x0+v*scale;} function Y(v){return y0+v*scale;}
   function n1(v){return v.toFixed(1);}
-  var s='<svg viewBox="0 0 '+vbW.toFixed(0)+' '+vbH.toFixed(0)+'" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,Consolas,monospace">';
+  var s='<svg viewBox="0 0 '+vbW.toFixed(0)+' '+vbH.toFixed(0)+'" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,Consolas,monospace">'+
+    '<defs><pattern id="xhatchAxis" width="11" height="11" patternUnits="userSpaceOnUse">'+
+    '<path d="M0,11 L11,0 M0,0 L11,11" stroke="#e58abb" stroke-width="1.1" fill="none"/></pattern></defs>';
   /* bays shading */
   for(var i=0;i<hx.length;i++)for(var j=0;j<vy.length;j++){
     if((i+j)%2===0)s+='<rect x="'+n1(X(cx[i]))+'" y="'+n1(Y(cy[j]))+'" width="'+n1(hx[i]*scale)+'" height="'+n1(vy[j]*scale)+'" fill="#eef4fa"/>';
@@ -687,10 +707,10 @@
   var garT=Y(cy[1]), garB=Y(H);
   s+='<rect x="'+n1(midL)+'" y="'+n1(garT)+'" width="'+n1(midW)+'" height="'+n1(garB-garT)+'" fill="#dff0e4" fill-opacity="0.95" stroke="#2e7d4f" stroke-width="2"/>';
   /* planted beds */
-  [midL+13,midR-47].forEach(function(bx){
-    s+='<rect x="'+n1(bx)+'" y="'+n1(garT+16)+'" width="34" height="'+n1(garB-garT-32)+'" fill="#ffffff" fill-opacity="0.75" stroke="#7dbb8f" stroke-width="1.4"/>';
+  [midL+24,midR-50].forEach(function(bx){
+    s+='<rect x="'+n1(bx)+'" y="'+n1(garT+16)+'" width="26" height="'+n1(garB-garT-32)+'" fill="#ffffff" fill-opacity="0.75" stroke="#7dbb8f" stroke-width="1.4"/>';
     for(var py=garT+38;py<garB-24;py+=34){
-      s+='<circle cx="'+n1(bx+17)+'" cy="'+n1(py)+'" r="8" fill="#bfe3c9" stroke="#2e7d4f" stroke-width="1.2"/>';
+      s+='<circle cx="'+n1(bx+13)+'" cy="'+n1(py)+'" r="7" fill="#bfe3c9" stroke="#2e7d4f" stroke-width="1.2"/>';
     }
   });
   /* stair + verandah: axis-1 end, projecting beyond axis 1 (above the outline) */
@@ -701,27 +721,62 @@
   cy.forEach(function(v){s+='<line x1="'+(x0-34)+'" y1="'+n1(Y(v))+'" x2="'+(x0+plotW+34)+'" y2="'+n1(Y(v))+'" stroke="#1d6fb8" stroke-width="1.4" stroke-dasharray="14 5 3 5"/>';});
   /* outline */
   s+='<rect x="'+x0+'" y="'+y0+'" width="'+plotW+'" height="'+n1(plotH)+'" fill="none" stroke="#17324f" stroke-width="2.6"/>';
+  /* small hatched blocks along C and D, axes 2-5 (as drawn in the sketch;
+     group to confirm what they are) */
+  [1,2,3].forEach(function(j){
+    var by=(Y(cy[j])+Y(cy[j+1]))/2;
+    [midL,midR].forEach(function(bx){
+      s+='<rect x="'+n1(bx-15)+'" y="'+n1(by-27)+'" width="30" height="54" fill="#e8eef4" stroke="#41607f" stroke-width="1.6"/>';
+      for(var hy=by-18;hy<by+24;hy+=11)
+        s+='<line x1="'+n1(bx-12)+'" y1="'+n1(hy+9)+'" x2="'+n1(bx+12)+'" y2="'+n1(hy-9)+'" stroke="#7fa6c4" stroke-width="1"/>';
+    });
+  });
+  /* door blocks at both ends of both corridors (axis 1 and axis 5) */
+  [[cx[1],cx[2]],[cx[3],cx[4]]].forEach(function(b){
+    var dx=X((b[0]+b[1])/2);
+    [y0,y0+plotH].forEach(function(dy){
+      s+='<rect x="'+n1(dx-15)+'" y="'+n1(dy-8)+'" width="30" height="16" fill="#fffdf7" stroke="#17324f" stroke-width="1.8"/>';
+      s+='<line x1="'+n1(dx-15)+'" y1="'+n1(dy)+'" x2="'+n1(dx+9)+'" y2="'+n1(dy-8)+'" stroke="#17324f" stroke-width="1.4"/>';
+    });
+  });
+  /* circulation arrows in the courtyard: up the centre, turns at axis 3 */
+  s+='<line x1="'+n1(midC)+'" y1="'+n1(garB-16)+'" x2="'+n1(midC)+'" y2="'+n1(garT+22)+'" stroke="#2e7d4f" stroke-width="3" opacity="0.75"/>';
+  s+='<polygon points="'+n1(midC)+','+n1(garT+8)+' '+n1(midC-7)+','+n1(garT+24)+' '+n1(midC+7)+','+n1(garT+24)+'" fill="#2e7d4f" opacity="0.85"/>';
+  var ax3=Y(cy[2]);
+  s+='<line x1="'+n1(midC+12)+'" y1="'+n1(ax3-16)+'" x2="'+n1(midR-26)+'" y2="'+n1(ax3-16)+'" stroke="#2e7d4f" stroke-width="2.6" opacity="0.7"/>';
+  s+='<polygon points="'+n1(midR-14)+','+n1(ax3-16)+' '+n1(midR-28)+','+n1(ax3-23)+' '+n1(midR-28)+','+n1(ax3-9)+'" fill="#2e7d4f" opacity="0.8"/>';
+  s+='<line x1="'+n1(midC-12)+'" y1="'+n1(ax3+18)+'" x2="'+n1(midL+26)+'" y2="'+n1(ax3+18)+'" stroke="#2e7d4f" stroke-width="2.6" opacity="0.7"/>';
+  s+='<polygon points="'+n1(midL+14)+','+n1(ax3+18)+' '+n1(midL+28)+','+n1(ax3+11)+' '+n1(midL+28)+','+n1(ax3+25)+'" fill="#2e7d4f" opacity="0.8"/>';
   /* COLUMNS: dark square centred on EVERY axis intersection (A-F x 1-5 = 30),
      drawn on top of corridor/garden/stair fills, as in Abdu's sketch */
   cx.forEach(function(v){cy.forEach(function(u){
     s+='<rect x="'+n1(X(v)-9)+'" y="'+n1(Y(u)-9)+'" width="18" height="18" fill="#17324f" stroke="#fffdf7" stroke-width="2.2"/>';
   });});
-  /* stair flight: treads + up arrow (in the projecting part) */
-  var fx1=midL+16, fx2=midR-16, fy1=projT+14, fy2=y0+44;
+  /* stair as sketched: cross-hatched landing beyond axis 1, two flights
+     (right UP, left DOWN), cross-hatched verandah strip below the flights */
+  var fx1=midL+16, fx2=midR-16, fy1=y0+6, fy2=y0+58;
+  s+='<rect x="'+n1(fx1)+'" y="'+n1(projT+10)+'" width="'+n1(fx2-fx1)+'" height="'+n1(y0-4-projT-10)+'" fill="#ffffff" stroke="#c2187a" stroke-width="1.6"/>';
+  s+='<rect x="'+n1(fx1)+'" y="'+n1(projT+10)+'" width="'+n1(fx2-fx1)+'" height="'+n1(y0-4-projT-10)+'" fill="url(#xhatchAxis)"/>';
   s+='<rect x="'+n1(fx1)+'" y="'+n1(fy1)+'" width="'+n1(fx2-fx1)+'" height="'+n1(fy2-fy1)+'" fill="#ffffff" stroke="#c2187a" stroke-width="1.6"/>';
   for(var ty=fy1+9;ty<fy2-2;ty+=9){
     s+='<line x1="'+n1(fx1)+'" y1="'+n1(ty)+'" x2="'+n1(fx2)+'" y2="'+n1(ty)+'" stroke="#e58abb" stroke-width="1.2"/>';
   }
-  s+='<line x1="'+n1(midC)+'" y1="'+n1(fy2-5)+'" x2="'+n1(midC)+'" y2="'+n1(fy1+11)+'" stroke="#c2187a" stroke-width="3.5"/>';
-  s+='<polygon points="'+n1(midC)+','+n1(fy1+2)+' '+n1(midC-7.5)+','+n1(fy1+15)+' '+n1(midC+7.5)+','+n1(fy1+15)+'" fill="#c2187a"/>';
+  s+='<line x1="'+n1(midC)+'" y1="'+n1(fy1)+'" x2="'+n1(midC)+'" y2="'+n1(fy2)+'" stroke="#c2187a" stroke-width="2"/>';
+  var downX=(fx1+midC)/2, upX=(midC+fx2)/2;
+  s+='<line x1="'+n1(downX)+'" y1="'+n1(fy1+9)+'" x2="'+n1(downX)+'" y2="'+n1(fy2-13)+'" stroke="#c2187a" stroke-width="3"/>';
+  s+='<polygon points="'+n1(downX)+','+n1(fy2-3)+' '+n1(downX-7)+','+n1(fy2-16)+' '+n1(downX+7)+','+n1(fy2-16)+'" fill="#c2187a"/>';
+  s+='<line x1="'+n1(upX)+'" y1="'+n1(fy2-9)+'" x2="'+n1(upX)+'" y2="'+n1(fy1+13)+'" stroke="#c2187a" stroke-width="3"/>';
+  s+='<polygon points="'+n1(upX)+','+n1(fy1+3)+' '+n1(upX-7)+','+n1(fy1+16)+' '+n1(upX+7)+','+n1(fy1+16)+'" fill="#c2187a"/>';
+  s+='<rect x="'+n1(fx1)+'" y="'+n1(fy2+4)+'" width="'+n1(fx2-fx1)+'" height="'+n1(verB-6-fy2-4)+'" fill="#ffffff" fill-opacity="0.6" stroke="#c2187a" stroke-width="1.4"/>';
+  s+='<rect x="'+n1(fx1)+'" y="'+n1(fy2+4)+'" width="'+n1(fx2-fx1)+'" height="'+n1(verB-6-fy2-4)+'" fill="url(#xhatchAxis)" opacity="0.55"/>';
   /* labels */
   function label(x,y,text,size,color,weight,ls){
     return '<text x="'+n1(x)+'" y="'+n1(y)+'" text-anchor="middle" font-size="'+size+'" font-weight="'+weight+'" letter-spacing="'+ls+'" fill="'+color+'" stroke="#fffdf7" stroke-width="3.5" paint-order="stroke">'+text+'</text>';
   }
   s+=label(midC,projT-10,"STAIR",16,"#a31364","bold","1.5");
-  s+=label(midC,verB-13,"VERANDAH",14.5,"#a31364","bold","1");
+  s+=label(midC,(fy2+verB)/2+6,"VERANDAH",14.5,"#a31364","bold","1");
   s+=label(midC,(garT+garB)/2-4,"GARDEN",17,"#1e6b3e","bold","1.5");
-  s+=label(midC,(garT+garB)/2+16,"courtyard · ground",11.5,"#1e6b3e","normal","0");
+  s+=label(midC,(garT+garB)/2+16,"courtyard · green strips",11.5,"#1e6b3e","normal","0");
   [[cx[1],cx[2]],[cx[3],cx[4]]].forEach(function(b){
     var ccx=X((b[0]+b[1])/2), ccy=y0+plotH/2;
     s+='<text x="'+n1(ccx)+'" y="'+n1(ccy)+'" text-anchor="middle" font-size="12.5" font-weight="bold" letter-spacing="2" fill="#41607f" stroke="#fffdf7" stroke-width="3.5" paint-order="stroke" transform="rotate(-90 '+n1(ccx)+' '+n1(ccy)+')">CORRIDOR</text>';
@@ -760,14 +815,12 @@
   s+='<line x1="'+(x0+plotW+30)+'" y1="'+n1(Y(0))+'" x2="'+(x0+plotW+30)+'" y2="'+n1(Y(H))+'" stroke="#c8452c" stroke-width="1.3"/>';
   [Y(0),Y(H)].forEach(function(y){s+='<line x1="'+(x0+plotW+24)+'" y1="'+n1(y)+'" x2="'+(x0+plotW+36)+'" y2="'+n1(y)+'" stroke="#c8452c" stroke-width="1.3"/>';});
   s+='<text x="'+(x0+plotW+48)+'" y="'+n1(oy)+'" text-anchor="middle" font-size="14.5" fill="#c8452c" transform="rotate(-90 '+(x0+plotW+48)+' '+n1(oy)+')">2012 cm = 20.12 m</text>';
-  /* entrance: axis-5 side (bottom), arrows into both corridor openings */
+  /* entrance: centre of the axis-5 side (bottom), into the courtyard
+     between the green-area strips, as arrowed in the sketch */
   var botY=y0+plotH;
-  [[cx[1],cx[2]],[cx[3],cx[4]]].forEach(function(b){
-    var ex=X((b[0]+b[1])/2);
-    s+='<rect x="'+n1(ex-16)+'" y="'+n1(botY-3.5)+'" width="32" height="7" fill="#fffdf7"/>';
-    s+='<line x1="'+n1(ex)+'" y1="'+n1(botY+48)+'" x2="'+n1(ex)+'" y2="'+n1(botY+13)+'" stroke="#2e7d4f" stroke-width="4.5"/>';
-    s+='<polygon points="'+n1(ex)+','+n1(botY+1)+' '+n1(ex-9)+','+n1(botY+17)+' '+n1(ex+9)+','+n1(botY+17)+'" fill="#2e7d4f"/>';
-  });
+  s+='<rect x="'+n1(midC-18)+'" y="'+n1(botY-3.5)+'" width="36" height="7" fill="#fffdf7"/>';
+  s+='<line x1="'+n1(midC)+'" y1="'+n1(botY+48)+'" x2="'+n1(midC)+'" y2="'+n1(botY+13)+'" stroke="#2e7d4f" stroke-width="4.5"/>';
+  s+='<polygon points="'+n1(midC)+','+n1(botY+1)+' '+n1(midC-9)+','+n1(botY+17)+' '+n1(midC+9)+','+n1(botY+17)+'" fill="#2e7d4f"/>';
   s+=label(midC,botY+72,"ENTRANCE",16,"#1e6b3e","bold","2.5");
   s+="</svg>";
   $("axisSvg").innerHTML=s;
@@ -792,10 +845,15 @@
     library: {fill:"#e9e2f6",stroke:"#7a5fb5",text:"#46306e"},
     open:    {fill:"#fffdf7",stroke:"#8aa2b8",text:"#41607f",dash:"7 5"}
   };
+  var planCount=0;
   function planSVG(rooms,entrance){
+    planCount++;
+    var patId="xhatchPlan"+planCount;
     var px0=56,py0=92,pw=512,ps=pw/W,ph=H*ps,bot=py0+ph;
     function PX(v){return px0+v*ps;} function PY(axis){return py0+(axis-1)*503*ps;}
-    var out='<svg viewBox="0 0 640 '+(bot+92).toFixed(0)+'" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,Consolas,monospace">';
+    var out='<svg viewBox="0 0 640 '+(bot+92).toFixed(0)+'" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,Consolas,monospace">'+
+      '<defs><pattern id="'+patId+'" width="11" height="11" patternUnits="userSpaceOnUse">'+
+      '<path d="M0,11 L11,0 M0,0 L11,11" stroke="#e58abb" stroke-width="1.1" fill="none"/></pattern></defs>';
     /* faint bay shading + grid lines */
     for(var i=0;i<hx.length;i++)for(var j=0;j<vy.length;j++)
       if((i+j)%2===0)out+='<rect x="'+n1(PX(cx[i]))+'" y="'+n1(py0+cy[j]*ps)+'" width="'+n1(hx[i]*ps)+'" height="'+n1(vy[j]*ps)+'" fill="#eef4fa"/>';
@@ -816,12 +874,23 @@
           out+='<rect x="'+n1(lx)+'" y="'+n1(ly)+'" width="32" height="20" fill="#ffffff" fill-opacity="0.65" stroke="#a68fd0" stroke-width="1.2"/>';
       }
       if(r.t==="stair"){
-        var fx1=x+16,fx2=x+w-16,fy1=y+12,fy2=py0+38;
+        /* as sketched: cross-hatched landing beyond axis 1, two flights
+           (right UP, left DOWN), verandah strip below the flights */
+        var fx1=x+16,fx2=x+w-16,fy1=py0+4,fy2=py0+62;
+        out+='<rect x="'+n1(fx1)+'" y="'+n1(y+8)+'" width="'+n1(fx2-fx1)+'" height="'+n1(py0-3-y-8)+'" fill="#ffffff" stroke="#c2187a" stroke-width="1.6"/>';
+        out+='<rect x="'+n1(fx1)+'" y="'+n1(y+8)+'" width="'+n1(fx2-fx1)+'" height="'+n1(py0-3-y-8)+'" fill="url(#'+patId+')"/>';
+        out+='<text x="'+n1(ccx)+'" y="'+n1(y+26)+'" text-anchor="middle" font-size="12" font-weight="bold" letter-spacing="1.5" fill="#a31364" stroke="#fbe3ef" stroke-width="3.5" paint-order="stroke">STAIR</text>';
         out+='<rect x="'+n1(fx1)+'" y="'+n1(fy1)+'" width="'+n1(fx2-fx1)+'" height="'+n1(fy2-fy1)+'" fill="#ffffff" stroke="#c2187a" stroke-width="1.6"/>';
         for(var ty=fy1+9;ty<fy2-2;ty+=9)out+='<line x1="'+n1(fx1)+'" y1="'+n1(ty)+'" x2="'+n1(fx2)+'" y2="'+n1(ty)+'" stroke="#e58abb" stroke-width="1.2"/>';
-        out+='<line x1="'+n1(ccx)+'" y1="'+n1(fy2-5)+'" x2="'+n1(ccx)+'" y2="'+n1(fy1+11)+'" stroke="#c2187a" stroke-width="3.5"/>';
-        out+='<polygon points="'+n1(ccx)+','+n1(fy1+2)+' '+n1(ccx-7.5)+','+n1(fy1+15)+' '+n1(ccx+7.5)+','+n1(fy1+15)+'" fill="#c2187a"/>';
-        ccy=y+h-30;
+        out+='<line x1="'+n1(ccx)+'" y1="'+n1(fy1)+'" x2="'+n1(ccx)+'" y2="'+n1(fy2)+'" stroke="#c2187a" stroke-width="2"/>';
+        var downX=(fx1+ccx)/2, upX=(ccx+fx2)/2;
+        out+='<line x1="'+n1(downX)+'" y1="'+n1(fy1+9)+'" x2="'+n1(downX)+'" y2="'+n1(fy2-13)+'" stroke="#c2187a" stroke-width="3"/>';
+        out+='<polygon points="'+n1(downX)+','+n1(fy2-3)+' '+n1(downX-7)+','+n1(fy2-16)+' '+n1(downX+7)+','+n1(fy2-16)+'" fill="#c2187a"/>';
+        out+='<line x1="'+n1(upX)+'" y1="'+n1(fy2-9)+'" x2="'+n1(upX)+'" y2="'+n1(fy1+13)+'" stroke="#c2187a" stroke-width="3"/>';
+        out+='<polygon points="'+n1(upX)+','+n1(fy1+3)+' '+n1(upX-7)+','+n1(fy1+16)+' '+n1(upX+7)+','+n1(fy1+16)+'" fill="#c2187a"/>';
+        out+='<rect x="'+n1(fx1)+'" y="'+n1(fy2+4)+'" width="'+n1(fx2-fx1)+'" height="'+n1(y+h-6-fy2-4)+'" fill="#ffffff" fill-opacity="0.6" stroke="#c2187a" stroke-width="1.4"/>';
+        out+='<rect x="'+n1(fx1)+'" y="'+n1(fy2+4)+'" width="'+n1(fx2-fx1)+'" height="'+n1(y+h-6-fy2-4)+'" fill="url(#'+patId+')" opacity="0.55"/>';
+        ccy=(fy2+4+y+h-6)/2+5;
       }
       var lines=r.label||[],longest=lines.reduce(function(m,l){return Math.max(m,l.replace(/&amp;/g,"&").length);},1);
       var size=r.t==="corridor"?14:Math.min(16.5,(w-16)/(longest*0.62));
@@ -852,12 +921,11 @@
       out+='<text x="'+(px0-40)+'" y="'+n1(py0+v*ps+5)+'" text-anchor="middle" font-size="14" font-weight="bold" fill="#17324f">'+(j+1)+'</text>';
     });
     if(entrance){
-      [[1,2],[3,4]].forEach(function(b){
-        var ex=PX((cx[b[0]]+cx[b[1]])/2);
-        out+='<rect x="'+n1(ex-16)+'" y="'+n1(bot-3.5)+'" width="32" height="7" fill="#fffdf7"/>';
-        out+='<line x1="'+n1(ex)+'" y1="'+n1(bot+46)+'" x2="'+n1(ex)+'" y2="'+n1(bot+13)+'" stroke="#2e7d4f" stroke-width="4.5"/>';
-        out+='<polygon points="'+n1(ex)+','+n1(bot+1)+' '+n1(ex-9)+','+n1(bot+17)+' '+n1(ex+9)+','+n1(bot+17)+'" fill="#2e7d4f"/>';
-      });
+      /* centre of the axis-5 side, into the courtyard between the green strips */
+      var ex=PX((cx[2]+cx[3])/2);
+      out+='<rect x="'+n1(ex-18)+'" y="'+n1(bot-3.5)+'" width="36" height="7" fill="#fffdf7"/>';
+      out+='<line x1="'+n1(ex)+'" y1="'+n1(bot+46)+'" x2="'+n1(ex)+'" y2="'+n1(bot+13)+'" stroke="#2e7d4f" stroke-width="4.5"/>';
+      out+='<polygon points="'+n1(ex)+','+n1(bot+1)+' '+n1(ex-9)+','+n1(bot+17)+' '+n1(ex+9)+','+n1(bot+17)+'" fill="#2e7d4f"/>';
       out+='<text x="'+n1(PX((cx[2]+cx[3])/2))+'" y="'+n1(bot+70)+'" text-anchor="middle" font-size="16" font-weight="bold" letter-spacing="2.5" fill="#1e6b3e">ENTRANCE</text>';
     }else{
       out+='<text x="'+n1(px0+pw/2)+'" y="'+n1(bot+42)+'" text-anchor="middle" font-size="13" fill="#6b7f93">axis 5 side below · stair + verandah at axis 1 (top)</text>';
@@ -866,12 +934,12 @@
   }
   var corr=[{x:[1,2],a:[1,5],t:"corridor",label:["CORRIDOR"]},
             {x:[3,4],a:[1,5],t:"corridor",label:["CORRIDOR"]}];
-  var stairBlock={x:[2,3],a:[1,2],t:"stair",label:["STAIR +","VERANDAH"]};
+  var stairBlock={x:[2,3],a:[1,2],t:"stair",label:["VERANDAH"]};
   $("planGround").innerHTML=planSVG(corr.concat([
     {x:[0,1],a:[1,2],t:"room",label:["VOCATIONAL","GUIDANCE &amp;","COUNSELLING"]},
     {x:[0,1],a:[2,4],t:"room",label:["OFFICE"],sub:"wood partition"},
     {x:[0,1],a:[4,5],t:"room",label:["STUDIO"],sub:"wood inner wall"},
-    {x:[2,3],a:[2,5],t:"garden",label:["GARDEN"],sub:"green area · planted beds"},
+    {x:[2,3],a:[2,5],t:"garden",label:["GARDEN"],sub:"green area strips · walkway"},
     stairBlock,
     {x:[4,5],a:[1,2],t:"service",label:["STORE +","TOILET"]},
     {x:[4,5],a:[2,3],t:"room",label:["TRAINEE","DEVELOPMENT","VICE DEAN"]},
@@ -908,25 +976,36 @@
   ],false);
 
   /* ---------- layers ---------- */
+  /* Exact 25 layers from GROUND_FLOOR_PLAN.dwg (AutoCAD 2007, received
+     2026-12-27): name, colour and lineweight as set in the file.
+     The file is layers-only -- no drawn entities yet. Current layer in
+     the file: HATCH WALL. No BALCONY layer exists in the file. */
   var layers=[
-    {name:"GRID",color:"41",sw:"#e8833a",type:"CENTER2",weight:"0.13",tag:"shared",use:"The axis grid — for drawing to measure."},
+    {name:"0",color:"default",sw:"#ffffff",type:"Continuous",weight:"default",tag:"shared",use:"AutoCAD’s default layer — it is in the file, but do not draw assignment work on it. Use the named layers below."},
+    {name:"WALL",color:"white",sw:"#ffffff",type:"Continuous",weight:"0.40",tag:"shared",use:"Normal (masonry) walls — a thick line."},
+    {name:"DIMENSION",color:"default",sw:"#ffffff",type:"Continuous",weight:"0.18",tag:"shared",use:"All dimensions — axis spacings, room sizes, overall sizes."},
+    {name:"WINDOW",color:"cyan (5)",sw:"#19c8c8",type:"Continuous",weight:"0.25",tag:"shared",use:"Windows — the same on ground, first and second floors."},
+    {name:"DOOR ALUMINIUM",color:"default",sw:"#ffffff",type:"Continuous",weight:"0.25",tag:"shared",use:"Aluminium doors — one of the four door materials."},
+    {name:"COLUMN",color:"50",sw:"#c6d92e",type:"Continuous",weight:"0.53",tag:"shared",use:"Columns — one at every axis crossing (A–F × 1–5 = 30), centred on the intersection. The thickest line in the file."},
     {name:"HATCH FLOOR",color:"253",sw:"#d4d4d4",type:"Continuous",weight:"0.13",tag:"shared",use:"Rooms are hatched, not left plain."},
-    {name:"HATCH GRASS",color:"82",sw:"#3fae5a",type:"Continuous",weight:"0.13",tag:"personal",use:"Garden greenery hatch."},
-    {name:"HATCH TOILET",color:"cyan",sw:"#19c8c8",type:"Continuous",weight:"0.13",tag:"shared",use:"Toilet floor — its material differs from normal rooms, so it is separate."},
-    {name:"HATCH WALL",color:"254",sw:"#e6e6e6",type:"Continuous",weight:"0.13",tag:"shared",use:"Walls are hatched too."},
+    {name:"HATCH VERRENDAH",color:"23",sw:"#f47b20",type:"Continuous",weight:"0.13",tag:"shared",use:"Verandah floor hatch at the axis-1 end. Spelled VERRENDAH in the file — use that exact name."},
+    {name:"HATCH TOILET",color:"default",sw:"#ffffff",type:"Continuous",weight:"0.13",tag:"shared",use:"Toilet floor — its material differs from normal rooms, so it is separate."},
+    {name:"TEXT",color:"204",sw:"#3a3ab0",type:"Continuous",weight:"0.18",tag:"shared",use:"All text and labels."},
+    {name:"FURNITURE",color:"72",sw:"#00a651",type:"Continuous",weight:"0.18",tag:"shared",use:"Desks, chairs, tables and other furniture blocks."},
+    {name:"GRID",color:"41",sw:"#e8833a",type:"CENTER2",weight:"0.13",tag:"shared",use:"The axis grid — for drawing to measure."},
     {name:"HIDDEN",color:"254",sw:"#e6e6e6",type:"HIDDEN2",weight:"0.13",tag:"shared",use:"Hidden lines — everyone has them at the stair; one drawing has an extra hidden part."},
     {name:"STAIR",color:"221",sw:"#f06bb5",type:"Continuous",weight:"0.25",tag:"shared",use:"The stair, on its own layer."},
-    {name:"TEXT",color:"204",sw:"#3a3ab0",type:"Continuous",weight:"0.18",tag:"shared",use:"All text and labels."},
-    {name:"WALL",color:"white",sw:"#ffffff",type:"Continuous",weight:"0.40",tag:"shared",use:"Normal (masonry) walls — the thickest line."},
-    {name:"WALL ACOUSTIC",color:"magenta",sw:"#e600e6",type:"Continuous",weight:"0.40",tag:"personal",use:"Studio wall — inner material is wood. Not soundproofing."},
-    {name:"WALL PARAPET",color:"253",sw:"#d4d4d4",type:"Continuous",weight:"0.40",tag:"shared",use:"Balcony parapet — the railing you lean on."},
-    {name:"WALL STEEL",color:"253",sw:"#d4d4d4",type:"Continuous",weight:"0.30",tag:"personal",maybe:true,use:"Steel partition by the stair / store. May be personal to one drawing."},
     {name:"WALL WOOD",color:"17",sw:"#8a3324",type:"Continuous",weight:"0.30",tag:"shared",use:"Wood partitions — distinguish them from masonry partitions."},
-    {name:"WINDOW",color:"cyan",sw:"#19c8c8",type:"Continuous",weight:"0.25",tag:"shared",use:"Windows — the same on ground, first and second floors."},
-    {name:"DOOR",color:"—",sw:"#b9c6d2",type:"—",weight:"—",tag:"shared",use:"Four door types by material, each on its own layer. Materials to confirm."},
-    {name:"GLASS FROSTED",color:"—",sw:"#cfe6ee",type:"—",weight:"—",tag:"shared",use:"Blurred glass partition — dean’s office to secretary."},
-    {name:"GLASS SCREEN",color:"—",sw:"#a8d8c8",type:"—",weight:"—",tag:"personal",use:"Short, low glass screens at the garden only."},
-    {name:"BALCONY",color:"—",sw:"#b9c6d2",type:"—",weight:"—",tag:"shared",use:"The balcony, separated on its own layer."}
+    {name:"WALL STEEL",color:"8",sw:"#808080",type:"Continuous",weight:"0.30",tag:"personal",maybe:true,use:"Steel partition by the stair / store. May be personal to one drawing."},
+    {name:"GLASS FROSTED",color:"141",sw:"#1d8ac2",type:"Continuous",weight:"0.25",tag:"shared",use:"Blurred glass partition — dean’s office to secretary."},
+    {name:"WALL ACOUSTIC",color:"6 (magenta)",sw:"#e600e6",type:"Continuous",weight:"0.40",tag:"personal",use:"Studio wall — inner material is wood. Not soundproofing."},
+    {name:"GLASS SCREEN",color:"default",sw:"#ffffff",type:"Continuous",weight:"0.25",tag:"personal",use:"Short, low glass screens at the garden only."},
+    {name:"DOOR STEEL",color:"20",sw:"#ff4000",type:"Continuous",weight:"0.25",tag:"shared",use:"Steel doors — one of the four door materials."},
+    {name:"WALL PARAPET",color:"253",sw:"#d4d4d4",type:"Continuous",weight:"0.40",tag:"shared",use:"Balcony parapet — the railing you lean on. (No BALCONY layer in the file.)"},
+    {name:"HATCH GRASS",color:"default",sw:"#ffffff",type:"Continuous",weight:"0.13",tag:"personal",use:"Garden greenery hatch — the green-area strips."},
+    {name:"DOOR WOOD",color:"17",sw:"#8a3324",type:"Continuous",weight:"0.25",tag:"shared",use:"Wood doors — one of the four door materials."},
+    {name:"DOOR GLASS",color:"4 (cyan)",sw:"#19c8c8",type:"Continuous",weight:"0.25",tag:"shared",use:"Glass doors — one of the four door materials."},
+    {name:"HATCH WALL",color:"254",sw:"#e6e6e6",type:"Continuous",weight:"0.13",tag:"shared",use:"Walls are hatched too. This is the current layer set in the DWG file."}
   ];
   var filter="all";
   function renderLayers(){
@@ -936,7 +1015,7 @@
       if(q&&(l.name+" "+l.use+" "+l.color).toLowerCase().indexOf(q)===-1)return false;
       return true;
     });
-    $("layerCount").textContent="Showing "+shown.length+" of "+layers.length+" listed layers (25 in the file).";
+    $("layerCount").textContent="Showing "+shown.length+" of "+layers.length+" layers — the exact 25 from GROUND_FLOOR_PLAN.dwg.";
     if(!shown.length){$("layerList").innerHTML='<div class="empty">No layer matches. Try another word.</div>';return;}
     $("layerList").innerHTML=shown.map(function(l){
       var tagLabel=l.tag==="shared"?"Shared":(l.maybe?"Maybe personal":"Personal");
@@ -980,10 +1059,10 @@
   }
   checklist("decisionList","decisionBar","decisionLabel",[
     {t:"Axis dimensions — decided: use earlier dimensions",d:"600+200+702+200+600 = 2302 cm across; 503 × 4 = 2012 cm down. Use these everywhere in AutoCAD."},
-    {t:"Stair orientation — decided: plans flipped (rooms too)",d:"Stair + verandah at the axis-1 end between C–D, stair projecting beyond axis 1; green area/garden middle C–D axes 2–5; entrance on the axis-5 side. Every room moved to the opposite numbered end (1↔5, 2↔4), keeping its A–B / E–F side."},
+    {t:"Stair orientation — decided: plans flipped (rooms too)",d:"Two-flight stair + verandah at the axis-1 end between C–D (right flight up, left flight down, landing projecting beyond axis 1, verandah strip below the flights); courtyard/garden middle C–D axes 2–5 with green-area strips; entrance at the centre of the axis-5 side. Every room moved to the opposite numbered end (1↔5, 2↔4), keeping its A–B / E–F side."},
     {t:"Building use",d:"Offices, studio, conference room and library per the hand drawings — confirm floor by floor."},
     {t:"Floor height",d:"Needed before the stair can be drawn."},
-    {t:"Entrance doors — exact openings",d:"Entrance is on the axis-5 side, at both corridor openings either side of the garden. Confirm the exact door positions and widths."},
+    {t:"Entrance doors — exact openings",d:"The sketch shows the main entrance at the centre of the axis-5 side, into the courtyard between the green-area strips, plus door blocks at both ends of both corridors (axis 1 and axis 5). Confirm the exact door positions and widths, and what the small hatched blocks along C and D are."},
     {t:"Lift — yes or no?",d:"And if yes, where the shaft goes."},
     {t:"Rooms per floor — confirm labels",d:"Check the floor guide above against the hand drawings, especially the first-floor open area (E–F) whose label was unclear."},
     {t:"Wall thickness",d:"External and internal walls."},
@@ -992,15 +1071,15 @@
     {t:"Scale and sheet size",d:"Hand drawings are 1:50 — confirm the CAD scale and sheet size (for example 1:50 on A2)."},
     {t:"Deadline",d:"The submission date — still unknown."},
     {t:"Who draws which floor",d:"Divide Floors 1–4 between 7 members."},
-    {t:"Four door materials",d:"Confirm each material for the DOOR layers."}
+    {t:"Four door materials — decided from the DWG",d:"DOOR ALUMINIUM, DOOR STEEL, DOOR WOOD and DOOR GLASS (all 0.25). Still to agree: which doors are which material. Also agree the balcony slab/floor layer — there is no BALCONY layer in the file."}
   ],"decided");
   checklist("taskList","taskBar","taskLabel",[
-    {t:"Set up the axis grid + columns",d:"GRID layer. Use the earlier dimensions: 600+200+702+200+600 across; 503 × 4 down. Then place a column at every axis crossing (A–F × 1–5 = 30 columns), centred on the intersection."},
+    {t:"Set up the axis grid + columns",d:"GRID layer (41, CENTER2, 0.13). Use the earlier dimensions: 600+200+702+200+600 across; 503 × 4 down. Then place a column on the COLUMN layer (50, 0.53) at every axis crossing (A–F × 1–5 = 30 columns), centred on the intersection."},
     {t:"Draw the walls",d:"WALL, WALL WOOD, WALL STEEL, WALL ACOUSTIC, WALL PARAPET."},
-    {t:"Doors and windows",d:"Four door types; same windows on ground, first, second."},
-    {t:"Stair + verandah",d:"STAIR layer, hidden lines on HIDDEN. At the axis-1 end between C–D, stair projecting beyond axis 1; green area/garden in the middle C–D bay (axes 2–5) on the ground floor; entrance on the axis-5 side."},
-    {t:"Hatching",d:"HATCH FLOOR, HATCH WALL, HATCH TOILET, HATCH GRASS."},
-    {t:"Text and dimensions",d:"TEXT layer — room names, sizes, axis labels."},
+    {t:"Doors and windows",d:"Four door layers: DOOR ALUMINIUM, DOOR STEEL, DOOR WOOD, DOOR GLASS. Same windows (WINDOW) on ground, first, second."},
+    {t:"Stair + verandah",d:"STAIR layer, hidden lines on HIDDEN. Two flights at the axis-1 end between C–D (right up, left down), landing projecting beyond axis 1, verandah strip below the flights; courtyard/garden with green-area strips in the middle C–D bay (axes 2–5) on the ground floor; entrance at the centre of the axis-5 side."},
+    {t:"Hatching",d:"HATCH FLOOR, HATCH WALL, HATCH TOILET, HATCH GRASS, HATCH VERRENDAH (spelled that way in the file)."},
+    {t:"Text and dimensions",d:"TEXT layer for room names and axis labels; DIMENSION layer for all dimensions."},
     {t:"Check layers",d:"Compare with this page; fix together Monday or Tuesday."},
     {t:"Plot / print",d:"Agreed scale and sheet size, checked before printing."}
   ],"done");
@@ -1013,15 +1092,15 @@
       "",
       "Axis grid (cm): across 600+200+702+200+600 = 2302 (23.02 m); down 503+503+503+503 = 2012 (20.12 m). Columns: one at every axis crossing (A-F x 1-5 = 30), centred on the intersection.",
       "Dimensions decided: use the earlier dimensions everywhere in AutoCAD.",
-      "Stair orientation decided — whole plans flipped end-for-end, rooms too (1<->5, 2<->4), keeping A-B / E-F sides. Stair + verandah at the axis-1 end between C-D (stair projecting beyond axis 1); green area/garden middle C-D axes 2-5 (ground); corridors B-C and D-E. Entrance on the axis-5 side, at both corridor openings either side of the garden.",
+      "Stair orientation decided — whole plans flipped end-for-end, rooms too (1<->5, 2<->4), keeping A-B / E-F sides. Two-flight stair + verandah at the axis-1 end between C-D (right flight up, left flight down, landing projecting beyond axis 1, verandah strip below the flights); courtyard/garden middle C-D axes 2-5 with green-area strips (ground); corridors B-C and D-E with door blocks at both ends. Entrance at the centre of the axis-5 side, into the courtyard between the green strips.",
       "Floors: Ground = Studio, Vocational Guidance & Counselling, Training/Academic Affairs + Trainee Development vice deans, store+toilet, garden. First = Industry Extension & Technology Transfer vice dean + secretary, store+toilet, open area E-F. Second = Dean + secretary, Conference Room, Capacity Building & Administration vice dean + secretary. Third = Library.",
       "Footprint: 463.16 m² per floor, 1,852.65 m² for 4 floors",
       "",
-      "Layers: everyone uses the same standard (GRID, WALL, WINDOW, STAIR, TEXT, HIDDEN, HATCH layers...). 25 layers in the file. Personal layers: HATCH GRASS, GLASS SCREEN, WALL ACOUSTIC (and maybe WALL STEEL).",
+      "Layers: exact 25 layers from GROUND_FLOOR_PLAN.dwg (received 27 Dec 2026) — the file is a layers-only template, no drawing in it yet; current layer HATCH WALL; no BALCONY layer. Door layers: DOOR ALUMINIUM / STEEL / WOOD / GLASS. Columns on COLUMN (50, 0.53). Personal layers: HATCH GRASS, GLASS SCREEN, WALL ACOUSTIC (and maybe WALL STEEL).",
       "",
       "Tasks: 1) axis grid  2) walls  3) doors/windows  4) stairs  5) hatching  6) text/dimensions  7) check layers  8) plot/print",
       "",
-      "Still to decide: entrance door details, floor height, lift, room labels, wall thickness, door/window sizes, roof type, scale/sheet, deadline, who draws which floor, four door materials.",
+      "Still to decide: entrance door details, what the small hatched blocks along C and D are, which doors are which material, balcony slab layer (no BALCONY layer in the file), floor height, lift, room labels, wall thickness, door/window sizes, roof type, scale/sheet, deadline, who draws which floor.",
       "Next step: meet Monday or Tuesday to compare and fix layers.",
       "— Nexus Void Lab"
     ].join("\n");
