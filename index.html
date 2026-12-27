@@ -329,7 +329,7 @@
 
   /* ---------- 3 pages, link to link: Home / Plans / Tools ---------- */
   html.no-smooth{scroll-behavior:auto}
-  html[data-page="home"] main>section:not(#deadline):not(#members):not(#tasks),
+  html[data-page="home"] main>section:not(#deadline):not(#building):not(#team):not(#share):not(#members):not(#tasks),
   html[data-page="plans"] main>section:not(#axis):not(#floors):not(#layers):not(#notes),
   html[data-page="tools"] main>section:not(#calculators):not(#print-check):not(#decisions):not(#links){display:none}
   html[data-page="home"] [data-page-only]:not([data-page-only="home"]),
@@ -920,12 +920,155 @@
     section{margin-bottom:26px}
     .plan,.layer,.note-card,.floor{break-inside:avoid}
   }
+
+  /* ============================================================
+     ADVANCED PACK — install/offline, QR share, Amharic toggle,
+     plan downloads, floor assignments, meeting card, search
+     everything, voice Ask AI, tappable 3D building stack.
+     Same simple layout + cyber dark; light mode stays clean.
+     ============================================================ */
+  .topbar{flex-wrap:wrap}
+  .top-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .top-btn{border:1px solid var(--line);background:var(--sheet);color:var(--ink);
+    font-weight:700;font-size:1rem;padding:10px 16px;min-height:46px;border-radius:999px;cursor:pointer}
+  .top-btn:hover{background:var(--sky2)}
+  html[data-theme="dark"] .top-btn{background:rgba(13,25,48,.72);border-color:rgba(94,234,255,.4);color:#e0f7ff}
+  html[data-theme="dark"] .top-btn:hover{background:rgba(34,211,238,.16)}
+
+  .adv-grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:860px){.adv-grid{grid-template-columns:1fr 1fr}}
+  .adv-card{background:var(--sheet);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:22px}
+  .adv-card h3{margin:0 0 8px;font-size:1.3rem}
+  .adv-card p{color:var(--ink2);margin:0 0 14px}
+  html[data-theme="dark"] .adv-card{
+    background:linear-gradient(160deg,rgba(30,48,88,.72),rgba(10,18,40,.78));
+    border:1px solid rgba(94,234,255,.30);backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%)}
+  .adv-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .adv-actions .btn{margin-bottom:0;text-decoration:none}
+  .adv-status{font-weight:700;color:var(--green);margin:12px 0 0!important}
+  html[data-theme="dark"] .adv-status{color:#6ee7b7}
+  .adv-note{font-size:.98rem}
+
+  /* QR share */
+  .qr-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+  .qr-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;
+    width:252px;max-width:100%;min-height:252px;display:grid;place-items:center;color:#16262f}
+  .qr-box img,.qr-box canvas,.qr-box table{max-width:100%;height:auto}
+  .qr-box p{color:#16262f!important;font-weight:700}
+  .qr-box .qr-url{color:#1e3a4c!important}
+  .qr-url{font-family:var(--mono);font-size:.92rem;overflow-wrap:anywhere;color:var(--ink2);margin:0!important}
+
+  /* assign + meeting forms */
+  .assign-row{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;margin-bottom:12px}
+  .assign-row label{font-weight:800}
+  .assign-row select,.meet-grid select,.meet-grid input{width:100%;min-height:52px;
+    border:1px solid #b9cbd6;border-radius:14px;background:var(--sheet);color:var(--ink);
+    padding:11px 14px;font-size:1.04rem}
+  html[data-theme="dark"] .assign-row select,html[data-theme="dark"] .meet-grid select,
+  html[data-theme="dark"] .meet-grid input{background:rgba(5,10,26,.68);
+    border-color:rgba(94,234,255,.4);color:#fff}
+  .meet-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:560px){.meet-grid{grid-template-columns:1fr 1fr}}
+  .meet-grid label{display:block;font-weight:700;margin-bottom:6px;color:var(--ink2)}
+  .meet-when{font-size:1.12rem;font-weight:800;margin:16px 0 0!important;color:var(--ink)!important}
+
+  /* plan download buttons */
+  .plan-actions{display:flex;flex-wrap:wrap;gap:10px;padding:4px 6px 10px}
+  .plan-actions .btn{margin-bottom:0;text-decoration:none}
+
+  /* 3D-ish building stack */
+  .stack-layout{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+  @media(min-width:860px){.stack-layout{grid-template-columns:1.1fr 1fr}}
+  .stack-stage{position:relative;height:460px;display:grid;place-items:center;overflow:hidden;
+    border:1px solid var(--line);border-radius:20px;background:var(--sky2)}
+  html[data-theme="dark"] .stack-stage{background:radial-gradient(420px 260px at 50% 30%,rgba(34,211,238,.18),transparent 70%),rgba(5,10,26,.55);
+    border-color:rgba(94,234,255,.35)}
+  .stack{position:relative;width:242px;height:158px;transform-style:preserve-3d;
+    animation:stackSway 9s ease-in-out infinite alternate}
+  @keyframes stackSway{
+    from{transform:rotateX(57deg) rotateZ(-42deg)}
+    to{transform:rotateX(57deg) rotateZ(-31deg)}}
+  .slab{position:absolute;inset:0;border:2px solid rgba(103,232,249,.75);border-radius:10px;
+    cursor:pointer;font:inherit;color:#fff;text-align:left;padding:16px;
+    transform:translateZ(var(--z));transition:transform .35s ease,box-shadow .35s ease;
+    box-shadow:0 0 22px rgba(34,211,238,.25)}
+  .slab::before{content:"";position:absolute;left:0;right:0;bottom:-17px;height:17px;
+    background:rgba(8,20,44,.88);border:1px solid rgba(103,232,249,.5);
+    transform:rotateX(-90deg);transform-origin:top}
+  .slab::after{content:"";position:absolute;top:0;bottom:0;right:-17px;width:17px;
+    background:rgba(20,16,58,.88);border:1px solid rgba(167,139,250,.55);
+    transform:rotateY(90deg);transform-origin:left}
+  .slab[data-floor="0"]{background:linear-gradient(140deg,rgba(8,145,178,.92),rgba(14,60,110,.94))}
+  .slab[data-floor="1"]{background:linear-gradient(140deg,rgba(37,99,235,.90),rgba(49,46,129,.94))}
+  .slab[data-floor="2"]{background:linear-gradient(140deg,rgba(124,58,237,.90),rgba(76,29,149,.94))}
+  .slab[data-floor="3"]{background:linear-gradient(140deg,rgba(219,39,119,.88),rgba(112,26,117,.94))}
+  .slab .sl-name{display:block;position:absolute;left:16px;bottom:38px;font-size:1.3rem;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+  .slab .sl-sub{display:block;position:absolute;left:16px;bottom:13px;font-size:.98rem;font-weight:700;opacity:.95}
+  .fp-who{display:block;font-size:.86rem;font-weight:700;color:var(--blue);line-height:1.3}
+  html[data-theme="dark"] .fp-who{color:#67e8f9}
+  .floor-who{margin-left:auto;flex:none;font-size:.92rem;font-weight:800;color:var(--blue);
+    border:1.5px solid currentColor;border-radius:999px;padding:4px 12px}
+  html[data-theme="dark"] .floor-who{color:#67e8f9}
+  .slab .sl-pct{position:absolute;right:14px;bottom:12px;font-family:var(--mono);
+    font-weight:700;background:rgba(5,10,26,.55);border:1px solid rgba(255,255,255,.55);
+    border-radius:999px;padding:3px 12px}
+  .slab:hover{box-shadow:0 0 36px rgba(34,211,238,.55)}
+  .slab.selected{transform:translateZ(calc(var(--z) + 26px)) scale(1.04);
+    border-color:#fff;box-shadow:0 0 44px rgba(103,232,249,.8),0 0 70px rgba(124,58,237,.5)}
+  .stack-hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;
+    color:var(--ink2);font-weight:700;font-size:.98rem;margin:0}
+  .floor-info h3{margin:0 0 8px;font-size:1.45rem}
+  .floor-info p{color:var(--ink2);margin:0 0 12px}
+  .floor-info .fi-row{display:flex;justify-content:space-between;gap:14px;
+    padding:10px 2px;border-bottom:1.5px dashed var(--line);font-size:1.04rem}
+  .floor-info .fi-row span{color:var(--ink2)}
+  .floor-info .fi-row b{text-align:right}
+  @media (prefers-reduced-motion:reduce){.stack{animation:none;transform:rotateX(57deg) rotateZ(-37deg)}
+    .slab{transition:none}}
+
+  /* search everything overlay */
+  .search-sheet{position:fixed;inset:0;z-index:90;background:rgba(4,12,24,.72);overflow:auto;
+    padding:14px;padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .search-sheet[hidden]{display:none}
+  .search-in{max-width:720px;margin:0 auto;background:var(--sheet);color:var(--ink);
+    border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  html[data-theme="dark"] .search-in{background:rgba(8,15,34,.97);border-color:rgba(94,234,255,.45);
+    box-shadow:0 0 40px rgba(34,211,238,.28),0 24px 60px rgba(0,0,0,.55)}
+  .search-head{display:flex;align-items:center;gap:12px}
+  .search-head h2{margin:0;font-size:1.5rem}
+  .search-close{margin-left:auto;width:46px;height:46px;border-radius:50%;flex:none;
+    border:1px solid var(--line);background:var(--sky2);color:var(--ink);
+    font-size:1.2rem;font-weight:800;cursor:pointer}
+  .search-big{width:100%;min-height:58px;margin-top:16px;border:1.5px solid var(--blue);
+    border-radius:16px;padding:13px 18px;font-size:1.12rem;background:var(--sheet);color:var(--ink)}
+  html[data-theme="dark"] .search-big{background:rgba(5,10,26,.68);color:#fff}
+  .search-results{display:grid;gap:10px;margin-top:16px}
+  .search-hit{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;
+    background:var(--sky2);border:1px solid var(--line);border-radius:16px;
+    padding:14px 16px;color:var(--ink)}
+  .search-hit:hover{border-color:var(--blue)}
+  html[data-theme="dark"] .search-hit{background:rgba(34,211,238,.10);border-color:rgba(94,234,255,.3)}
+  .search-hit b{display:block;font-size:1.06rem}
+  .search-hit span{display:block;color:var(--ink2);font-size:.98rem;margin-top:2px}
+  .search-hit .hit-where{font-weight:800;color:var(--blue);font-size:.92rem}
+  .search-empty{color:var(--ink2);margin:16px 0 0}
+  .adv-flash{outline:3px solid var(--accent)!important;outline-offset:4px;
+    transition:outline-color .3s ease}
+
+  /* voice mic in chat */
+  .chat-mic{flex:none;width:54px;min-height:54px;border-radius:50%;cursor:pointer;
+    border:1px solid var(--line);background:var(--sky2);color:var(--ink);font-size:1.25rem}
+  .chat-mic.listening{background:var(--accent);color:#fff;animation:glowPulse 1s ease-in-out infinite alternate}
+  html[data-theme="dark"] .chat-mic{background:rgba(34,211,238,.14);border-color:rgba(94,234,255,.45);color:#a5f3fc}
+  @media print{.search-sheet,.stack-stage{display:none!important}}
 </style>
 <script>
 /* Pick the starting page before first paint: #home / #plans / #tools,
    or an old section link (#floors, #layers, ...) mapped to its page. */
 (function(){var h=(location.hash||"").slice(1);
-var m={deadline:"home",members:"home",tasks:"home",axis:"plans",floors:"plans",layers:"plans",notes:"plans",calculators:"tools","print-check":"tools",decisions:"tools",links:"tools"};
+var m={deadline:"home",building:"home",team:"home",share:"home",members:"home",tasks:"home",axis:"plans",floors:"plans",layers:"plans",notes:"plans",calculators:"tools","print-check":"tools",decisions:"tools",links:"tools"};
 document.documentElement.setAttribute("data-page",m[h]||(h==="plans"||h==="tools"?h:"home"));
 /* restore dark/light saved on this device, before first paint */
 try{var t=localStorage.getItem("group1-hub-theme");
@@ -938,7 +1081,11 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   <div class="hero-in">
     <div class="topbar">
       <span class="topbar-name">Nexus Void Lab</span>
-      <button type="button" class="toc-theme" id="themeToggle" aria-pressed="false" aria-label="Switch dark or light mode" title="Dark / light mode">🌙 Dark</button>
+      <span class="top-actions">
+        <button type="button" class="top-btn" id="searchOpen" aria-haspopup="dialog" aria-controls="searchSheet">🔍 <span data-am="ፈልግ">Search</span></button>
+        <button type="button" class="top-btn" id="langToggle" aria-pressed="false" title="Amharic / English">አማርኛ</button>
+        <button type="button" class="toc-theme" id="themeToggle" aria-pressed="false" aria-label="Switch dark or light mode" title="Dark / light mode">🌙 Dark</button>
+      </span>
     </div>
     <div class="hero-home">
       <h1>Group 1</h1>
@@ -1006,10 +1153,10 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
         <h3 style="margin:0 0 4px;font-size:1.35rem">Progress — each floor</h3>
         <p style="margin:0;color:var(--ink2)">Slide to how finished each floor drawing is: 0% not started, 100% ready to plot.</p>
         <div class="floor-progress" id="floorProgress">
-          <div class="fp-row"><label for="fpG">Ground</label><input type="range" id="fpG" data-floor="Ground" min="0" max="100" step="5" value="0"><output id="fpGOut">0%</output></div>
-          <div class="fp-row"><label for="fp1">First</label><input type="range" id="fp1" data-floor="First" min="0" max="100" step="5" value="0"><output id="fp1Out">0%</output></div>
-          <div class="fp-row"><label for="fp2">Second</label><input type="range" id="fp2" data-floor="Second" min="0" max="100" step="5" value="0"><output id="fp2Out">0%</output></div>
-          <div class="fp-row"><label for="fp3">Third</label><input type="range" id="fp3" data-floor="Third" min="0" max="100" step="5" value="0"><output id="fp3Out">0%</output></div>
+          <div class="fp-row"><label for="fpG">Ground<span class="fp-who" data-who="0"></span></label><input type="range" id="fpG" data-floor="Ground" min="0" max="100" step="5" value="0"><output id="fpGOut">0%</output></div>
+          <div class="fp-row"><label for="fp1">First<span class="fp-who" data-who="1"></span></label><input type="range" id="fp1" data-floor="First" min="0" max="100" step="5" value="0"><output id="fp1Out">0%</output></div>
+          <div class="fp-row"><label for="fp2">Second<span class="fp-who" data-who="2"></span></label><input type="range" id="fp2" data-floor="Second" min="0" max="100" step="5" value="0"><output id="fp2Out">0%</output></div>
+          <div class="fp-row"><label for="fp3">Third<span class="fp-who" data-who="3"></span></label><input type="range" id="fp3" data-floor="Third" min="0" max="100" step="5" value="0"><output id="fp3Out">0%</output></div>
         </div>
         <div class="overall">
           <div class="overall-top"><span>Overall — all 4 floors</span><output id="overallOut">0%</output></div>
@@ -1020,6 +1167,97 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
           <p style="margin:14px 0 0"><button class="btn primary" type="button" id="copyProgress" style="margin-bottom:0">Copy deadline + progress for group chat</button>
           <span id="copyProgressMsg" role="status" style="color:var(--green);font-weight:600"></span></p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D building stack: tap a floor -->
+  <section id="building">
+    <div class="sec-head"><span class="sec-no">⬢</span><h2 data-am="ሕንፃው — ፎቅ ይንኩ">The building — tap a floor</h2></div>
+    <p class="lede" data-am="አራቱም ፎቆች በአንድ ላይ። ፎቅ ይንኩ — ክፍሎቹን፣ እድገቱን እና የሚስለው ሰው ይመልከቱ።">All 4 floors stacked together. Tap a floor to see its rooms, progress and who draws it.</p>
+    <div class="stack-layout">
+      <div class="stack-stage">
+        <div class="stack" id="bStack" role="group" aria-label="Building floors">
+          <button type="button" class="slab" data-floor="3" style="--z:228px"><span class="sl-name" data-am="ሦስተኛ ፎቅ">Third floor</span><span class="sl-sub" data-am="ቤተ መጻሕፍት">Library</span><span class="sl-pct" data-pct="3">0%</span></button>
+          <button type="button" class="slab" data-floor="2" style="--z:152px"><span class="sl-name" data-am="ሁለተኛ ፎቅ">Second floor</span><span class="sl-sub" data-am="ቢሮዎች + ስብሰባ">Offices + conference</span><span class="sl-pct" data-pct="2">0%</span></button>
+          <button type="button" class="slab" data-floor="1" style="--z:76px"><span class="sl-name" data-am="አንደኛ ፎቅ">First floor</span><span class="sl-sub" data-am="ክፍሎች + ዲን">Classrooms + dean</span><span class="sl-pct" data-pct="1">0%</span></button>
+          <button type="button" class="slab selected" data-floor="0" style="--z:0px"><span class="sl-name" data-am="ግራውንድ ፎቅ">Ground floor</span><span class="sl-sub" data-am="ግቢ + ስቱዲዮ">Courtyard + studio</span><span class="sl-pct" data-pct="0">0%</span></button>
+        </div>
+        <p class="stack-hint" data-am="👆 ፎቅ ይንኩ">👆 Tap a floor</p>
+      </div>
+      <div class="adv-card floor-info" aria-live="polite">
+        <h3 id="fiTitle">Ground floor</h3>
+        <p id="fiRooms">Courtyard + garden in the middle, Studio, Dean Office, Conference Room, Secretary Room, Staff Office. Entrance at axis 1, stair UP at axis 5.</p>
+        <div class="fi-row"><span data-am="እድገት">Progress</span><b id="fiPct">0%</b></div>
+        <div class="fi-row"><span data-am="የሚስለው">Drawn by</span><b id="fiWho">Not assigned yet</b></div>
+        <div class="adv-actions" style="margin-top:16px">
+          <a class="btn primary" href="#floors" data-am="ፕላኑን ክፈት →">Open the plan →</a>
+          <a class="btn" href="#team" data-am="ሰው ምደብ">Assign a person</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team plan: who draws which floor + meeting -->
+  <section id="team">
+    <div class="sec-head"><span class="sec-no">👥</span><h2 data-am="የቡድን እቅድ">Team plan</h2></div>
+    <p class="lede" data-am="ማን የትኛውን ፎቅ እንደሚስል እና መቼ እንደምንገናኝ ይምረጡ። በዚህ ስልክ ላይ ይቀመጣል ✓">Choose who draws each floor and when we meet. Saved on this phone ✓</p>
+    <div class="adv-grid">
+      <div class="adv-card">
+        <h3 data-am="✏️ ማን የትኛውን ፎቅ ይስላል?">✏️ Who draws which floor?</h3>
+        <p data-am="ለእያንዳንዱ ፎቅ አንድ ሰው ይምረጡ።">Pick one person for each floor.</p>
+        <div class="assign-row"><label for="assignG" data-am="ግራውንድ">Ground</label><select id="assignG" data-assign="0"></select></div>
+        <div class="assign-row"><label for="assign1" data-am="አንደኛ">First</label><select id="assign1" data-assign="1"></select></div>
+        <div class="assign-row"><label for="assign2" data-am="ሁለተኛ">Second</label><select id="assign2" data-assign="2"></select></div>
+        <div class="assign-row"><label for="assign3" data-am="ሦስተኛ">Third</label><select id="assign3" data-assign="3"></select></div>
+        <p class="adv-status" id="assignMsg" role="status"></p>
+      </div>
+      <div class="adv-card">
+        <h3 data-am="📅 የቡድን ስብሰባ">📅 Group meeting</h3>
+        <p data-am="ሰኞ ወይም ማክሰኞ — ንብርብሮችን አወዳድረን እናስተካክላለን።">Monday or Tuesday — we compare drawings and fix the layers together.</p>
+        <div class="meet-grid">
+          <div><label for="meetDay" data-am="ቀን">Day</label>
+            <select id="meetDay">
+              <option value="">Not decided yet</option>
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+            </select></div>
+          <div><label for="meetDate" data-am="ቀን (ቁጥር)">Date</label><input type="date" id="meetDate"></div>
+          <div><label for="meetTime" data-am="ሰዓት">Time</label><input type="time" id="meetTime"></div>
+          <div><label for="meetPlace" data-am="ቦታ">Place</label><input type="text" id="meetPlace" placeholder="e.g. Library, classroom…" maxlength="80"></div>
+        </div>
+        <p class="meet-when" id="meetWhen">Meeting: Monday or Tuesday — pick the day above.</p>
+        <div class="adv-actions" style="margin-top:14px">
+          <button class="btn primary" type="button" id="copyTeam" data-am="የቡድን እቅድ ቅዳ">Copy team plan for group chat</button>
+          <span class="copy-msg" id="copyTeamMsg" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Share + install / offline -->
+  <section id="share">
+    <div class="sec-head"><span class="sec-no">▦</span><h2 data-am="አጋራ + እንደ መተግበሪያ ጫን">Share + install as app</h2></div>
+    <p class="lede" data-am="ቡድኑ QR ኮዱን ይቃኝ፣ ወይም አገናኙን ቅድተው ይላኩ። ሃቡን እንደ መተግበሪያ መጫን እና ያለ ኢንተርኔት መክፈትም ይችላሉ።">Group members scan the QR code, or copy the link and send it. You can also install the hub as an app and keep an offline copy.</p>
+    <div class="adv-grid">
+      <div class="adv-card qr-wrap">
+        <h3 data-am="📷 QR — ቡድኑ ይቃኝ">📷 QR — group scans this</h3>
+        <div class="qr-box" id="qrBox" aria-label="QR code for the Group 1 hub link"></div>
+        <p class="qr-url">nexusvoidlab.github.io/group-assignment-hub</p>
+        <div class="adv-actions" style="justify-content:center">
+          <button class="btn primary" type="button" id="copyLink" data-am="አገናኙን ቅዳ">Copy link</button>
+          <span class="copy-msg" id="copyLinkMsg" role="status"></span>
+        </div>
+      </div>
+      <div class="adv-card">
+        <h3 data-am="📱 እንደ መተግበሪያ ጫን">📱 Install as an app</h3>
+        <p data-am="ሃቡ በስልክዎ መነሻ ገጽ ላይ እንደ መተግበሪያ ይቀመጣል። ፕላኖቹም ውስጥ ስላሉ ያለ ኢንተርኔት ይከፈታል።">The hub sits on your phone home screen like an app. The plans are inside the page, so an offline copy opens with no internet.</p>
+        <div class="adv-actions">
+          <button class="btn primary" type="button" id="installBtn" data-am="መተግበሪያውን ጫን">Install app</button>
+          <button class="btn" type="button" id="offlineBtn" data-am="ያለ ኢንተርኔት ቅጂ አውርድ">Save offline copy</button>
+        </div>
+        <p class="adv-status" id="installStatus" role="status"></p>
+        <p class="adv-note" id="netStatus" role="status"></p>
       </div>
     </div>
   </section>
@@ -1138,7 +1376,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   <!-- Floors -->
   <section id="floors">
     <div class="sec-head"><span class="sec-no">05</span><h2>Floor plans</h2></div>
-    <p class="lede">These are the <b>group’s own floor plans</b> from the All Floor Plans sheets, scale <b>1:50</b> — tap or click any plan to open it full size. Axes <b>A–F</b> across (600 + 200 + 702 + 200 + 600 = 2302 cm), axis <b>5 at the top to 1 at the bottom</b> (503 × 4 = 2012 cm), stair + verandah at the axis-5 end between C–D, entrance at the centre of the axis-1 side into the courtyard. <b>N ↓ north points down</b> (axis-1 side at the bottom is north — <b>to confirm</b>). Who draws which floor is still to be decided.</p>
+    <p class="lede">These are the <b>group’s own floor plans</b> from the All Floor Plans sheets, scale <b>1:50</b> — tap or click any plan to open it full size. Axes <b>A–F</b> across (600 + 200 + 702 + 200 + 600 = 2302 cm), axis <b>5 at the top to 1 at the bottom</b> (503 × 4 = 2012 cm), stair + verandah at the axis-5 end between C–D, entrance at the centre of the axis-1 side into the courtyard. <b>N ↓ north points down</b> (axis-1 side at the bottom is north — <b>to confirm</b>). Who draws which floor: <b>Ground = Edl, First = Abdu, Second = meli, Third = yosa 16</b> (change it in Team plan on Home).</p>
     <div class="correction" role="note">
       <span class="corr-title">Correction applied in the plans below — stair UP, no door on 1st, 2nd, 3rd</span>
       <p><b>Fixed in the plan images:</b> the stair arrow now points <b>UP</b> with an <b>UP</b> label on <b>all floors</b> (Ground, First, Second and Third — <b>not DN</b>), and the <b>door and bottom wall at the stair/verandah have been removed on First, Second and Third</b> — there is <b>no door and no room</b> there on the upper floors. The door/room at the stair stays <b>only on the Ground floor</b>. Draw it the same way in CAD.</p>
@@ -1610,7 +1848,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     {t:"Roof type",d:"Flat or pitched, and how it is drawn."},
     {t:"Scale 1:50 — decided; sheet size to confirm",d:"All Floor Plans sheets are 1:50 — use 1:50. An earlier sheet’s 1:100 on A3 is superseded; confirm sheet size (A1) before plotting, and put the north arrow pointing down (axis-1 side at the bottom is north — to confirm) on every plan."},
     {t:"Deadline — Saturday 2 January 2027",d:"6 days from Sunday 27 December 2026. Countdown is at the top of this page — finish, check layers together, and plot before this date."},
-    {t:"Who draws which floor",d:"Divide Floors 1–4 between 7 members."},
+    {t:"Who draws which floor — decided",d:"Ground = Edl, First = Abdu, Second = meli, Third = yosa 16. Change it any time in Team plan on the Home page."},
     {t:"Four door materials — decided from the DWG",d:"DOOR ALUMINIUM, DOOR STEEL, DOOR WOOD and DOOR GLASS (all 0.25). Still to agree: which doors are which material. Also agree the balcony slab/floor layer — there is no BALCONY layer in the file."}
   ],"decided");
   checklist("taskList","taskBar","taskLabel",[
@@ -1745,7 +1983,8 @@ You can also tap a question below.</div>
   <form class="chat-form" id="chatForm">
     <label class="sr-only" for="chatInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Type your question</label>
     <input id="chatInput" type="text" autocomplete="off" placeholder="Type your question…" maxlength="300">
-    <button type="submit" class="chat-send">Send</button>
+    <button type="button" class="chat-mic" id="chatMic" aria-label="Ask by voice" title="Ask by voice">🎤</button>
+    <button type="submit" class="chat-send" data-am="ላክ">Send</button>
   </form>
 </section>
 
@@ -1838,7 +2077,7 @@ You can also tap a question below.</div>
     {k:["first floor","floor 1","classroom"],a:"**First floor:**\n• A–B: Toilet + Store (4–5), Secretary (3–4), Industry Extension Dean (1–3)\n• E–F: Toilet + Store (4–5), Classroom 1 (3–4), Classroom 2 (1–3)\n• Middle: open to below over the garden\n• Stair **UP**, **no door/room at the stair**"},
     {k:["second floor","floor 2"],a:"**Second floor:**\n• A–B: Two Offices (4–5), Secretary (3–4), Dean Office (1–3)\n• E–F: Conference (3–5), Secretary (2–3), Capacity Building Dean (1–2)\n• Middle: open to below\n• Stair **UP**, **no door/room at the stair**"},
     {k:["third floor","floor 3","library"],a:"**Third floor:**\n• **Library** across axes 1–4 — Book Stacks (A–B), reading tables (middle), Study Room (E–F)\n• Librarian Office (E–F, 4–5)\n• Women toilet (B–C) and Men toilet (D–E) beside the stair\n• Stair **UP**, **no door/room at the stair**"},
-    {k:["which floor","who draws","my floor","assign"],a:"Who draws which floor is **still to be decided** by the group. Ask **Edl, the leader**, or decide at the next meeting. The room lists for all floors are in [Floors](#floors)."},
+    {k:["which floor","who draws","my floor","assign"],a:"**Who draws which floor:**\n• Ground — **Edl**\n• First — **Abdu**\n• Second — **meli**\n• Third — **yosa 16**\nChange it in [Team plan](#team) on Home. Room lists: [Floors](#floors)."},
     {k:["list layers","all layers","how many layers","25 layers","layer list","layers list"],a:"There are **25 layers** in the group DWG file:\n0, WALL, DIMENSION, WINDOW, DOOR ALUMINIUM, COLUMN, HATCH FLOOR, HATCH VERRENDAH, HATCH TOILET, TEXT, FURNITURE, GRID, HIDDEN, STAIR, WALL WOOD, WALL STEEL, GLASS FROSTED, WALL ACOUSTIC, GLASS SCREEN, DOOR STEEL, WALL PARAPET, HATCH GRASS, DOOR WOOD, DOOR GLASS, HATCH WALL.\n\nSearch them in [Layers](#layers). Ask me about any one, e.g. “COLUMN layer?”"},
     {k:["door layer","which layer for door","layers for door","door material"],a:"Doors have **4 layers** by material (all lineweight 0.25):\n• **DOOR ALUMINIUM**\n• **DOOR STEEL** (colour 20)\n• **DOOR WOOD** (colour 17)\n• **DOOR GLASS** (colour cyan 4)\n\nThe group still needs to agree which doors are which material."},
     {k:["balcony"],a:"Balcony railing = **WALL PARAPET** (colour 253, lineweight 0.40).\n⚠️ There is **no BALCONY layer** in the DWG file — do not invent one alone. The group must agree which layer the balcony slab is on."},
@@ -2133,12 +2372,12 @@ You can also tap a question below.</div>
 (function(){
   "use strict";
   var PAGES={
-    home:{title:"Home",icon:"⌂",sections:[["deadline","Deadline"],["members","Members"],["tasks","Tasks"]]},
+    home:{title:"Home",icon:"⌂",sections:[["deadline","Deadline"],["building","Building"],["team","Team plan"],["share","Share"],["members","Members"],["tasks","Tasks"]]},
     plans:{title:"Plans",icon:"📐",sections:[["axis","Axis"],["floors","Floors"],["layers","Layers"],["notes","Notes"]]},
     tools:{title:"Tools",icon:"🧰",sections:[["calculators","Calculators"],["print-check","Print"],["decisions","Decisions"],["links","Links"]]}
   };
   var ORDER=["home","plans","tools"];
-  var NUMBERS={deadline:"★",members:"01",tasks:"02",axis:"03",floors:"04",layers:"05",notes:"06",calculators:"07","print-check":"✓",decisions:"08",links:"09"};
+  var NUMBERS={deadline:"★",building:"⬢",team:"👥",share:"▦",members:"01",tasks:"02",axis:"03",floors:"04",layers:"05",notes:"06",calculators:"07","print-check":"✓",decisions:"08",links:"09"};
   var sectionPage={}, main=document.querySelector("main");
   ORDER.forEach(function(p){PAGES[p].sections.forEach(function(pair){sectionPage[pair[0]]=p;});});
 
@@ -2388,6 +2627,572 @@ You can also tap a question below.</div>
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
     var m=$("summaryMsg"); if(m) m.textContent="Downloaded ✓";
   });
+})();
+</script>
+
+<!-- Search everything -->
+<div class="search-sheet" id="searchSheet" hidden role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+  <div class="search-in">
+    <div class="search-head">
+      <h2 id="searchTitle" data-am="🔍 ሁሉንም ፈልግ">🔍 Search everything</h2>
+      <button type="button" class="search-close" id="searchClose" aria-label="Close search">&times;</button>
+    </div>
+    <input class="search-big" id="searchBig" type="search" autocomplete="off"
+      placeholder="Try: stair, door layer, library, scale, Edl…" aria-label="Search everything">
+    <div class="search-results" id="searchResults"></div>
+    <p class="search-empty" id="searchEmpty" data-am="Layers፣ ክፍሎች፣ ሥራዎች፣ አገናኞች — ሁሉም እዚህ ይፈለጋሉ።">Layers, rooms, tasks, links — everything in the hub is searched here.</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* ============================================================
+   ADVANCED PACK logic — all saved on this phone (localStorage,
+   same "group1-hub-" keys as the rest of the hub).
+   ============================================================ */
+(function(){
+  "use strict";
+  function $(id){return document.getElementById(id);}
+  function storeGet(k){try{return localStorage.getItem("group1-hub-"+k);}catch(e){return null;}}
+  function storeSet(k,v){try{localStorage.setItem("group1-hub-"+k,v);return true;}catch(e){return false;}}
+  function storeJSON(k){var r=storeGet(k);if(!r)return null;try{return JSON.parse(r);}catch(e){return null;}}
+  function copyText(text,msgEl,doneText){
+    function done(){if(msgEl)msgEl.textContent=doneText;}
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=text;
+      ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}
+      catch(e){if(msgEl)msgEl.textContent="Copy did not work on this device.";}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,fallback);
+    }else fallback();
+  }
+
+  var MEMBERS=["Last void | K","Hamza","ABREHAM","Abna","Edl","Abdu","yosa 16","meli"];
+  /* Preset by Abdu: Ground=Edl, First=Abdu, Second=meli, Third=yosa 16.
+     Saved choices on this phone win over the preset. */
+  var PRESET_ASSIGN={0:"Edl",1:"Abdu",2:"meli",3:"yosa 16"};
+  var FLOORS=[
+    {en:"Ground floor",am:"ግራውንድ ፎቅ",slider:"fpG",
+     rooms:"Courtyard + garden in the middle, Studio, Dean Office, Conference Room, Secretary Room, Staff Office. Entrance at axis 1, stair UP at axis 5.",
+     roomsAm:"ግቢ + የአትክልት ቦታ በመሃል፣ ስቱዲዮ፣ የዲን ቢሮ፣ የስብሰባ ክፍል፣ የጸሐፊ ክፍል፣ የሠራተኞች ቢሮ። መግቢያ በዘንግ 1፣ ደረጃ ወደ ላይ በዘንግ 5።"},
+    {en:"First floor",am:"አንደኛ ፎቅ",slider:"fp1",
+     rooms:"Classroom 1 + Classroom 2, Dean + secretary, Industry Extension Dean, toilets + store. Middle open to below, stair UP, no door at stair.",
+     roomsAm:"ክፍል 1 + ክፍል 2፣ ዲን + ጸሐፊ፣ የኢንዱስትሪ ዲን፣ መጸዳጃ + መጋዘን። መሃሉ ወደ ታች ክፍት ነው፣ ደረጃ ወደ ላይ፣ በደረጃው በር የለም።"},
+    {en:"Second floor",am:"ሁለተኛ ፎቅ",slider:"fp2",
+     rooms:"Two offices, Dean Office, Conference Room, secretary rooms, Capacity Building Dean. Middle open to below, stair UP, no door at stair.",
+     roomsAm:"ሁለት ቢሮዎች፣ የዲን ቢሮ፣ የስብሰባ ክፍል፣ የጸሐፊ ክፍሎች፣ የአቅም ግንባታ ዲን። መሃሉ ወደ ታች ክፍት ነው፣ ደረጃ ወደ ላይ፣ በደረጃው በር የለም።"},
+    {en:"Third floor",am:"ሦስተኛ ፎቅ",slider:"fp3",
+     rooms:"Library across axes 1–4 — Book Stacks, reading tables, Study Room. Librarian Office, toilets beside stair, stair UP, no door at stair.",
+     roomsAm:"ቤተ መጻሕፍት በዘንግ 1–4 — የመጽሐፍ መደርደሪያ፣ የንባብ ጠረጴዛዎች፣ የጥናት ክፍል። የቤተ መጻሕፍት ኃላፊ ቢሮ፣ መጸዳጃዎች ከደረጃው አጠገብ፣ ደረጃ ወደ ላይ።"}
+  ];
+  var lang=storeGet("lang")==="am"?"am":"en";
+  var selectedFloor=0;
+
+  /* ---------- who draws which floor (saved) ---------- */
+  var assigns=Object.assign({},PRESET_ASSIGN,storeJSON("assignments")||{});
+  var assignSelects=Array.prototype.slice.call(document.querySelectorAll("[data-assign]"));
+  assignSelects.forEach(function(sel){
+    var idx=sel.getAttribute("data-assign");
+    var html='<option value="">— Not assigned yet —</option>';
+    MEMBERS.forEach(function(m){
+      html+='<option value="'+m+'">'+m+(m==="Edl"?" (leader)":m==="Abdu"?" (me)":"")+"</option>";
+    });
+    sel.innerHTML=html;
+    if(assigns[idx])sel.value=assigns[idx];
+    sel.addEventListener("change",function(){
+      assigns[idx]=sel.value;
+      storeSet("assignments",JSON.stringify(assigns));
+      var msg=$("assignMsg");
+      if(msg)msg.textContent=sel.value?
+        "✓ "+FLOORS[Number(idx)].en+" → "+sel.value+" (saved on this phone)":
+        "Saved on this phone ✓";
+      renderFloorInfo();
+    });
+  });
+
+  /* assignee badges on the floor room cards (Plans page) */
+  document.querySelectorAll(".floor .fhead").forEach(function(head,i){
+    var badge=document.createElement("span");
+    badge.className="floor-who";
+    badge.setAttribute("data-who-card",i);
+    head.appendChild(badge);
+  });
+
+  /* ---------- meeting card Mon/Tue (saved) ---------- */
+  var meet=storeJSON("meeting")||{};
+  ["meetDay","meetDate","meetTime","meetPlace"].forEach(function(id){
+    var el=$(id);if(!el)return;
+    var key=id.replace("meet","").toLowerCase();
+    if(meet[key])el.value=meet[key];
+    el.addEventListener("input",saveMeet);
+    el.addEventListener("change",saveMeet);
+  });
+  function saveMeet(){
+    meet={day:$("meetDay").value,date:$("meetDate").value,
+          time:$("meetTime").value,place:$("meetPlace").value.trim()};
+    storeSet("meeting",JSON.stringify(meet));
+    renderMeet();
+  }
+  function meetText(){
+    var parts=[];
+    if(meet.day)parts.push(meet.day);
+    if(meet.date){
+      var d=new Date(meet.date+"T12:00:00");
+      if(!isNaN(d))parts.push(d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}));
+    }
+    if(meet.time)parts.push("at "+meet.time);
+    if(meet.place)parts.push("— "+meet.place);
+    return parts.length?parts.join(" "):"";
+  }
+  function renderMeet(){
+    var t=meetText(),el=$("meetWhen");
+    if(el)el.textContent=t?
+      (lang==="am"?"📅 ስብሰባ: ":"📅 Meeting: ")+t:
+      (lang==="am"?"ስብሰባ: ሰኞ ወይም ማክሰኞ — ቀኑን ከላይ ይምረጡ።":
+                   "Meeting: Monday or Tuesday — pick the day above.");
+  }
+  renderMeet();
+
+  var copyTeam=$("copyTeam");
+  if(copyTeam)copyTeam.addEventListener("click",function(){
+    var lines=["GROUP 1 — TEAM PLAN","Who draws which floor:"];
+    FLOORS.forEach(function(f,i){
+      var sl=$(f.slider);
+      lines.push("• "+f.en+": "+(assigns[i]||"not assigned yet")+
+        (sl?" ("+sl.value+"% done)":""));
+    });
+    var mt=meetText();
+    lines.push("","Meeting: "+(mt||"Monday or Tuesday — day to confirm")+
+      " (compare drawings + fix layers together)");
+    lines.push("Deadline: Saturday 2 January 2027");
+    copyText(lines.join("\n"),$("copyTeamMsg"),"Copied — paste it in the group chat ✓");
+  });
+
+  /* ---------- 3D building stack ---------- */
+  function floorPct(i){var sl=$(FLOORS[i].slider);return sl?Number(sl.value):0;}
+  function renderFloorInfo(){
+    var f=FLOORS[selectedFloor];
+    $("fiTitle").textContent=lang==="am"?f.am:f.en;
+    $("fiRooms").textContent=lang==="am"?f.roomsAm:f.rooms;
+    $("fiPct").textContent=floorPct(selectedFloor)+"%";
+    $("fiWho").textContent=assigns[selectedFloor]||
+      (lang==="am"?"ገና አልተመደበም":"Not assigned yet");
+    document.querySelectorAll("[data-pct]").forEach(function(b){
+      b.textContent=floorPct(Number(b.getAttribute("data-pct")))+"%";
+    });
+    document.querySelectorAll("[data-who]").forEach(function(el){
+      var who=assigns[Number(el.getAttribute("data-who"))];
+      el.textContent=who?"✏️ "+who:"";
+    });
+    document.querySelectorAll("[data-who-card]").forEach(function(el){
+      var who=assigns[Number(el.getAttribute("data-who-card"))];
+      el.textContent=who?"✏️ "+who:"";
+      el.style.display=who?"":"none";
+    });
+  }
+  document.querySelectorAll(".slab").forEach(function(slab){
+    slab.addEventListener("click",function(){
+      selectedFloor=Number(slab.getAttribute("data-floor"));
+      document.querySelectorAll(".slab").forEach(function(s){
+        s.classList.toggle("selected",s===slab);
+      });
+      renderFloorInfo();
+    });
+  });
+  FLOORS.forEach(function(f){
+    var sl=$(f.slider);
+    if(sl)sl.addEventListener("input",renderFloorInfo);
+  });
+  renderFloorInfo();
+
+  /* ---------- download each plan ---------- */
+  var planFiles=["group1-ground-floor-plan.jpg","group1-first-floor-plan.jpg",
+                 "group1-second-floor-plan.jpg","group1-third-floor-plan.jpg"];
+  document.querySelectorAll("figure.plan").forEach(function(fig,i){
+    var img=fig.querySelector("img");
+    if(!img||!planFiles[i])return;
+    var bar=document.createElement("div");
+    bar.className="plan-actions";
+    var a=document.createElement("a");
+    a.className="btn primary";a.href=img.src;a.download=planFiles[i];
+    a.setAttribute("data-am","⬇ ፕላኑን አውርድ");
+    a.textContent="⬇ Download this plan";
+    bar.appendChild(a);
+    fig.appendChild(bar);
+  });
+
+  /* ---------- QR share card ---------- */
+  var SHARE_URL="https://nexusvoidlab.github.io/group-assignment-hub/";
+  var qrBox=$("qrBox");
+  if(qrBox){
+    if(window.QRCode){
+      try{
+        new QRCode(qrBox,{text:SHARE_URL,width:220,height:220,
+          correctLevel:QRCode.CorrectLevel.M});
+      }catch(e){qrBox.textContent=SHARE_URL;}
+    }else{
+      qrBox.innerHTML="";
+      var p=document.createElement("p");
+      p.textContent="QR could not load — copy the link below instead:";
+      var s=document.createElement("p");s.className="qr-url";s.textContent=SHARE_URL;
+      qrBox.appendChild(p);qrBox.appendChild(s);
+    }
+  }
+  var copyLink=$("copyLink");
+  if(copyLink)copyLink.addEventListener("click",function(){
+    copyText(SHARE_URL,$("copyLinkMsg"),"Link copied ✓ Send it to Group 1.");
+  });
+
+  /* ---------- install app / offline (inline PWA) ---------- */
+  var deferredPrompt=null;
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault();deferredPrompt=e;
+    var st=$("installStatus");
+    if(st)st.textContent=lang==="am"?"✓ ለመጫን ዝግጁ ነው — «መተግበሪያውን ጫን» ይንኩ።":
+                                     "✓ Ready to install — tap Install app.";
+  });
+  window.addEventListener("appinstalled",function(){
+    var st=$("installStatus");
+    if(st)st.textContent="🎉 Installed! Open Group 1 from your home screen.";
+  });
+  /* Inline manifest + icon (generated on the phone, no extra files).
+     Note: some browsers only offer one-tap install when the manifest
+     is a real file; the button then shows Add-to-Home-Screen steps. */
+  try{
+    var cv=document.createElement("canvas");cv.width=cv.height=512;
+    var cx=cv.getContext("2d");
+    var grad=cx.createLinearGradient(0,0,512,512);
+    grad.addColorStop(0,"#0891b2");grad.addColorStop(1,"#6d28d9");
+    cx.fillStyle=grad;cx.fillRect(0,0,512,512);
+    cx.strokeStyle="rgba(165,243,252,.8)";cx.lineWidth=10;
+    cx.strokeRect(36,36,440,440);
+    cx.fillStyle="#fff";cx.font="800 190px Archivo, Arial, sans-serif";
+    cx.textAlign="center";cx.textBaseline="middle";
+    cx.fillText("G1",256,266);
+    var icon=cv.toDataURL("image/png");
+    var apple=document.createElement("link");
+    apple.rel="apple-touch-icon";apple.href=icon;document.head.appendChild(apple);
+    var manifest={name:"Group 1 — Assignment Hub",short_name:"Group 1",
+      description:"4-floor building AutoCAD group assignment hub",
+      display:"standalone",start_url:".",scope:".",
+      background_color:"#050914",theme_color:"#050914",
+      icons:[{src:icon,sizes:"512x512",type:"image/png",purpose:"any"}]};
+    var mlink=document.createElement("link");
+    mlink.rel="manifest";
+    mlink.href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],
+      {type:"application/manifest+json"}));
+    document.head.appendChild(mlink);
+    var meta=document.createElement("meta");
+    meta.name="mobile-web-app-capable";meta.content="yes";
+    document.head.appendChild(meta);
+    var meta2=document.createElement("meta");
+    meta2.name="apple-mobile-web-app-capable";meta2.content="yes";
+    document.head.appendChild(meta2);
+  }catch(e){}
+  /* Best-effort offline cache of this page (needs a service worker
+     file for true offline navigation; the Save-offline-copy button
+     below always works because plans are inside this one file). */
+  try{
+    if("caches" in window){
+      caches.open("group1-hub-v1").then(function(c){return c.add("./");})
+        .catch(function(){});
+    }
+  }catch(e){}
+  var installBtn=$("installBtn");
+  if(installBtn)installBtn.addEventListener("click",function(){
+    var st=$("installStatus");
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function(choice){
+        if(st)st.textContent=choice&&choice.outcome==="accepted"?
+          "🎉 Installing… check your home screen.":
+          "Install cancelled — you can tap Install again any time.";
+        deferredPrompt=null;
+      });
+    }else if(st){
+      st.textContent=lang==="am"?
+        "በስልክዎ: Chrome ⋮ ምናሌ → «ወደ መነሻ ገጽ አክል»። iPhone: Share → «ወደ መነሻ ገጽ አክል»።":
+        "On your phone: Chrome ⋮ menu → “Add to Home screen”. iPhone: Share → “Add to Home Screen”. Then Group 1 opens like an app.";
+    }
+  });
+  var offlineBtn=$("offlineBtn");
+  if(offlineBtn)offlineBtn.addEventListener("click",function(){
+    try{
+      var html="<!doctype html>\n"+document.documentElement.outerHTML;
+      var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);
+      a.download="group-1-hub-offline.html";
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+      var st=$("installStatus");
+      if(st)st.textContent=lang==="am"?
+        "✓ የወረደው ፋይልን ይክፈቱ — ፕላኖቹም ውስጥ አሉ፣ ኢንተርኔት አያስፈልግም።":
+        "✓ Open the downloaded file any time — plans are inside it, no internet needed.";
+    }catch(e){
+      var st2=$("installStatus");
+      if(st2)st2.textContent="Download did not work on this device.";
+    }
+  });
+  function renderNet(){
+    var el=$("netStatus");if(!el)return;
+    el.textContent=navigator.onLine?
+      (lang==="am"?"🟢 ኢንተርኔት አለ።":"🟢 You are online."):
+      (lang==="am"?"🔴 ኢንተርኔት የለም — ሃቡ አሁንም ይሠራል።":
+                   "🔴 You are offline — the hub still works.");
+  }
+  window.addEventListener("online",renderNet);
+  window.addEventListener("offline",renderNet);
+  renderNet();
+
+  /* ---------- Amharic / English toggle (main labels) ---------- */
+  var TEXT_MAP=[
+    [".ds-label","⏳ የመጨረሻ ቀን"],
+    [".dash-stat:nth-child(1) span","አባላት"],
+    [".dash-stat:nth-child(2) span","የCAD ንብርብሮች"],
+    [".dash-stat:nth-child(3) span","የፎቅ ደረጃዎች"],
+    ["#printSummaryBtn","📋 የፕሮጀክት ማጠቃለያ"],
+    [".choose","ምን ይፈልጋሉ? አንድ ካርድ ይንኩ:"],
+    [".hero-plans .page-title","📐 ፕላኖች"],
+    [".hero-tools .page-title","🧰 መሳሪያዎች"],
+    ['[data-page-link="home"] span:last-child',"መነሻ"],
+    ['[data-page-link="plans"] span:last-child',"ፕላኖች"],
+    ['[data-page-link="tools"] span:last-child',"መሳሪያዎች"],
+    [".page-menu .menu-card:nth-child(1) .mc-title","ፕላኖች"],
+    [".page-menu .menu-card:nth-child(1) .mc-text","አራቱን የፎቅ ፕላኖች፣ የዘንግ መጠኖችን እና የንብርብር ስሞችን ይመልከቱ።"],
+    [".page-menu .menu-card:nth-child(1) .mc-go","ፕላኖችን ክፈት →"],
+    [".page-menu .menu-card:nth-child(2) .mc-title","መሳሪያዎች"],
+    [".page-menu .menu-card:nth-child(2) .mc-text","ማስሊያዎች፣ የህትመት ዝርዝር እና ነፃ የCAD አገናኞች።"],
+    [".page-menu .menu-card:nth-child(2) .mc-go","መሳሪያዎችን ክፈት →"],
+    [".page-menu .menu-card:nth-child(3) .mc-title","AI ጠይቅ"],
+    [".page-menu .menu-card:nth-child(3) .mc-text","ተቸግረዋል? ጥያቄ ይጠይቁ። ቀላል መልሶች።"],
+    [".page-menu .menu-card:nth-child(3) .mc-go","አሁን ጠይቅ →"],
+    ["#deadline h2","የመጨረሻ ቀን እና እድገት"],
+    ["#members h2","አባላት"],
+    ["#tasks h2","ሥራዎች"],
+    ["#axis h2","የዘንግ መጠኖች"],
+    ["#floors h2","የፎቅ ፕላኖች"],
+    ["#layers h2","የንብርብር ስሞች"],
+    ["#notes h2","የሕንፃ ማስታወሻዎች"],
+    ["#calculators h2","ማስሊያዎች"],
+    ["#print-check h2","የህትመት ዝርዝር"],
+    ["#decisions h2","ውሳኔዎች"],
+    ["#links h2","ጠቃሚ አገናኞች"],
+    [".deadline-card h3","⏳ ቆጠራ"],
+    ["#copyProgress","የመጨረሻ ቀን + እድገት ለቡድን ቻት ቅዳ"],
+    ["#chatTitle","AI ጠይቅ"],
+    ['.subnav a[href="#axis"]',"ዘንግ"],
+    ['.subnav a[href="#floors"]',"ፎቆች"],
+    ['.subnav a[href="#layers"]',"ንብርብሮች"],
+    ['.subnav a[href="#notes"]',"ማስታወሻዎች"],
+    ['.subnav a[href="#calculators"]',"ማስሊያዎች"],
+    ['.subnav a[href="#print-check"]',"ህትመት"],
+    ['.subnav a[href="#decisions"]',"ውሳኔዎች"],
+    ['.subnav a[href="#links"]',"አገናኞች"]
+  ];
+  var HTML_MAP=[
+    [".hero-home .hero-sub","ባለ 4 ፎቅ ሕንፃ · የAutoCAD ሥራ።<br>ለቡድናችን የሚያስፈልገው ሁሉ በአንድ ቦታ።"],
+    [".dash-actions .btn.primary","📐 የፎቅ ፕላኖችን ይመልከቱ"]
+  ];
+  var PH_MAP=[
+    ["#layerSearch","ንብርብሮች ፈልግ — “column”፣ “door”፣ “hatch” ሞክር…"],
+    ["#chatInput","ጥያቄዎን ይጻፉ…"],
+    ["#meetPlace","ምሳሌ: ቤተ መጻሕፍት፣ ክፍል…"],
+    ["#searchBig","ሞክር: stair፣ door layer፣ library፣ scale፣ Edl…"]
+  ];
+  function applyLang(){
+    var am=lang==="am";
+    document.documentElement.lang=am?"am":"en";
+    document.querySelectorAll("[data-am]").forEach(function(el){
+      if(!el.dataset.en)el.dataset.en=el.textContent;
+      el.textContent=am?el.getAttribute("data-am"):el.dataset.en;
+    });
+    TEXT_MAP.forEach(function(pair){
+      document.querySelectorAll(pair[0]).forEach(function(el){
+        if(!el.dataset.en)el.dataset.en=el.textContent;
+        el.textContent=am?pair[1]:el.dataset.en;
+      });
+    });
+    HTML_MAP.forEach(function(pair){
+      document.querySelectorAll(pair[0]).forEach(function(el){
+        if(!el.dataset.enHtml)el.dataset.enHtml=el.innerHTML;
+        el.innerHTML=am?pair[1]:el.dataset.enHtml;
+      });
+    });
+    PH_MAP.forEach(function(pair){
+      var el=document.querySelector(pair[0]);if(!el)return;
+      if(!el.dataset.enPh)el.dataset.enPh=el.getAttribute("placeholder")||"";
+      el.setAttribute("placeholder",am?pair[1]:el.dataset.enPh);
+    });
+    var btn=$("langToggle");
+    if(btn){
+      btn.textContent=am?"English":"አማርኛ";
+      btn.setAttribute("aria-pressed",am?"true":"false");
+    }
+    var theme=$("themeToggle");
+    if(theme){
+      var dark=document.documentElement.getAttribute("data-theme")==="dark";
+      theme.textContent=am?(dark?"☀️ ብርሃን":"🌙 ጨለማ"):(dark?"☀️ Light":"🌙 Dark");
+    }
+    renderFloorInfo();renderMeet();renderNet();
+  }
+  var langBtn=$("langToggle");
+  if(langBtn)langBtn.addEventListener("click",function(){
+    lang=lang==="am"?"en":"am";
+    storeSet("lang",lang);
+    applyLang();
+  });
+  var themeBtn=$("themeToggle");
+  if(themeBtn)themeBtn.addEventListener("click",function(){
+    setTimeout(applyLang,0);
+  });
+  applyLang();
+
+  /* ---------- search everything ---------- */
+  var sheet=$("searchSheet"),big=$("searchBig"),
+      results=$("searchResults"),emptyMsg=$("searchEmpty"),index=null,lastFocus=null;
+  function buildIndex(){
+    index=[];
+    function add(el,title,text){
+      if(!el||!title)return;
+      var sec=el.closest?el.closest("main > section"):null;
+      var where=sec?(sec.querySelector("h2")||{}).textContent||"":"";
+      index.push({el:el,title:title.trim(),
+        text:(title+" "+(text||"")).toLowerCase(),
+        snippet:(text||"").trim().slice(0,130),
+        where:where.trim(),section:sec?sec.id:"home"});
+    }
+    document.querySelectorAll("main > section").forEach(function(sec){
+      var h=sec.querySelector("h2"),lede=sec.querySelector(".lede");
+      if(h)add(sec,h.textContent,lede?lede.textContent:"");
+    });
+    document.querySelectorAll(".note-card,.floor,.link-card,.calc,.adv-card").forEach(function(card){
+      var h=card.querySelector("h3,h4");
+      if(h)add(card,h.textContent,card.textContent.replace(h.textContent,""));
+    });
+    document.querySelectorAll(".layer").forEach(function(card){
+      var n=card.querySelector(".layer-name");
+      if(n)add(card,"Layer: "+n.textContent,card.textContent);
+    });
+    document.querySelectorAll("figure.plan").forEach(function(fig){
+      var h=fig.querySelector("h3");
+      if(h)add(fig,h.textContent+" — plan",fig.textContent);
+    });
+    document.querySelectorAll("ul.check label").forEach(function(lab){
+      var t=lab.querySelector(".t");
+      if(t)add(lab,t.textContent,lab.textContent);
+    });
+    document.querySelectorAll(".member").forEach(function(m){
+      add(m,m.textContent,"Group 1 member");
+    });
+  }
+  function openSearch(){
+    lastFocus=document.activeElement;
+    sheet.hidden=false;
+    if(big){big.value="";renderResults("");setTimeout(function(){big.focus();},30);}
+  }
+  function closeSearch(){
+    sheet.hidden=true;
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  function renderResults(q){
+    if(!index)buildIndex();
+    q=(q||"").trim().toLowerCase();
+    results.innerHTML="";
+    if(!q){emptyMsg.hidden=false;return;}
+    var tokens=q.split(/\s+/);
+    var hits=index.filter(function(it){
+      return tokens.every(function(t){return it.text.indexOf(t)>-1;});
+    }).sort(function(a,b){
+      var as=a.title.toLowerCase().indexOf(tokens[0])>-1?0:1;
+      var bs=b.title.toLowerCase().indexOf(tokens[0])>-1?0:1;
+      return as-bs;
+    }).slice(0,12);
+    emptyMsg.hidden=hits.length>0;
+    if(!hits.length){
+      emptyMsg.textContent=lang==="am"?
+        "ምንም አልተገኘም። ሌላ ቃል ሞክር — stair፣ library፣ layer…":
+        "Nothing found. Try another word — stair, library, layer…";
+      return;
+    }
+    hits.forEach(function(hit){
+      var b=document.createElement("button");
+      b.type="button";b.className="search-hit";
+      var where=document.createElement("span");where.className="hit-where";
+      where.textContent=hit.where;
+      var title=document.createElement("b");title.textContent=hit.title;
+      var snip=document.createElement("span");snip.textContent=hit.snippet;
+      b.appendChild(where);b.appendChild(title);b.appendChild(snip);
+      b.addEventListener("click",function(){
+        closeSearch();
+        if(location.hash!=="#"+hit.section)location.hash=hit.section;
+        setTimeout(function(){
+          hit.el.scrollIntoView({behavior:"smooth",block:"center"});
+          hit.el.classList.add("adv-flash");
+          setTimeout(function(){hit.el.classList.remove("adv-flash");},2600);
+        },380);
+      });
+      results.appendChild(b);
+    });
+  }
+  var searchOpen=$("searchOpen");
+  if(searchOpen)searchOpen.addEventListener("click",openSearch);
+  var searchClose=$("searchClose");
+  if(searchClose)searchClose.addEventListener("click",closeSearch);
+  if(sheet)sheet.addEventListener("click",function(e){
+    if(e.target===sheet)closeSearch();
+  });
+  if(big)big.addEventListener("input",function(){renderResults(big.value);});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&sheet&&!sheet.hidden)closeSearch();
+  });
+
+  /* ---------- voice Ask AI (if the browser supports it) ---------- */
+  var mic=$("chatMic"),chatInput=$("chatInput"),chatForm=$("chatForm");
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(mic&&!SR){
+    mic.hidden=true;
+  }else if(mic){
+    var rec=null,listening=false;
+    mic.addEventListener("click",function(){
+      if(listening&&rec){rec.stop();return;}
+      try{
+        rec=new SR();
+        rec.lang=lang==="am"?"am-ET":"en-US";
+        rec.interimResults=false;rec.maxAlternatives=1;
+        rec.onstart=function(){
+          listening=true;mic.classList.add("listening");mic.textContent="⏺";
+          if(chatInput)chatInput.placeholder=lang==="am"?"እየሰማሁ ነው… ይናገሩ":"Listening… speak now";
+        };
+        rec.onresult=function(e){
+          var text=e.results&&e.results[0]&&e.results[0][0]?
+            e.results[0][0].transcript:"";
+          if(text&&chatInput){
+            chatInput.value=text;
+            if(chatForm&&chatForm.requestSubmit)chatForm.requestSubmit();
+            else if(chatForm)chatForm.dispatchEvent(
+              new Event("submit",{bubbles:true,cancelable:true}));
+          }
+        };
+        rec.onerror=function(){
+          if(chatInput)chatInput.placeholder=
+            "Voice did not work — type your question…";
+        };
+        rec.onend=function(){
+          listening=false;mic.classList.remove("listening");mic.textContent="🎤";
+          if(chatInput&&chatInput.placeholder.indexOf("Listening")===0)
+            chatInput.placeholder="Type your question…";
+        };
+        rec.start();
+      }catch(e){
+        mic.hidden=true;
+      }
+    });
+  }
 })();
 </script>
 </body>
