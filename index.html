@@ -232,7 +232,49 @@
   .foot-in p{margin:0 0 9px}
   .foot-brand{font-family:var(--display);font-weight:800;font-size:1.3rem;color:#fff}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress i{transition:none}}
-  @media print{nav.toc,.controls,.btn{display:none}body{background:#fff}section{break-inside:avoid}}
+
+  /* ---------- AI chat support ---------- */
+  .toc .toc-chat{text-decoration:none;color:#fff;background:var(--accent);font-weight:800;font-size:.88rem;padding:9px 15px;border:1.5px solid var(--ink);min-height:40px;display:inline-flex;align-items:center;gap:7px}
+  .toc .toc-chat:hover{background:var(--accent-d)}
+  .chat-fab{position:fixed;right:16px;z-index:80;display:inline-flex;align-items:center;gap:10px;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--navy);color:#fff;border:2px solid var(--ink);box-shadow:5px 5px 0 rgba(11,36,54,.35);
+    padding:13px 19px 13px 16px;min-height:56px;font-weight:800;font-size:1rem}
+  .chat-fab[hidden]{display:none}
+  .chat-fab:hover{background:var(--blue-d)}
+  .chat-fab:active{transform:translate(2px,2px);box-shadow:3px 3px 0 rgba(11,36,54,.35)}
+  .chat-fab svg{flex:none}
+  .chat-fab .dot{width:10px;height:10px;border-radius:50%;background:#3ddc84;flex:none;box-shadow:0 0 0 3px rgba(61,220,132,.25)}
+  .chat-panel{position:fixed;right:16px;z-index:81;width:min(404px,calc(100vw - 24px));
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    height:min(640px,calc(100dvh - 40px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));
+    display:flex;flex-direction:column;background:var(--sheet);border:2px solid var(--ink);
+    box-shadow:8px 8px 0 rgba(11,79,130,.22)}
+  .chat-panel[hidden]{display:none}
+  @media(max-width:560px){.chat-panel{right:12px}.chat-fab{right:12px}}
+  .chat-head{display:flex;align-items:flex-start;gap:12px;background:linear-gradient(155deg,var(--navy),var(--navy2));color:#fff;padding:16px 18px;border-bottom:2px solid var(--ink)}
+  .chat-head h2{font-size:1.22rem;color:#fff}
+  .chat-head p{margin:3px 0 0;color:#b9d9ee;font-size:.87rem;line-height:1.45}
+  .chat-badge{font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent);padding:3px 8px;vertical-align:3px;margin-left:7px}
+  .chat-close{margin-left:auto;flex:none;width:42px;height:42px;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;font-size:1.15rem;line-height:1;font-weight:700}
+  .chat-close:hover{background:rgba(255,255,255,.14)}
+  .chat-msgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:11px;background-color:var(--sky2);
+    background-image:linear-gradient(rgba(11,79,130,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(11,79,130,.05) 1px,transparent 1px);background-size:24px 24px}
+  .msg{max-width:88%;padding:11px 14px;font-size:.95rem;line-height:1.55;overflow-wrap:anywhere;white-space:pre-line}
+  .msg.bot{align-self:flex-start;background:#fff;border:1.5px solid var(--ink);box-shadow:3px 3px 0 rgba(11,79,130,.12)}
+  .msg.user{align-self:flex-end;background:var(--navy);color:#fff;border:1.5px solid var(--ink)}
+  .msg a{font-weight:800}
+  .msg.typing{color:var(--muted);font-family:var(--mono);font-size:.88rem}
+  .chat-chips{display:flex;flex-wrap:wrap;gap:7px;padding:11px 12px 4px;background:#fff}
+  .chat-chips button{border:1.5px solid var(--blue);background:var(--sky2);color:var(--blue-d);font-weight:700;font-size:.84rem;padding:8px 12px;min-height:38px}
+  .chat-chips button:hover{background:var(--sky)}
+  .chat-form{display:flex;gap:9px;padding:11px 12px 13px;background:#fff}
+  .chat-form input{flex:1;min-width:0;min-height:50px;border:1.5px solid var(--ink);padding:11px 14px;color:var(--ink);background:#fff}
+  .chat-send{flex:none;min-height:50px;padding:11px 19px;border:1.5px solid var(--ink);background:var(--accent);color:#fff;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+  .chat-send:hover{background:var(--accent-d)}
+  .chat-send:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  @media (prefers-reduced-motion:reduce){.chat-fab:active,.chat-send:active{transform:none}}
+  @media print{nav.toc,.controls,.btn,.chat-fab,.chat-panel{display:none!important}body{background:#fff}section{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -271,6 +313,7 @@
     <a href="#tasks">Tasks</a>
     <a href="#calculators">Calculators</a>
     <a href="#links">Useful links</a>
+    <button type="button" class="toc-chat" data-open-chat>AI Chat</button>
   </div>
 </nav>
 
@@ -934,5 +977,220 @@
   stairCalc();
 })();
 </script>
+
+<!-- AI chat support -->
+<button type="button" class="chat-fab" id="chatFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="chatPanel">
+  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="3"/></svg>
+  AI Chat <span class="dot" aria-hidden="true"></span>
+</button>
+
+<section class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
+  <div class="chat-head">
+    <div>
+      <h2 id="chatTitle">Group 1 AI Support<span class="chat-badge">Simple AI</span></h2>
+      <p>Ask about layers, floors, the stair, scale, tasks or AutoCAD. Simple English, quick answers.</p>
+    </div>
+    <button type="button" class="chat-close" id="chatClose" aria-label="Close AI chat">&times;</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs" aria-live="polite">
+    <div class="msg bot">Hello! I am the Group 1 assistant.
+Ask me, for example: “Which layer for doors?” or “Stair UP or DN?”
+You can also tap a question below.</div>
+  </div>
+  <div class="chat-chips" id="chatChips" aria-label="Suggested questions">
+    <button type="button">Stair UP or DN?</button>
+    <button type="button">Which layer for doors?</button>
+    <button type="button">What are the axis sizes?</button>
+    <button type="button">Ground floor rooms</button>
+    <button type="button">What scale do we use?</button>
+    <button type="button">Who is the leader?</button>
+  </div>
+  <form class="chat-form" id="chatForm">
+    <label class="sr-only" for="chatInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Type your question</label>
+    <input id="chatInput" type="text" autocomplete="off" placeholder="Type your question…" maxlength="300">
+    <button type="submit" class="chat-send">Send</button>
+  </form>
+</section>
+
+<script>
+(function(){
+  "use strict";
+  var fab=document.getElementById("chatFab"), panel=document.getElementById("chatPanel"),
+      closeBtn=document.getElementById("chatClose"), msgs=document.getElementById("chatMsgs"),
+      form=document.getElementById("chatForm"), input=document.getElementById("chatInput"),
+      chips=document.getElementById("chatChips"), lastFocus=null;
+
+  function openChat(){
+    lastFocus=document.activeElement;
+    panel.hidden=false; fab.hidden=true; fab.setAttribute("aria-expanded","true");
+    msgs.scrollTop=msgs.scrollHeight;
+    setTimeout(function(){ input.focus(); },30);
+  }
+  function closeChat(){
+    panel.hidden=true; fab.hidden=false; fab.setAttribute("aria-expanded","false");
+    fab.focus();
+  }
+  fab.addEventListener("click",openChat);
+  closeBtn.addEventListener("click",closeChat);
+  document.querySelectorAll("[data-open-chat]").forEach(function(b){ b.addEventListener("click",openChat); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !panel.hidden) closeChat(); });
+
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function render(text){
+    return esc(text)
+      .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+      .replace(/\[([^\]]+)\]\((#[a-z]+)\)/g,'<a href="$2" data-chat-link>$1</a>');
+  }
+  function addMsg(text,who){
+    var d=document.createElement("div");
+    d.className="msg "+who; d.innerHTML=render(text);
+    msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
+    return d;
+  }
+  msgs.addEventListener("click",function(e){
+    if(e.target.hasAttribute && e.target.hasAttribute("data-chat-link")) closeChat();
+  });
+
+  /* ---------- knowledge: exact layer details from the group DWG ---------- */
+  var LAYERS={
+    "0":"**0** — AutoCAD default layer. Do not draw assignment work on it.",
+    "wall":"**WALL** — normal masonry walls. Colour white, lineweight **0.40**.",
+    "dimension":"**DIMENSION** — all dimensions. Lineweight **0.18**.",
+    "window":"**WINDOW** — windows, same on Ground, First and Second. Colour cyan (5), lineweight **0.25**.",
+    "column":"**COLUMN** — columns at every axis crossing (A–F × 1–5 = **30 columns**, **40 × 40 cm**, centred). Colour 50, lineweight **0.53** — the thickest line.",
+    "text":"**TEXT** — all text and room labels. Colour 204, lineweight **0.18**.",
+    "furniture":"**FURNITURE** — desks, chairs, tables and blocks. Colour 72, lineweight **0.18**.",
+    "grid":"**GRID** — the axis grid. Colour 41, linetype **CENTER2**, lineweight **0.13**.",
+    "hidden":"**HIDDEN** — hidden lines, for example at the stair. Colour 254, linetype **HIDDEN2**, lineweight **0.13**.",
+    "stair":"**STAIR** — the stair. Colour 221, lineweight **0.25**. Remember: arrow **UP on all floors**.",
+    "hatch floor":"**HATCH FLOOR** — room floor hatch. Colour 253, lineweight **0.13**.",
+    "hatch wall":"**HATCH WALL** — wall hatch. Colour 254, lineweight **0.13**. This is the current layer in the DWG file.",
+    "hatch toilet":"**HATCH TOILET** — toilet floor hatch, separate material. Lineweight **0.13**.",
+    "hatch grass":"**HATCH GRASS** — garden / green-area hatch. Lineweight **0.13** (personal layer).",
+    "hatch verrendah":"**HATCH VERRENDAH** — verandah hatch. Colour 23, lineweight **0.13**. Note the spelling: **VERRENDAH**, exactly like the file.",
+    "hatch verandah":"**HATCH VERRENDAH** — verandah hatch. Colour 23, lineweight **0.13**. Note the spelling in the file: **VERRENDAH**.",
+    "wall wood":"**WALL WOOD** — wood partitions. Colour 17, lineweight **0.30**.",
+    "wall steel":"**WALL STEEL** — steel partition by the stair/store (Ground). Colour 8, lineweight **0.30**.",
+    "wall acoustic":"**WALL ACOUSTIC** — studio wall, inner material is wood (not soundproofing). Colour magenta (6), lineweight **0.40**.",
+    "wall parapet":"**WALL PARAPET** — balcony railing. Colour 253, lineweight **0.40**. There is **no BALCONY layer** in the file.",
+    "glass frosted":"**GLASS FROSTED** — blurred glass between Dean office and secretary. Colour 141, lineweight **0.25**.",
+    "glass screen":"**GLASS SCREEN** — short, low glass screens at the garden. Lineweight **0.25** (personal layer).",
+    "door aluminium":"**DOOR ALUMINIUM** — aluminium doors. Lineweight **0.25**.",
+    "door aluminum":"**DOOR ALUMINIUM** — aluminium doors. Lineweight **0.25**.",
+    "door steel":"**DOOR STEEL** — steel doors. Colour 20, lineweight **0.25**.",
+    "door wood":"**DOOR WOOD** — wood doors. Colour 17, lineweight **0.25**.",
+    "door glass":"**DOOR GLASS** — glass doors. Colour cyan (4), lineweight **0.25**."
+  };
+
+  var INTENTS=[
+    {k:["stair up","up or dn","dn or up","arrow","stair direction","up or down"],a:"**Stair arrow = UP on all 4 floors** — Ground, First, Second and Third. **Not DN** on the upper floors.\n\nAlso: the door/room at the stair is **only on Ground**. On First, Second and Third there is **no door and no room** there — draw none in CAD.\n\nSee [Floors](#floors)."},
+    {k:["door at the stair","door near stair","room at the stair","no door","door on first","door on second","door on third","upper floor door"],a:"The door/room at the stair/verandah is **only on the Ground floor**.\nOn **First, Second and Third: no door, no room** there. The plans on this page already have it removed — draw it the same way in CAD."},
+    {k:["who is the leader","leader","owner","who leads","edl"],a:"**Edl is the group leader** of Group 1.\nThe 7 members: Last void | K, Hamza, ABREHAM, Abna, **Edl (Leader)**, yosa 16 and meli.\n\nSee [Members](#members)."},
+    {k:["member","who is in","group members","how many people","how many members","team"],a:"Group 1 has **7 members**:\n• Last void | K\n• Hamza\n• ABREHAM\n• Abna\n• **Edl — Leader**\n• yosa 16\n• meli"},
+    {k:["axis","grid size","dimensions","dimension of building","building size","footprint","how big","width","depth","2302","2012","503","600","702"],a:"**Axis sizes (decided — use these everywhere):**\n• Across A→F: **600 + 200 + 702 + 200 + 600 = 2302 cm = 23.02 m**\n• Down 5→1: **503 × 4 = 2012 cm = 20.12 m**\n• Footprint: **463.16 m²** per floor, **1,852.65 m²** for 4 floors\n• Axis **5 at the top** (stair end), axis **1 at the bottom** (entrance)\n\nSee [Axis grid](#axis)."},
+    {k:["scale","1:50","1:100","plot","print size","paper size","a1","a3"],a:"**Scale is 1:50 — decided.** ✅\nThe old 1:100 on A3 is finished — do not use it.\nSheet size **A1** still needs group confirmation before plotting.\n\nQuick check: 2302 cm at 1:50 = **460.4 mm** on paper. Try the [Calculators](#calculators)."},
+    {k:["north","compass"],a:"**North points down** ↓ — the axis-1 side (bottom of the plan) is north. This is **to confirm** as a group, so check before final plotting."},
+    {k:["column size","columns","how many column"],a:"**Columns: 40 × 40 cm**, at **every axis crossing A–F × 1–5 = 30 columns**, centred on the intersection.\nLayer: **COLUMN** (colour 50, lineweight 0.53).\nSize is from the Floor Plan sheet — **verify as a group**."},
+    {k:["wall thickness","wall thick","how thick"],a:"**Wall = 20 cm thick** (from the Floor Plan sheet — verify as a group).\nNormal walls on **WALL** layer, lineweight 0.40."},
+    {k:["entrance","entry","where do we enter","main door"],a:"The **entrance is at the centre of the axis-1 side** (bottom), into the courtyard between the green-area strips. Then the walkway goes up to the verandah and stair at axis 5."},
+    {k:["courtyard","garden","green area","green strip","open to below"],a:"**Ground floor:** courtyard/garden in the middle (**C–D, axes 1–4**) with green-area strips — left bays 3–4 and 1–3, right bay ~1–2.5 — and a central walkway.\n**First & Second:** that middle is **open to below** over the garden.\nLayers: **HATCH GRASS** + **GLASS SCREEN** for the low glass screens."},
+    {k:["verandah","corridor","recess"],a:"Verandah strips run along **B–C and D–E** (corridors on upper floors).\n• U-shaped end blocks at axes **1 and 5**\n• C-shaped recesses opening to the courtyard in bays **1–2, 2–3, 3–4**\n• Recess depth **120 cm** (verify as a group)\n• Hatch layer: **HATCH VERRENDAH** — note the spelling!"},
+    {k:["ramp"],a:"**Ramp: to confirm.** ⚠️\nA RAMP near axis 3 was circled on a sheet photo, but **no ramp is shown on the All Floor Plans sheets**. The group must decide: yes or no, and where. Ask Edl / discuss at the meeting."},
+    {k:["lift","elevator"],a:"**Lift: not decided yet.** The group still needs to decide yes or no, and where the shaft goes. It is on the [Decisions](#decisions) list."},
+    {k:["ground floor","ground rooms"],a:"**Ground floor rooms:**\n• A–B: Toilet + Store (4–5), Secretary (3–4), Conference (1–3)\n• E–F: Staff Office (4–5), Dean Office (2–4), Studio (1–2)\n• Middle C–D: courtyard/garden, entrance at axis 1\n• Stair + verandah at axis 5, arrow **UP**, door/room at stair on this floor only\n\nSee the plan in [Floors](#floors)."},
+    {k:["first floor","floor 1","classroom"],a:"**First floor:**\n• A–B: Toilet + Store (4–5), Secretary (3–4), Industry Extension Dean (1–3)\n• E–F: Toilet + Store (4–5), Classroom 1 (3–4), Classroom 2 (1–3)\n• Middle: open to below over the garden\n• Stair **UP**, **no door/room at the stair**"},
+    {k:["second floor","floor 2"],a:"**Second floor:**\n• A–B: Two Offices (4–5), Secretary (3–4), Dean Office (1–3)\n• E–F: Conference (3–5), Secretary (2–3), Capacity Building Dean (1–2)\n• Middle: open to below\n• Stair **UP**, **no door/room at the stair**"},
+    {k:["third floor","floor 3","library"],a:"**Third floor:**\n• **Library** across axes 1–4 — Book Stacks (A–B), reading tables (middle), Study Room (E–F)\n• Librarian Office (E–F, 4–5)\n• Women toilet (B–C) and Men toilet (D–E) beside the stair\n• Stair **UP**, **no door/room at the stair**"},
+    {k:["which floor","who draws","my floor","assign"],a:"Who draws which floor is **still to be decided** by the group. Ask **Edl, the leader**, or decide at the next meeting. The room lists for all floors are in [Floors](#floors)."},
+    {k:["list layers","all layers","how many layers","25 layers","layer list","layers list"],a:"There are **25 layers** in the group DWG file:\n0, WALL, DIMENSION, WINDOW, DOOR ALUMINIUM, COLUMN, HATCH FLOOR, HATCH VERRENDAH, HATCH TOILET, TEXT, FURNITURE, GRID, HIDDEN, STAIR, WALL WOOD, WALL STEEL, GLASS FROSTED, WALL ACOUSTIC, GLASS SCREEN, DOOR STEEL, WALL PARAPET, HATCH GRASS, DOOR WOOD, DOOR GLASS, HATCH WALL.\n\nSearch them in [Layers](#layers). Ask me about any one, e.g. “COLUMN layer?”"},
+    {k:["door layer","which layer for door","layers for door","door material"],a:"Doors have **4 layers** by material (all lineweight 0.25):\n• **DOOR ALUMINIUM**\n• **DOOR STEEL** (colour 20)\n• **DOOR WOOD** (colour 17)\n• **DOOR GLASS** (colour cyan 4)\n\nThe group still needs to agree which doors are which material."},
+    {k:["balcony"],a:"Balcony railing = **WALL PARAPET** (colour 253, lineweight 0.40).\n⚠️ There is **no BALCONY layer** in the DWG file — do not invent one alone. The group must agree which layer the balcony slab is on."},
+    {k:["dean","secretary","frosted","glass partition"],a:"Dean office → secretary is divided by **blurred glass**: layer **GLASS FROSTED** (colour 141, lineweight 0.25). Not normal glass."},
+    {k:["studio","acoustic"],a:"The **Studio** (Ground, E–F, axes 1–2) has a wood inner wall: layer **WALL ACOUSTIC** (magenta, 0.40). It means wood material — not soundproofing."},
+    {k:["toilet","bathroom","wc"],a:"Toilet floor is separate: **HATCH TOILET** (0.13), because the material is different.\nLocations: Ground A–B 4–5; First A–B and E–F 4–5; Third — Women (B–C) and Men (D–E) beside the stair."},
+    {k:["task","what to do","order of work","start drawing","where to start","next step","meeting"],a:"**Order of work for each floor:**\n1. Axis grid + columns\n2. Walls (20 thick)\n3. Doors and windows\n4. Stair + verandah (UP!)\n5. Hatching\n6. Text and dimensions\n7. Check layers together\n8. Plot at 1:50\n\nNext meeting: **Monday or Tuesday** — compare drawings and fix layers. Bring your layer list and partition photos. See [Tasks](#tasks)."},
+    {k:["decision","undecided","to confirm","not decided","open question"],a:"**Still to decide / confirm:**\n• Floor height (needed for the stair)\n• Ramp near axis 3 — yes or no?\n• Lift — yes or no, and where?\n• North points down — confirm\n• Sheet size A1 — confirm\n• Verify sizes: column 40×40, wall 20, recess 120, landing 582\n• Which doors are which material\n• Who draws which floor\n\nFull list: [Decisions](#decisions)."},
+    {k:["calculator","calculate","convert"],a:"Use the [Calculators](#calculators) on this page:\n• **Scale converter** — real size ↔ paper size\n• **Area** — length × width × floors\n• **Units** — mm / cm / m\n• **Stair helper** — riser + tread\n\nOr ask me here, e.g. “2302 cm at 1:50” or “503 cm in metres”."},
+    {k:["furniture","block","insert","template","desk","chair"],a:"Free furniture blocks are in [Useful links](#links). Start with the ones that open in **CAD 2007**.\n⚠️ Insert scale: blocks drawn in **mm → scale 0.1**; drawn in **inches → scale 2.54** (our drawing is in cm)."},
+    {k:["wont open","won't open","cannot open","can't open","newer autocad","convert dwg","2007"],a:"CAD 2007 cannot open newer DWG files. Free fix:\n• **ODA File Converter** — converts to ACAD2007 (best choice)\n• **Autodesk DWG TrueView** — official, bigger download\n• Or download the **DXF** version of the block\n\nLinks are in [Useful links](#links)."},
+    {k:["offset","trim","extend","array","mirror","command","autocad tip","cad tip","how to draw"],a:"**Quick AutoCAD tips:**\n• **OFFSET** — walls 20 thick, recesses 120 deep\n• **TRIM / EXTEND** — clean wall corners and door openings\n• **ARRAY** — repeat columns, recesses, stair treads (10 treads of 30 per flight)\n• **MIRROR** — B–C strip to D–E strip (check rooms after!)\n• Always check your **current layer** before you draw\n• Save a copy often, and keep the 2007 format"},
+    {k:["hatch"],a:"Hatch layers (all lineweight 0.13):\n• **HATCH FLOOR** — rooms\n• **HATCH WALL** — walls\n• **HATCH TOILET** — toilets\n• **HATCH GRASS** — garden green areas\n• **HATCH VERRENDAH** — verandah (spelled VERRENDAH in the file!)"},
+    {k:["deadline","when is it due","due date","submit"],a:"The **deadline is not known yet** on this page. Ask **Edl, the leader**, and tell the group so it can be added here."},
+    {k:["hello","hi ","hey","selam","salam"],a:"Hello! Ask me about **layers, floors, the stair, axis sizes, scale, tasks** or AutoCAD tips. Or tap a question below."},
+    {k:["thank","thanks","okay"],a:"You are welcome! Ask me anything else about the assignment — layers, floors, stair, scale…"},
+    {k:["who are you","are you ai","real ai","chatgpt"],a:"I am the **simple AI assistant built into this hub**. I answer instantly from Group 1's own assignment information — no account, no waiting. For new decisions, the group and **Edl, the leader**, decide together."},
+    {k:["help","what can you do","menu","options"],a:"I can help with:\n• **Layers** — “which layer for doors?”\n• **Floors & rooms** — “third floor rooms”\n• **Stair** — “UP or DN?”\n• **Sizes** — axis, column, wall, scale\n• **Tasks & decisions** — what to do next\n• **AutoCAD tips** and quick calculations — “2302 cm at 1:50”"}
+  ];
+
+  function fmtNum(n){ return (Math.round(n*100)/100).toLocaleString("en-US"); }
+
+  function answer(raw){
+    var q=" "+raw.toLowerCase().replace(/[?!.,]/g," ").replace(/\s+/g," ")+" ";
+
+    /* quick calculation: scale, e.g. "2302 cm at 1:50" */
+    var m=q.match(/(\d+(?:\.\d+)?)\s*(cm|m|mm)?[^0-9]{0,12}1\s*:\s*(\d+)/);
+    if(m){
+      var v=parseFloat(m[1]), unit=m[2]||"cm", sc=parseFloat(m[3]);
+      var mm=unit==="mm"?v:unit==="m"?v*1000:v*10;
+      return "**"+fmtNum(v)+" "+unit+" at 1:"+sc+" = "+fmtNum(mm/sc)+" mm on paper** ("+fmtNum(mm/sc/10)+" cm).\nOur scale is **1:50**. More in [Calculators](#calculators).";
+    }
+    /* quick calculation: unit conversion */
+    m=q.match(/(\d+(?:\.\d+)?)\s*(cm|mm|m)\s+(?:in|to|=)\s*(cm|mm|m)/);
+    if(m){
+      var val=parseFloat(m[1]), from=m[2], to=m[3];
+      var inMm=from==="mm"?val:from==="cm"?val*10:val*1000;
+      var out=to==="mm"?inMm:to==="cm"?inMm/10:inMm/1000;
+      return "**"+fmtNum(val)+" "+from+" = "+fmtNum(out)+" "+to+"**";
+    }
+    /* quick calculation: area, e.g. "23.02 x 20.12" */
+    m=q.match(/(\d+(?:\.\d+)?)\s*(?:x|×|by)\s*(\d+(?:\.\d+)?)/);
+    if(m && (q.indexOf("area")>-1 || q.indexOf("m2")>-1 || q.indexOf("square")>-1)){
+      var a=parseFloat(m[1]), b=parseFloat(m[2]);
+      return "**"+fmtNum(a)+" × "+fmtNum(b)+" = "+fmtNum(a*b)+" m²**\n(Building footprint 23.02 × 20.12 = 463.16 m² per floor.)";
+    }
+
+    /* exact layer name? longest match wins */
+    var bestLayer=null;
+    Object.keys(LAYERS).forEach(function(name){
+      if(name.length>1 && q.indexOf(name)>-1 && (!bestLayer || name.length>bestLayer.length)) bestLayer=name;
+    });
+    if(bestLayer && (q.indexOf("layer")>-1 || q.trim()===bestLayer || bestLayer.indexOf(" ")>-1)){
+      return LAYERS[bestLayer]+"\n\nAll 25 layers: [Layers](#layers).";
+    }
+
+    /* intent scoring */
+    var best=null,bestScore=0;
+    INTENTS.forEach(function(it){
+      var score=0;
+      it.k.forEach(function(kw){ if(q.indexOf(kw)>-1) score+=kw.length; });
+      if(score>bestScore){ bestScore=score; best=it; }
+    });
+    if(best) return best.a;
+
+    if(bestLayer) return LAYERS[bestLayer]+"\n\nAll 25 layers: [Layers](#layers).";
+
+    return "Sorry, I do not know that one yet.\nTry asking about:\n• **Layers** — “which layer for windows?”\n• **Floors** — “second floor rooms”\n• **Stair** — “UP or DN?”\n• **Sizes** — “axis sizes”, “what scale?”\n• **Tasks** — “what do we do next?”\n\nFor a new decision, ask **Edl, the leader**, at the group meeting.";
+  }
+
+  function ask(text){
+    text=(text||"").trim(); if(!text) return;
+    addMsg(text,"user");
+    var typing=addMsg("Typing…","bot typing");
+    setTimeout(function(){
+      typing.remove();
+      addMsg(answer(text),"bot");
+    },420);
+  }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=input.value; input.value="";
+    ask(v); input.focus();
+  });
+  chips.addEventListener("click",function(e){
+    if(e.target.tagName==="BUTTON") ask(e.target.textContent);
+  });
+})();
+</script>
+
 </body>
 </html>
