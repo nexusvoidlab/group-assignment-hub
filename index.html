@@ -221,7 +221,7 @@
     <h1>Group Assignment Hub — Group 1</h1>
     <p class="subtitle">4-floor building, AutoCAD group assignment. One page for the whole group: the axis grid, the layer standard, the floors, the decisions still to make, and drafting calculators.</p>
     <div class="stats">
-      <div class="stat"><b>20.12 × 23.02 m</b><span>building footprint</span></div>
+      <div class="stat"><b>23.02 × 20.12 m</b><span>building footprint</span></div>
       <div class="stat"><b>463.16 m²</b><span>per floor</span></div>
       <div class="stat"><b>1,852.65 m²</b><span>4 floors total</span></div>
       <div class="stat"><b>7 members</b><span>Group 1</span></div>
@@ -256,11 +256,11 @@
   <!-- Axis -->
   <section id="axis">
     <div class="sec-head"><span class="sec-no">02</span><h2>Axis grid</h2></div>
-    <p class="lede">Drawn to proportion from the group’s measurements, in centimetres. Across: four bays of 503 cm. Down: 600 + 200 + 702 + 200 + 600 cm. Everyone draws on this same grid.</p>
+    <p class="lede">Drawn to proportion from the group’s measurements, in centimetres. Across: 600 + 200 + 702 + 200 + 600 cm. Down: four bays of 503 cm. Everyone draws on this same grid. The <b>stairs</b> (pink, top) and <b>entrance</b> (green, bottom) are marked in the middle 702 bay, as sketched by the group — to be confirmed together.</p>
     <div class="axis-wrap">
       <figure class="axis-fig">
-        <div id="axisSvg" role="img" aria-label="Axis grid diagram: horizontal spacings 503, 503, 503, 503 centimetres totalling 2012; vertical spacings 600, 200, 702, 200, 600 totalling 2302 centimetres."></div>
-        <figcaption>Axis grid to proportion · dimensions in cm · red = overall size</figcaption>
+        <div id="axisSvg" role="img" aria-label="Axis grid diagram: horizontal spacings 600, 200, 702, 200, 600 centimetres totalling 2302; vertical spacings 503, 503, 503, 503 totalling 2012 centimetres. Stairs are marked at the top of the middle 702 bay between axes 1 and 2, and the entrance at the bottom of the same bay between axes 4 and 5, with an arrow coming in from outside."></div>
+        <figcaption>Axis grid to proportion · dimensions in cm · pink = STAIRS (top, middle 702 bay) · green = ENTRANCE (bottom, same bay) · red = overall size</figcaption>
       </figure>
       <div>
         <div class="card" style="margin-bottom:14px">
@@ -271,8 +271,8 @@
           </table>
         </div>
         <div class="card">
-          <div class="fact"><span>Width (1 → 5)</span><b>2012 cm = 20.12 m</b></div>
-          <div class="fact"><span>Depth (A → F)</span><b>2302 cm = 23.02 m</b></div>
+          <div class="fact"><span>Width (A → F)</span><b>2302 cm = 23.02 m</b></div>
+          <div class="fact"><span>Depth (1 → 5)</span><b>2012 cm = 20.12 m</b></div>
           <div class="fact"><span>Footprint per floor</span><b>463.16 m²</b></div>
           <div class="fact"><span>4 floors total</span><b>1,852.65 m²</b></div>
           <div class="fact"><span>Bay width</span><b>503 cm = 5.03 m</b></div>
@@ -303,6 +303,7 @@
     <div class="sec-head"><span class="sec-no">04</span><h2>Building notes</h2></div>
     <p class="lede">What the group knows about the building so far.</p>
     <div class="note-grid">
+      <div class="note-card"><h3>Entrance + stairs (proposed)</h3><p>As marked on the group sketch: the <b>entrance</b> is at the bottom of the middle 702 cm bay (between axes C–D, in the 4–5 strip), and the <b>stairs</b> are at the top of the same bay (1–2 strip) — one straight line from the door to the stair. The group still has to confirm the exact size and place.</p></div>
       <div class="note-card"><h3>Dean’s office + secretary</h3><p>The entrance from the dean’s office to the secretary is divided by a glass partition. The glass is blurred, not normal — that is why it is <span class="mono">GLASS FROSTED</span>.</p></div>
       <div class="note-card"><h3>Garden</h3><p>Short, low-level glass screens around the garden place (<span class="mono">GLASS SCREEN</span>), with grass hatch (<span class="mono">HATCH GRASS</span>). Keep both separate from normal glass and floor hatch.</p></div>
       <div class="note-card"><h3>Studio</h3><p>The studio’s inner material is wood, so its wall is different from a normal wall: <span class="mono">WALL ACOUSTIC</span>. It does not mean soundproofing — it is the wood material.</p></div>
@@ -383,10 +384,10 @@
       <div class="card calc">
         <h3>Area calculator</h3>
         <p class="hint">Length × width × floors.</p>
-        <button class="btn" type="button" id="areaPreset">Use building footprint (20.12 × 23.02 m, 4 floors)</button>
+        <button class="btn" type="button" id="areaPreset">Use building footprint (23.02 × 20.12 m, 4 floors)</button>
         <div class="field-row">
-          <div class="field"><label for="areaL">Length (m)</label><input id="areaL" type="number" inputmode="decimal" step="any" value="20.12"></div>
-          <div class="field"><label for="areaW">Width (m)</label><input id="areaW" type="number" inputmode="decimal" step="any" value="23.02"></div>
+          <div class="field"><label for="areaL">Length (m)</label><input id="areaL" type="number" inputmode="decimal" step="any" value="23.02"></div>
+          <div class="field"><label for="areaW">Width (m)</label><input id="areaW" type="number" inputmode="decimal" step="any" value="20.12"></div>
         </div>
         <div class="field"><label for="areaF">Number of floors</label><input id="areaF" type="number" inputmode="numeric" step="1" min="1" value="4"></div>
         <div class="result" id="areaOut" aria-live="polite"></div>
@@ -549,7 +550,7 @@
   <div class="foot-in">
     <p class="foot-brand">Made with Nexus Void Lab</p>
     <p>This page is a snapshot for sharing. The live, editable hub — with assignments and progress — is with the group leader. If something here changes, ask for an updated page.</p>
-    <p>Group 1 · 4-floor building · 20.12 m × 23.02 m · 463.16 m² per floor</p>
+    <p>Group 1 · 4-floor building · 23.02 m × 20.12 m · 463.16 m² per floor</p>
   </div>
 </footer>
 
@@ -575,59 +576,87 @@
   }).join("");
 
   /* ---------- axis diagram (drawn to proportion) ---------- */
-  var hx=[503,503,503,503], vy=[600,200,702,200,600];
+  /* Orientation matches the group's marked-up sketch: 600+200+702+200+600 across
+     (axes A-F), 503 x 4 down (axes 1-5). STAIRS at the top of the middle 702 bay
+     (1-2 strip), ENTRANCE at the bottom of the same bay (4-5 strip). */
+  var hx=[600,200,702,200,600], vy=[503,503,503,503];
   function cum(a){var out=[0],s=0;a.forEach(function(v){s+=v;out.push(s);});return out;}
   var cx=cum(hx), cy=cum(vy), W=cx[cx.length-1], H=cy[cy.length-1];
   var x0=104,y0=104,plotW=452,scale=plotW/W,plotH=H*scale;
-  var vbW=x0+plotW+78, vbH=y0+plotH+86;
+  var vbW=x0+plotW+78, vbH=y0+plotH+112;
   function X(v){return x0+v*scale;} function Y(v){return y0+v*scale;}
+  function n1(v){return v.toFixed(1);}
   var s='<svg viewBox="0 0 '+vbW.toFixed(0)+' '+vbH.toFixed(0)+'" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,Consolas,monospace">';
   /* bays shading */
   for(var i=0;i<hx.length;i++)for(var j=0;j<vy.length;j++){
-    if((i+j)%2===0)s+='<rect x="'+X(cx[i]).toFixed(1)+'" y="'+Y(cy[j]).toFixed(1)+'" width="'+(hx[i]*scale).toFixed(1)+'" height="'+(vy[j]*scale).toFixed(1)+'" fill="#eef4fa"/>';
+    if((i+j)%2===0)s+='<rect x="'+n1(X(cx[i]))+'" y="'+n1(Y(cy[j]))+'" width="'+n1(hx[i]*scale)+'" height="'+n1(vy[j]*scale)+'" fill="#eef4fa"/>';
   }
   /* grid lines */
-  cx.forEach(function(v){s+='<line x1="'+X(v).toFixed(1)+'" y1="'+(y0-34)+'" x2="'+X(v).toFixed(1)+'" y2="'+(y0+plotH+34)+'" stroke="#1d6fb8" stroke-width="1.4" stroke-dasharray="14 5 3 5"/>';});
-  cy.forEach(function(v){s+='<line x1="'+(x0-34)+'" y1="'+Y(v).toFixed(1)+'" x2="'+(x0+plotW+34)+'" y2="'+Y(v).toFixed(1)+'" stroke="#1d6fb8" stroke-width="1.4" stroke-dasharray="14 5 3 5"/>';});
+  cx.forEach(function(v){s+='<line x1="'+n1(X(v))+'" y1="'+(y0-34)+'" x2="'+n1(X(v))+'" y2="'+n1(y0+plotH+34)+'" stroke="#1d6fb8" stroke-width="1.4" stroke-dasharray="14 5 3 5"/>';});
+  cy.forEach(function(v){s+='<line x1="'+(x0-34)+'" y1="'+n1(Y(v))+'" x2="'+(x0+plotW+34)+'" y2="'+n1(Y(v))+'" stroke="#1d6fb8" stroke-width="1.4" stroke-dasharray="14 5 3 5"/>';});
+  /* proposed zones in the middle 702 bay (axes C-D) */
+  var midL=X(cx[2]), midR=X(cx[3]), midC=(midL+midR)/2, midW=midR-midL;
+  var stairT=Y(0), stairB=Y(vy[0]), entT=Y(cy[3]), entB=Y(H);
+  s+='<rect x="'+n1(midL)+'" y="'+n1(stairT)+'" width="'+n1(midW)+'" height="'+n1(stairB-stairT)+'" fill="#fbe3ef" fill-opacity="0.94" stroke="#c2187a" stroke-width="2"/>';
+  s+='<rect x="'+n1(midL)+'" y="'+n1(entT)+'" width="'+n1(midW)+'" height="'+n1(entB-entT)+'" fill="#dff0e4" fill-opacity="0.94" stroke="#2e7d4f" stroke-width="2"/>';
   /* outline */
-  s+='<rect x="'+x0+'" y="'+y0+'" width="'+plotW+'" height="'+plotH.toFixed(1)+'" fill="none" stroke="#17324f" stroke-width="2.6"/>';
-  /* axis bubbles: numbers on top, letters on left */
+  s+='<rect x="'+x0+'" y="'+y0+'" width="'+plotW+'" height="'+n1(plotH)+'" fill="none" stroke="#17324f" stroke-width="2.6"/>';
+  /* entrance opening in the bottom wall */
+  var gap=30;
+  s+='<rect x="'+n1(midC-gap)+'" y="'+n1(entB-3.5)+'" width="'+(gap*2)+'" height="7" fill="#dff0e4"/>';
+  [midC-gap,midC+gap].forEach(function(x){
+    s+='<line x1="'+n1(x)+'" y1="'+n1(entB-8)+'" x2="'+n1(x)+'" y2="'+n1(entB+8)+'" stroke="#17324f" stroke-width="2.6"/>';
+  });
+  /* stair flight: treads + up arrow */
+  var fx1=midL+16, fx2=midR-16, fy1=stairT+38, fy2=stairB-12;
+  s+='<rect x="'+n1(fx1)+'" y="'+n1(fy1)+'" width="'+n1(fx2-fx1)+'" height="'+n1(fy2-fy1)+'" fill="#ffffff" stroke="#c2187a" stroke-width="1.6"/>';
+  for(var ty=fy1+9;ty<fy2-2;ty+=9){
+    s+='<line x1="'+n1(fx1)+'" y1="'+n1(ty)+'" x2="'+n1(fx2)+'" y2="'+n1(ty)+'" stroke="#e58abb" stroke-width="1.2"/>';
+  }
+  s+='<line x1="'+n1(midC)+'" y1="'+n1(fy2-5)+'" x2="'+n1(midC)+'" y2="'+n1(fy1+11)+'" stroke="#c2187a" stroke-width="3.5"/>';
+  s+='<polygon points="'+n1(midC)+','+n1(fy1+2)+' '+n1(midC-7.5)+','+n1(fy1+15)+' '+n1(midC+7.5)+','+n1(fy1+15)+'" fill="#c2187a"/>';
+  s+='<text x="'+n1(midC)+'" y="'+n1(stairT+26)+'" text-anchor="middle" font-size="17" font-weight="bold" letter-spacing="1.5" fill="#a31364">STAIRS</text>';
+  /* entrance: label + arrow in from outside */
+  s+='<text x="'+n1(midC)+'" y="'+n1(entT+26)+'" text-anchor="middle" font-size="16.5" font-weight="bold" letter-spacing="1" fill="#1e6b3e">ENTRANCE</text>';
+  s+='<line x1="'+n1(midC)+'" y1="'+n1(entB+54)+'" x2="'+n1(midC)+'" y2="'+n1(entT+46)+'" stroke="#2e7d4f" stroke-width="4"/>';
+  s+='<polygon points="'+n1(midC)+','+n1(entT+33)+' '+n1(midC-8.5)+','+n1(entT+48)+' '+n1(midC+8.5)+','+n1(entT+48)+'" fill="#2e7d4f"/>';
+  /* axis bubbles: letters on top, numbers on the left */
   cx.forEach(function(v,i){
-    s+='<circle cx="'+X(v).toFixed(1)+'" cy="'+(y0-52)+'" r="15" fill="#fffdf7" stroke="#17324f" stroke-width="1.6"/>';
-    s+='<text x="'+X(v).toFixed(1)+'" y="'+(y0-47)+'" text-anchor="middle" font-size="15" font-weight="bold" fill="#17324f">'+(i+1)+'</text>';
+    s+='<circle cx="'+n1(X(v))+'" cy="'+(y0-52)+'" r="15" fill="#fffdf7" stroke="#17324f" stroke-width="1.6"/>';
+    s+='<text x="'+n1(X(v))+'" y="'+(y0-47)+'" text-anchor="middle" font-size="15" font-weight="bold" fill="#17324f">'+"ABCDEF".charAt(i)+'</text>';
   });
   cy.forEach(function(v,j){
-    s+='<circle cx="'+(x0-52)+'" cy="'+Y(v).toFixed(1)+'" r="15" fill="#fffdf7" stroke="#17324f" stroke-width="1.6"/>';
-    s+='<text x="'+(x0-52)+'" y="'+(Y(v)+5).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="bold" fill="#17324f">'+"ABCDEF".charAt(j)+'</text>';
+    s+='<circle cx="'+(x0-52)+'" cy="'+n1(Y(v))+'" r="15" fill="#fffdf7" stroke="#17324f" stroke-width="1.6"/>';
+    s+='<text x="'+(x0-52)+'" y="'+n1(Y(v)+5)+'" text-anchor="middle" font-size="15" font-weight="bold" fill="#17324f">'+(j+1)+'</text>';
   });
   /* segment dimensions: top and left */
   function dimH(xa,xb,y,label,color){
-    var out='<line x1="'+xa.toFixed(1)+'" y1="'+y+'" x2="'+xb.toFixed(1)+'" y2="'+y+'" stroke="'+color+'" stroke-width="1.3"/>';
-    [xa,xb].forEach(function(x){out+='<line x1="'+x.toFixed(1)+'" y1="'+(y-6)+'" x2="'+x.toFixed(1)+'" y2="'+(y+6)+'" stroke="'+color+'" stroke-width="1.3"/>';});
-    out+='<text x="'+((xa+xb)/2).toFixed(1)+'" y="'+(y-7)+'" text-anchor="middle" font-size="14.5" fill="'+color+'">'+label+'</text>';
+    var out='<line x1="'+n1(xa)+'" y1="'+y+'" x2="'+n1(xb)+'" y2="'+y+'" stroke="'+color+'" stroke-width="1.3"/>';
+    [xa,xb].forEach(function(x){out+='<line x1="'+n1(x)+'" y1="'+(y-6)+'" x2="'+n1(x)+'" y2="'+(y+6)+'" stroke="'+color+'" stroke-width="1.3"/>';});
+    out+='<text x="'+n1((xa+xb)/2)+'" y="'+(y-7)+'" text-anchor="middle" font-size="14.5" fill="'+color+'">'+label+'</text>';
     return out;
   }
   function dimV(ya,yb,x,label,color){
-    var out='<line x1="'+x+'" y1="'+ya.toFixed(1)+'" x2="'+x+'" y2="'+yb.toFixed(1)+'" stroke="'+color+'" stroke-width="1.3"/>';
-    [ya,yb].forEach(function(y){out+='<line x1="'+(x-6)+'" y1="'+y.toFixed(1)+'" x2="'+(x+6)+'" y2="'+y.toFixed(1)+'" stroke="'+color+'" stroke-width="1.3"/>';});
-    out+='<text x="'+(x-9)+'" y="'+((ya+yb)/2).toFixed(1)+'" text-anchor="middle" font-size="14.5" fill="'+color+'" transform="rotate(-90 '+(x-9)+' '+((ya+yb)/2).toFixed(1)+')">'+label+'</text>';
+    var out='<line x1="'+x+'" y1="'+n1(ya)+'" x2="'+x+'" y2="'+n1(yb)+'" stroke="'+color+'" stroke-width="1.3"/>';
+    [ya,yb].forEach(function(y){out+='<line x1="'+(x-6)+'" y1="'+n1(y)+'" x2="'+(x+6)+'" y2="'+n1(y)+'" stroke="'+color+'" stroke-width="1.3"/>';});
+    out+='<text x="'+(x-9)+'" y="'+n1((ya+yb)/2)+'" text-anchor="middle" font-size="14.5" fill="'+color+'" transform="rotate(-90 '+(x-9)+' '+n1((ya+yb)/2)+')">'+label+'</text>';
     return out;
   }
   hx.forEach(function(v,i){s+=dimH(X(cx[i]),X(cx[i+1]),y0-22,v,"#41607f");});
   vy.forEach(function(v,j){s+=dimV(Y(cy[j]),Y(cy[j+1]),x0-22,v,"#41607f");});
-  /* overall dimensions: bottom and right, in red */
-  s+=dimH(X(0),X(W),y0+plotH+34,"2012 cm = 20.12 m","#c8452c");
+  /* overall dimensions: bottom (below the entrance arrow) and right, in red */
+  s+=dimH(X(0),X(W),y0+plotH+88,"2302 cm = 23.02 m","#c8452c");
   var oy=y0+plotH/2;
-  s+='<line x1="'+(x0+plotW+30)+'" y1="'+Y(0).toFixed(1)+'" x2="'+(x0+plotW+30)+'" y2="'+Y(H).toFixed(1)+'" stroke="#c8452c" stroke-width="1.3"/>';
-  [Y(0),Y(H)].forEach(function(y){s+='<line x1="'+(x0+plotW+24)+'" y1="'+y.toFixed(1)+'" x2="'+(x0+plotW+36)+'" y2="'+y.toFixed(1)+'" stroke="#c8452c" stroke-width="1.3"/>';});
-  s+='<text x="'+(x0+plotW+48)+'" y="'+oy.toFixed(1)+'" text-anchor="middle" font-size="14.5" fill="#c8452c" transform="rotate(-90 '+(x0+plotW+48)+' '+oy.toFixed(1)+')">2302 cm = 23.02 m</text>';
+  s+='<line x1="'+(x0+plotW+30)+'" y1="'+n1(Y(0))+'" x2="'+(x0+plotW+30)+'" y2="'+n1(Y(H))+'" stroke="#c8452c" stroke-width="1.3"/>';
+  [Y(0),Y(H)].forEach(function(y){s+='<line x1="'+(x0+plotW+24)+'" y1="'+n1(y)+'" x2="'+(x0+plotW+36)+'" y2="'+n1(y)+'" stroke="#c8452c" stroke-width="1.3"/>';});
+  s+='<text x="'+(x0+plotW+48)+'" y="'+n1(oy)+'" text-anchor="middle" font-size="14.5" fill="#c8452c" transform="rotate(-90 '+(x0+plotW+48)+' '+n1(oy)+')">2012 cm = 20.12 m</text>';
   s+="</svg>";
   $("axisSvg").innerHTML=s;
 
   /* cumulative table */
   var rows="";
-  cx.forEach(function(v,i){rows+="<tr><td>Axis "+(i+1)+'</td><td class="num">'+v+'</td><td class="num">'+fmt(v/100,2)+"</td></tr>";});
-  cy.forEach(function(v,j){rows+="<tr><td>Axis "+"ABCDEF".charAt(j)+'</td><td class="num">'+v+'</td><td class="num">'+fmt(v/100,2)+"</td></tr>";});
+  cx.forEach(function(v,i){rows+="<tr><td>Axis "+"ABCDEF".charAt(i)+'</td><td class="num">'+v+'</td><td class="num">'+fmt(v/100,2)+"</td></tr>";});
+  cy.forEach(function(v,j){rows+="<tr><td>Axis "+(j+1)+'</td><td class="num">'+v+'</td><td class="num">'+fmt(v/100,2)+"</td></tr>";});
   $("cumBody").innerHTML=rows;
 
   /* ---------- layers ---------- */
@@ -704,7 +733,7 @@
   checklist("decisionList","decisionBar","decisionLabel",[
     {t:"Building use",d:"What is the building for, floor by floor?"},
     {t:"Floor height",d:"Needed before the stair can be drawn."},
-    {t:"Stair position and size",d:"Where it sits on the grid, and how wide."},
+    {t:"Stair + entrance position — confirm",d:"Proposed on the sketch: entrance at the bottom, stairs at the top of the middle 702 bay (axes C–D). Confirm the exact place and how wide each one is."},
     {t:"Lift — yes or no?",d:"And if yes, where the shaft goes."},
     {t:"Rooms per floor",d:"Which rooms on ground, first, second, third."},
     {t:"Wall thickness",d:"External and internal walls."},
@@ -716,10 +745,10 @@
     {t:"Four door materials",d:"Confirm each material for the DOOR layers."}
   ],"decided");
   checklist("taskList","taskBar","taskLabel",[
-    {t:"Set up the axis grid",d:"GRID layer, 503 × 4 across, 600+200+702+200+600 down."},
+    {t:"Set up the axis grid",d:"GRID layer, 600+200+702+200+600 across, 503 × 4 down."},
     {t:"Draw the walls",d:"WALL, WALL WOOD, WALL STEEL, WALL ACOUSTIC, WALL PARAPET."},
     {t:"Doors and windows",d:"Four door types; same windows on ground, first, second."},
-    {t:"Stairs",d:"STAIR layer, hidden lines on HIDDEN."},
+    {t:"Stairs",d:"STAIR layer, hidden lines on HIDDEN. Proposed at the top of the middle 702 bay; entrance at the bottom of the same bay."},
     {t:"Hatching",d:"HATCH FLOOR, HATCH WALL, HATCH TOILET, HATCH GRASS."},
     {t:"Text and dimensions",d:"TEXT layer — room names, sizes, axis labels."},
     {t:"Check layers",d:"Compare with this page; fix together Monday or Tuesday."},
@@ -732,7 +761,8 @@
       "GROUP 1 — 4-FLOOR BUILDING (AutoCAD assignment)",
       "Members: Last void | K, Hamza, ABREHAM, Abna, Edl (owner), yosa 16, meli",
       "",
-      "Axis grid (cm): across 503+503+503+503 = 2012 (20.12 m); down 600+200+702+200+600 = 2302 (23.02 m)",
+      "Axis grid (cm): across 600+200+702+200+600 = 2302 (23.02 m); down 503+503+503+503 = 2012 (20.12 m)",
+      "Proposed: entrance at the bottom and stairs at the top of the middle 702 bay (axes C-D) - group to confirm.",
       "Footprint: 463.16 m² per floor, 1,852.65 m² for 4 floors",
       "",
       "Layers: everyone uses the same standard (GRID, WALL, WINDOW, STAIR, TEXT, HIDDEN, HATCH layers...). 25 layers in the file. Personal layers: HATCH GRASS, GLASS SCREEN, WALL ACOUSTIC (and maybe WALL STEEL).",
@@ -783,7 +813,7 @@
   }
   ["areaL","areaW","areaF"].forEach(function(id){$(id).addEventListener("input",areaCalc);});
   $("areaPreset").addEventListener("click",function(){
-    $("areaL").value="20.12";$("areaW").value="23.02";$("areaF").value="4";areaCalc();
+    $("areaL").value="23.02";$("areaW").value="20.12";$("areaF").value="4";areaCalc();
   });areaCalc();
 
   function unitCalc(){
