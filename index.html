@@ -1967,8 +1967,8 @@
   .slab::before{left:auto}
 
   /* ============================================================
-     GROUP CHAT page — choose your name, send, reply with quote.
-     Saved on this phone only (GitHub copy). Same cyber glass look.
+     GROUP CHAT page — choose your name, send, reply with quote,
+     react. Shared for everyone (Supabase). Same cyber glass look.
      ============================================================ */
   html[data-page="chat"] main>section:not(#group-chat){display:none}
   html[data-page="chat"] [data-page-only]:not([data-page-only="chat"]){display:none!important}
@@ -2081,6 +2081,15 @@
     .gc-card{padding:14px 12px}
     .gc-send{padding:12px 18px}
   }
+  .gc-tools{flex-wrap:wrap;align-items:center}
+  .gc-tools button.gc-react{border:1px solid var(--line);background:var(--sheet);
+    color:var(--ink);min-height:38px;padding:5px 11px;font-size:.95rem}
+  .gc-tools button.gc-react:hover{border-color:var(--blue);background:var(--sky2)}
+  .gc-tools button.gc-react[aria-pressed="true"]{color:#fff;border-color:transparent;
+    background:linear-gradient(92deg,#0e7490,#7c3aed);
+    box-shadow:0 0 12px var(--glow-cyan),0 0 18px var(--glow-violet)}
+  .gc-tag{border:1px solid var(--line);border-radius:999px;padding:1px 9px;
+    font-size:.78rem;font-weight:600;color:var(--ink2);background:var(--sky2)}
   @media print{.gc-composer,.gc-bar,.gc-tools,.gc-who{display:none!important}}
 
 </style>
@@ -2733,12 +2742,12 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   </div>
 
 
-  <!-- Group chat: send + reply, saved on this phone only -->
+  <!-- Group chat: send + reply + react, shared for everyone (Supabase) -->
   <section id="group-chat">
     <div class="sec-head"><span class="sec-no">💬</span><h2 data-am="የቡድን ቻት">Group chat</h2></div>
     <p class="lede" data-am="መልእክት ይጻፉ። ለማንኛውም መልእክት «መልስ» ይንኩ — መልስዎ የቀደመውን መልእክት ያሳያል።">Write a message. Tap Reply on any message — your reply shows the message you answered.</p>
     <div class="gc-card">
-      <p class="gc-note" data-am="⚠ በዚህ የGitHub ቅጂ ላይ ቻቱ በዚህ ስልክ ላይ ብቻ ይቀመጣል — ሌሎች አባላት እነዚህን መልእክቶች እዚህ ማየት አይችሉም። «ቻቱን ቅዳ» ንክተው ወደ ቡድን ቻት መተግበሪያዎ ይለጥፉ። ሁሉም የሚያየው እና አብሮ የሚመልስበት ቻት በሚቀየረው (editable) ሃብ ውስጥ አለ።">⚠ On this GitHub copy, chat is saved on this phone only — other members cannot see these messages here. Tap Copy chat and paste it into your group chat app to share. For chat everyone can see and reply to together, use the shared chat in the editable hub.</p>
+      <p class="gc-note" id="gcNote">🌐 Shared chat — connecting… everyone who opens this link sees the same messages and can reply and react.</p>
       <p class="gc-who-label" id="gcWhoLabel" data-am="እርስዎ ማን ነዎት? ስምዎን ይምረጡ:">Who are you? Choose your name:</p>
       <div class="gc-who" id="gcWho" role="group" aria-labelledby="gcWhoLabel"></div>
       <div class="gc-bar">
@@ -2759,7 +2768,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
           <textarea id="gcInput" rows="2" maxlength="1000" placeholder="Write a message…" autocomplete="off"></textarea>
           <button class="gc-send" type="submit" id="gcSend" data-am="ላክ">Send</button>
         </form>
-        <p class="gc-hint" data-am="Enter = ላክ · Shift+Enter = አዲስ መስመር · በዚህ ስልክ ላይ ይቀመጣል ✓">Enter = send · Shift+Enter = new line · Saved on this phone ✓</p>
+        <p class="gc-hint" data-am="Enter = ላክ · Shift+Enter = አዲስ መስመር · ለሁሉም የጋራ 🌐">Enter = send · Shift+Enter = new line · Shared for everyone 🌐</p>
       </div>
     </div>
   </section>
@@ -3190,7 +3199,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     {k:["dark mode","light mode","dark theme","night mode"],a:"Tap the **🌙 Dark / ☀️ Light** button at the top of the page (in the menu bar) to switch the whole hub."},
     {k:["hello","hi ","hey","selam","salam"],a:"Hello! Ask me about **layers, floors, the stair, axis sizes, scale, tasks** or AutoCAD tips. Or tap a question below."},
     {k:["thank","thanks","okay"],a:"You are welcome! Ask me anything else about the assignment — layers, floors, stair, scale…"},
-    {k:["group chat","reply","message the group","chat with the group","send message"],a:"Open [Group Chat](#chat): choose your name, write a message, and tap **Reply** on any message to answer it with a quote. On this GitHub copy the chat is **saved on this phone only** — tap **Copy chat** to paste it into your group chat app. Shared chat for everyone is in the editable hub."},
+    {k:["group chat","reply","message the group","chat with the group","send message"],a:"Open [Group Chat](#chat): choose your name, write a message, and tap **Reply** on any message to answer it with a quote, or tap 👍 ❤️ 😂 🎉 to react. The chat is **shared for everyone** — anyone who opens this link sees the same messages, and new ones appear by themselves every few seconds. If you are offline, your message is saved on your phone and sends by itself when you are back online."},
     {k:["who are you","are you ai","real ai","chatgpt"],a:"I am the **simple AI assistant built into this hub**. I answer instantly from Group 1's own assignment information — no account, no waiting. For new decisions, the group and **Edl, the leader**, decide together."},
     {k:["help","what can you do","menu","options"],a:"I can help with:\n• **Layers** — “which layer for doors?”\n• **Floors & rooms** — “third floor rooms”\n• **Stair** — “UP or DN?”\n• **Sizes** — axis, column, wall, scale\n• **Tasks & decisions** — what to do next\n• **AutoCAD tips** and quick calculations — “2302 cm at 1:50”\n\nPages: **Home** (deadline, members, tasks) · **Plans** (axis, floors, layers) · **Chat** (message + reply) · **Tools** (calculators, print, links) — tap the buttons at the bottom."}
   ];
@@ -3530,7 +3539,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       '<span class="mc-go">Open Tools →</span></span></a>'+
     '<a class="menu-card" href="#chat"><span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>'+
       '<span class="mc-title">Group Chat</span>'+
-      '<span class="mc-text">Message + reply · saved on this phone</span>'+
+      '<span class="mc-text">Message + reply + react · shared for everyone</span>'+
       '<span class="mc-go">Open Chat →</span></span></a>'+
     '<button type="button" class="menu-card ask" data-ask-ai><span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>'+
       '<span class="mc-title">Ask AI</span>'+
@@ -4503,10 +4512,13 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
 </script>
 
 <script>
-/* ---------- Group chat: send + reply, saved on this phone ----------
-   GitHub copy = this phone only (localStorage). Copy chat / Share
-   sends the words to the real group chat app. Shared chat for
-   everyone lives in the editable hub. */
+/* ---------- Group chat: SHARED for everyone (Supabase) ----------
+   Messages live in the free Supabase table public.messages, so
+   everyone who opens this link sees the same chat and can reply
+   and react. The publishable key below is public by design (it is
+   the browser key; row-level security on the table decides access).
+   If the phone is offline, new messages are saved on this phone
+   and sent automatically when the connection comes back. */
 (function(){
   "use strict";
   function $(id){return document.getElementById(id);}
@@ -4519,10 +4531,15 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     {name:"yosa 16",color:"#2e7d4f"},
     {name:"meli",color:"#c2557a"}
   ];
+  var EMOJIS=["👍","❤️","😂","🎉"];
+  var SB_URL="https://cswzpefellxkhrxocjby.supabase.co";
+  var SB_KEY="sb_publishable_pQ45_VqztToPByTrPHuP2w_QkeGtQVD";
+  var API=SB_URL+"/rest/v1/messages";
   var KEY_MSG="group1-hub-groupchat-messages",
       KEY_NAME="group1-hub-groupchat-name";
   var whoEl=$("gcWho"),listEl=$("gcList"),countEl=$("gcCount"),
       statusEl=$("gcStatus"),form=$("gcForm"),input=$("gcInput"),
+      noteEl=$("gcNote"),
       replyBox=$("gcReplying"),replyText=$("gcReplyText");
   if(!whoEl||!listEl||!form)return;
 
@@ -4530,7 +4547,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   function t(en,amText){return am()?amText:en;}
   function member(name){
     for(var i=0;i<MEMBERS.length;i++)if(MEMBERS[i].name===name)return MEMBERS[i];
-    return MEMBERS[0];
+    return {name:name,color:"#33566e"};
   }
   function load(key,fallback){
     try{var v=localStorage.getItem(key);return v===null?fallback:v;}
@@ -4543,26 +4560,74 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   var myName=load(KEY_NAME,MEMBERS[0].name);
   if(!MEMBERS.some(function(m){return m.name===myName;}))myName=MEMBERS[0].name;
 
+  /* reactions are stored as {"👍":["Hamza","meli"], ...} */
+  function normReactions(r){
+    var out={};
+    if(!r)return out;
+    if(typeof r==="string"){try{r=JSON.parse(r);}catch(e){return out;}}
+    if(Array.isArray(r)){
+      r.forEach(function(x){
+        if(typeof x==="string"){out[x]=out[x]||[];out[x].push("");}
+        else if(x&&x.emoji){out[x.emoji]=out[x.emoji]||[];out[x.emoji].push(x.name||"");}
+      });
+      return out;
+    }
+    if(typeof r==="object"){
+      Object.keys(r).forEach(function(k){
+        var v=r[k];
+        if(Array.isArray(v))out[k]=v.map(function(n){return String(n);});
+        else if(typeof v==="number"){out[k]=[];for(var i=0;i<v;i++)out[k].push("");}
+        else if(typeof v==="string")out[k]=[v];
+      });
+    }
+    return out;
+  }
+  function cleanMsg(m){
+    if(!m||typeof m.text!=="string"||!m.text.trim())return null;
+    var author=typeof m.author==="string"&&m.author?m.author:
+               (typeof m.name==="string"&&m.name?m.name:"");
+    if(!author)return null;
+    return {
+      id:String(m.id||("m"+Date.now().toString(36)+Math.random().toString(36).slice(2,7))),
+      author:author,
+      text:m.text.slice(0,1000),
+      ts:typeof m.ts==="number"?m.ts:(Date.parse(m.created_at)||Date.now()),
+      replyTo:(m.replyTo&&typeof m.replyTo==="object")?m.replyTo:null,
+      reactions:normReactions(m.reactions),
+      pending:!!m.pending,
+      local:!!m.local
+    };
+  }
+
+  /* Start from what this phone saved last time (shared cache +
+     offline messages), then refresh from Supabase. Old messages
+     from before shared chat stay "this phone only" — they are
+     never uploaded without the writer sending them again. */
   var messages=[];
   try{
     var parsed=JSON.parse(load(KEY_MSG,"[]"));
-    if(Array.isArray(parsed))messages=parsed.filter(function(m){
-      return m&&typeof m.text==="string"&&m.text.trim()&&
-        MEMBERS.some(function(x){return x.name===m.author;});
-    }).slice(-500);
+    if(Array.isArray(parsed))messages=parsed.map(function(m){
+      var c=cleanMsg(m);
+      if(c&&!c.pending&&/^m[0-9a-z]+$/i.test(c.id)&&!m.shared)c.local=true;
+      return c;
+    }).filter(Boolean).slice(-500);
   }catch(e){messages=[];}
 
   var replying=null, clearArmed=false, clearTimer=null, statusTimer=null;
+  var sharedOk=null; /* null = checking, true = shared, false = offline */
+  var flushing=false, reactBusy={};
 
-  function setStatus(msg){
+  function setStatus(msg,keep){
     statusEl.textContent=msg||"";
     clearTimeout(statusTimer);
-    if(msg)statusTimer=setTimeout(function(){statusEl.textContent="";},4500);
+    if(msg&&!keep)statusTimer=setTimeout(function(){statusEl.textContent="";},5000);
   }
   function persist(){
-    if(!save(KEY_MSG,JSON.stringify(messages.slice(-500))))
-      setStatus(t("⚠ This phone could not save the chat (storage blocked/full).",
-                  "⚠ ስልኩ ቻቱን ማስቀመጥ አልቻለም።"));
+    save(KEY_MSG,JSON.stringify(messages.slice(-500).map(function(m){
+      return {id:m.id,author:m.author,text:m.text,ts:m.ts,replyTo:m.replyTo,
+              reactions:m.reactions,pending:m.pending,local:m.local,
+              shared:!m.local&&!m.pending};
+    })));
   }
   function fmtTime(ts){
     var d=new Date(ts),now=new Date();
@@ -4573,6 +4638,161 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   function short(text,n){
     text=String(text).replace(/\s+/g," ").trim();
     return text.length>n?text.slice(0,n-1)+"…":text;
+  }
+  function updateNote(){
+    if(!noteEl)return;
+    if(sharedOk===true){
+      noteEl.textContent=t(
+        "🌐 Shared chat — everyone who opens this link sees the same messages and can reply and react. New messages appear by themselves every few seconds.",
+        "🌐 የጋራ ቻት — ይህን አገናኝ የሚከፍት ሁሉ ተመሳሳይ መልእክቶችን ያያል፣ መመለስም ይችላል። አዳዲስ መልእክቶች በራሳቸው ይታያሉ።");
+    }else if(sharedOk===false){
+      noteEl.textContent=t(
+        "⚠ No connection to the shared chat right now — you are seeing messages saved on this phone. New messages will be saved here and sent automatically when you are back online.",
+        "⚠ አሁን ከጋራ ቻቱ ጋር ግንኙነት የለም — በዚህ ስልክ ላይ የተቀመጡ መልእክቶችን እያዩ ነው። አዳዲስ መልእክቶች እዚህ ይቀመጣሉ፣ ግንኙነት ሲመለስ በራሳቸው ይላካሉ።");
+    }else{
+      noteEl.textContent=t(
+        "🌐 Shared chat — connecting… everyone who opens this link sees the same messages and can reply and react.",
+        "🌐 የጋራ ቻት — በመገናኘት ላይ… ይህን አገናኝ የሚከፍት ሁሉ ተመሳሳይ መልእክቶችን ያያል።");
+    }
+  }
+
+  /* ----- Supabase REST ----- */
+  function api(path,opts){
+    opts=opts||{};
+    var headers={"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY};
+    if(opts.body!==undefined)headers["Content-Type"]="application/json";
+    if(opts.prefer)headers["Prefer"]=opts.prefer;
+    return fetch(API+path,{
+      method:opts.method||"GET",
+      headers:headers,
+      body:opts.body!==undefined?JSON.stringify(opts.body):undefined
+    }).then(function(res){
+      return res.text().then(function(txt){
+        var data=null;
+        try{data=txt?JSON.parse(txt):null;}catch(e){data=null;}
+        if(!res.ok){
+          var err=new Error("HTTP "+res.status);
+          err.status=res.status;err.data=data;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+  function parseReply(raw,byId){
+    if(raw===null||raw===undefined||raw==="")return null;
+    if(typeof raw==="object"){
+      if(raw.author&&raw.text)return {id:String(raw.id||""),author:String(raw.author),text:String(raw.text)};
+      if(raw.name&&raw.text)return {id:String(raw.id||""),author:String(raw.name),text:String(raw.text)};
+      return null;
+    }
+    var s=String(raw);
+    if(byId[s])return {id:s,author:byId[s].author,text:byId[s].text};
+    try{
+      var o=JSON.parse(s);
+      if(o&&typeof o==="object")return parseReply(o,byId);
+    }catch(e){}
+    return null;
+  }
+  function rowsToMsgs(rows){
+    var byId={},msgs=[];
+    rows.forEach(function(row){
+      var c=cleanMsg({id:row.id,author:row.name,text:row.text,
+                      created_at:row.created_at,reactions:row.reactions});
+      if(!c)return;
+      c._replyRaw=row.reply_to;
+      byId[c.id]=c;msgs.push(c);
+    });
+    msgs.forEach(function(c){
+      c.replyTo=parseReply(c._replyRaw,byId);
+      delete c._replyRaw;
+    });
+    return msgs;
+  }
+  function signature(list){
+    return JSON.stringify(list.map(function(m){
+      return [m.id,m.author,m.text,m.pending?1:0,m.local?1:0,
+              m.replyTo?m.replyTo.id+"|"+m.replyTo.text:"",
+              m.reactions];
+    }));
+  }
+  function fetchRemote(){
+    return api("?select=id,name,text,reply_to,reactions,created_at"+
+               "&order=created_at.desc&limit=200")
+    .then(function(rows){
+      if(!Array.isArray(rows))rows=[];
+      var remote=rowsToMsgs(rows.slice().reverse());
+      var localOnly=messages.filter(function(m){return m.local||m.pending;});
+      var merged=remote.concat(localOnly);
+      merged.sort(function(a,b){return a.ts-b.ts;});
+      merged=merged.slice(-500);
+      var changed=signature(merged)!==signature(messages);
+      var grew=merged.length>messages.length;
+      messages=merged;
+      var wasOk=sharedOk;
+      sharedOk=true;updateNote();persist();
+      if(changed){
+        var nearBottom=(window.innerHeight+window.scrollY)>
+                       (document.documentElement.scrollHeight-320);
+        renderList(grew&&nearBottom&&
+                   document.documentElement.getAttribute("data-page")==="chat");
+      }else{
+        renderCount();
+      }
+      if(wasOk===false)
+        setStatus(t("✓ Back online — shared chat connected.",
+                    "✓ ግንኙነት ተመልሷል — የጋራ ቻቱ ተገናኝቷል።"));
+      flushOutbox();
+      return true;
+    })
+    .catch(function(){
+      if(sharedOk!==false){
+        sharedOk=false;updateNote();renderCount();
+      }
+      return false;
+    });
+  }
+  function insertRemote(m){
+    /* reply_to holds the id (a number) of the message answered,
+       or null. A reply to a still-queued offline message syncs
+       after it, so its id has been swapped to the shared id. */
+    var replyId=null;
+    if(m.replyTo&&m.replyTo.id&&/^\d+$/.test(String(m.replyTo.id)))
+      replyId=Number(m.replyTo.id);
+    return api("",{method:"POST",
+      body:{name:m.author,text:m.text,reply_to:replyId,reactions:m.reactions},
+      prefer:"return=representation"})
+    .then(function(rows){
+      if(Array.isArray(rows)&&rows[0])return rowsToMsgs([rows[0]])[0];
+      return null;
+    });
+  }
+  function flushOutbox(){
+    if(flushing)return Promise.resolve(false);
+    var next=null;
+    for(var i=0;i<messages.length;i++)
+      if(messages[i].pending){next=messages[i];break;}
+    if(!next)return Promise.resolve(true);
+    flushing=true;
+    return insertRemote(next).then(function(saved){
+      flushing=false;
+      var oldId=next.id;
+      if(saved){
+        next.id=saved.id;next.ts=saved.ts;
+        if(saved.replyTo)next.replyTo=saved.replyTo;
+        next.reactions=saved.reactions;
+      }
+      next.pending=false;next.local=false;
+      messages.forEach(function(m){
+        if(m.replyTo&&m.replyTo.id===oldId)m.replyTo.id=next.id;
+      });
+      sharedOk=true;updateNote();persist();renderList(false);
+      return flushOutbox();
+    }).catch(function(){
+      flushing=false;
+      if(sharedOk!==false){sharedOk=false;updateNote();renderCount();}
+      return false;
+    });
   }
 
   /* ----- name chips ----- */
@@ -4598,11 +4818,21 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   }
 
   /* ----- message list ----- */
+  function renderCount(){
+    var pending=messages.filter(function(m){return m.pending;}).length;
+    if(messages.length===0){
+      countEl.textContent=t("No messages yet","እስካሁን መልእክት የለም");
+      return;
+    }
+    countEl.textContent=messages.length+" "+
+      t(messages.length===1?"message":"messages","መልእክቶች")+" · "+
+      (sharedOk===false
+        ? t("offline — saved on this phone","ከመስመር ውጭ — በዚህ ስልክ ላይ ተቀምጧል")
+        : t("shared for everyone 🌐","ለሁሉም የጋራ 🌐"))+
+      (pending?" · "+pending+" "+t("waiting to send ⏳","ለመላክ በመጠበቅ ላይ ⏳"):"");
+  }
   function renderList(scrollToLast){
-    countEl.textContent=messages.length===0
-      ? t("No messages yet","እስካሁን መልእክት የለም")
-      : messages.length+" "+t(messages.length===1?"message":"messages","መልእክቶች")+
-        " · "+t("saved on this phone ✓","በዚህ ስልክ ላይ ተቀምጧል ✓");
+    renderCount();
     listEl.innerHTML="";
     if(messages.length===0){
       var empty=document.createElement("div");
@@ -4611,8 +4841,8 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       b.textContent=t("No messages yet","እስካሁን መልእክት የለም");
       empty.appendChild(b);
       empty.appendChild(document.createTextNode(
-        t("Choose your name above, write the first message below, and tap Send. Tap Reply on a message to answer it.",
-          "ከላይ ስምዎን ይምረጡ፣ ከታች የመጀመሪያውን መልእክት ይጻፉ፣ «ላክ» ይንኩ። ለመመለስ «መልስ» ይንኩ።")));
+        t("Choose your name above, write the first message below, and tap Send. Everyone with this link will see it. Tap Reply on a message to answer it.",
+          "ከላይ ስምዎን ይምረጡ፣ ከታች የመጀመሪያውን መልእክት ይጻፉ፣ «ላክ» ይንኩ። ይህን አገናኝ ያለው ሁሉ ያየዋል። ለመመለስ «መልስ» ይንኩ።")));
       listEl.appendChild(empty);
       return;
     }
@@ -4632,6 +4862,13 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       var who=document.createElement("b");who.textContent=m.author;
       var when=document.createElement("span");when.textContent=fmtTime(m.ts);
       meta.appendChild(who);meta.appendChild(when);
+      if(m.pending||m.local){
+        var tag=document.createElement("span");tag.className="gc-tag";
+        tag.textContent=m.pending
+          ? t("⏳ sending…","⏳ በመላክ ላይ…")
+          : t("📱 this phone only","📱 በዚህ ስልክ ላይ ብቻ");
+        meta.appendChild(tag);
+      }
       body.appendChild(meta);
 
       var bubble=document.createElement("div");bubble.className="gc-bubble";
@@ -4652,25 +4889,32 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       body.appendChild(bubble);
 
       var tools=document.createElement("div");tools.className="gc-tools";
+      EMOJIS.forEach(function(emoji){
+        var names=m.reactions[emoji]||[];
+        var rb=document.createElement("button");
+        rb.type="button";rb.className="gc-react";
+        rb.setAttribute("aria-pressed",names.indexOf(myName)>=0?"true":"false");
+        rb.setAttribute("aria-label",t("React ","ምላሽ ስጥ ")+emoji);
+        rb.textContent=emoji+(names.length?" "+names.length:"");
+        rb.addEventListener("click",function(){toggleReact(m,emoji);});
+        tools.appendChild(rb);
+      });
       var replyBtn=document.createElement("button");
       replyBtn.type="button";replyBtn.textContent="↩ "+t("Reply","መልስ");
       replyBtn.addEventListener("click",function(){startReply(m);});
       var copyBtn=document.createElement("button");
       copyBtn.type="button";copyBtn.textContent=t("Copy","ቅዳ");
       copyBtn.addEventListener("click",function(){
-        copyText(messageText(m),t("✓ Message copied — paste it in your group chat app.",
-                                   "✓ መልእክቱ ተቅድቷል — ወደ ቡድን ቻት ይለጥፉ።"));
+        copyText(messageText(m),t("✓ Message copied.","✓ መልእክቱ ተቅድቷል።"));
       });
-      var delBtn=document.createElement("button");
-      delBtn.type="button";delBtn.className="gc-del";
-      delBtn.textContent=t("Delete","ሰርዝ");
-      delBtn.addEventListener("click",function(){
-        messages=messages.filter(function(x){return x.id!==m.id;});
-        if(replying&&replying.id===m.id)cancelReply();
-        persist();renderList(false);
-        setStatus(t("Message deleted from this phone.","መልእክቱ ከዚህ ስልክ ተሰርዟል።"));
-      });
-      tools.appendChild(replyBtn);tools.appendChild(copyBtn);tools.appendChild(delBtn);
+      tools.appendChild(replyBtn);tools.appendChild(copyBtn);
+      if(m.pending||m.local){
+        var delBtn=document.createElement("button");
+        delBtn.type="button";delBtn.className="gc-del";
+        delBtn.textContent=t("Delete","ሰርዝ");
+        delBtn.addEventListener("click",function(){deleteMsg(m);});
+        tools.appendChild(delBtn);
+      }
       body.appendChild(tools);
       row.appendChild(body);
       listEl.appendChild(row);
@@ -4682,16 +4926,73 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   }
 
   function jumpTo(id){
-    var el=listEl.querySelector('[data-mid="'+id+'"]');
+    var el=id?listEl.querySelector('[data-mid="'+id+'"]'):null;
     if(!el){
-      setStatus(t("That message is not on this phone any more.",
-                  "ያ መልእክት በዚህ ስልክ ላይ የለም።"));
+      setStatus(t("That message is not in the chat any more.",
+                  "ያ መልእክት በቻቱ ውስጥ የለም።"));
       return;
     }
     el.scrollIntoView({behavior:"smooth",block:"center"});
     el.classList.remove("gc-flash");void el.offsetWidth;
     el.classList.add("gc-flash");
     setTimeout(function(){el.classList.remove("gc-flash");},1400);
+  }
+
+  /* ----- reactions (shared) ----- */
+  function toggled(reactions,emoji){
+    var out=normReactions(JSON.parse(JSON.stringify(reactions||{})));
+    var names=out[emoji]||[];
+    var i=names.indexOf(myName);
+    if(i>=0)names.splice(i,1);else names.push(myName);
+    if(names.length)out[emoji]=names;else delete out[emoji];
+    return out;
+  }
+  function toggleReact(m,emoji){
+    if(m.pending||m.local){
+      m.reactions=toggled(m.reactions,emoji);
+      persist();renderList(false);
+      return;
+    }
+    if(reactBusy[m.id])return;
+    reactBusy[m.id]=true;
+    var before=m.reactions;
+    m.reactions=toggled(m.reactions,emoji);
+    renderList(false);
+    /* Re-read the row first so two people reacting at the same
+       time do not wipe each other's reaction. */
+    api("?select=reactions&id=eq."+encodeURIComponent(m.id))
+    .then(function(rows){
+      var fresh=(Array.isArray(rows)&&rows[0])
+        ? normReactions(rows[0].reactions) : before;
+      var next=toggled(fresh,emoji);
+      return api("?id=eq."+encodeURIComponent(m.id),
+        {method:"PATCH",body:{reactions:next},prefer:"return=representation"})
+      .then(function(updated){
+        if(Array.isArray(updated)&&updated[0])
+          m.reactions=normReactions(updated[0].reactions);
+        else m.reactions=next;
+      });
+    })
+    .then(function(){
+      delete reactBusy[m.id];
+      sharedOk=true;updateNote();persist();renderList(false);
+    })
+    .catch(function(){
+      delete reactBusy[m.id];
+      m.reactions=before;renderList(false);
+      setStatus(t("⚠ Reaction could not be saved — check your connection and tap again.",
+                  "⚠ ምላሹ ሊቀመጥ አልቻለም — ግንኙነትዎን ይመልከቱና እንደገና ይንኩ።"));
+    });
+  }
+
+  /* ----- delete ----- */
+  function deleteMsg(m){
+    /* Only messages saved on this phone can be deleted here;
+       shared messages stay for everyone. */
+    messages=messages.filter(function(x){return x.id!==m.id;});
+    if(replying&&replying.id===m.id)cancelReply();
+    persist();renderList(false);
+    setStatus(t("Message deleted from this phone.","መልእክቱ ከዚህ ስልክ ተሰርዟል።"));
   }
 
   /* ----- reply ----- */
@@ -4716,16 +5017,26 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     e.preventDefault();
     var text=input.value.trim();
     if(!text){input.focus();return;}
-    messages.push({
+    var msg={
       id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
       author:myName,text:text.slice(0,1000),ts:Date.now(),
-      replyTo:replying
-    });
+      replyTo:replying,reactions:{},pending:true,local:false
+    };
+    messages.push(msg);
     if(messages.length>500)messages=messages.slice(-500);
     input.value="";cancelReply();
     persist();renderList(true);
-    setStatus(t("✓ Sent — saved on this phone. Copy chat to share it with the group.",
-                "✓ ተልኳል — በዚህ ስልክ ላይ ተቀምጧል። ለቡድኑ ለማጋራት ቻቱን ይቅዱ።"));
+    setStatus(t("⏳ Sending…","⏳ በመላክ ላይ…"),true);
+    flushOutbox().then(function(){
+      if(msg.pending){
+        setStatus(t("📱 Saved on this phone — it will send by itself when you are back online.",
+                    "📱 በዚህ ስልክ ላይ ተቀምጧል — ግንኙነት ሲመለስ በራሱ ይላካል።"));
+      }else{
+        setStatus(t("✓ Sent — everyone with this link can see it now.",
+                    "✓ ተልኳል — ይህን አገናኝ ያለው ሁሉ አሁን ያየዋል።"));
+      }
+      fetchRemote();
+    });
     input.focus();
   });
   input.addEventListener("keydown",function(e){
@@ -4736,12 +5047,15 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     }
   });
 
-  /* ----- copy / share / clear ----- */
+  /* ----- copy / share / clear (this phone's copies only) ----- */
   function messageText(m){
     var head=m.replyTo
       ? "↩ Reply to "+m.replyTo.author+": “"+short(m.replyTo.text,140)+"”\n"
       : "";
-    return head+m.author+": "+m.text;
+    var reacts=Object.keys(m.reactions).filter(function(k){
+      return m.reactions[k].length;
+    }).map(function(k){return k+" "+m.reactions[k].length;}).join("  ");
+    return head+m.author+": "+m.text+(reacts?"\n"+reacts:"");
   }
   function chatText(){
     var lines=["Group 1 — Group chat",""];
@@ -4773,8 +5087,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   }
   $("gcCopy").addEventListener("click",function(){
     if(!needMessages())return;
-    copyText(chatText(),t("✓ Chat copied — paste it in your group chat app so everyone sees it.",
-                          "✓ ቻቱ ተቅድቷል — ሁሉም እንዲያየው ወደ ቡድን ቻት ይለጥፉ።"));
+    copyText(chatText(),t("✓ Chat copied.","✓ ቻቱ ተቅድቷል።"));
   });
   $("gcShare").addEventListener("click",function(){
     if(!needMessages())return;
@@ -4784,26 +5097,31 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
         function(){setStatus(t("✓ Shared.","✓ ተጋርቷል።"));},
         function(err){
           if(err&&err.name==="AbortError")return;
-          copyText(text,t("✓ Chat copied — paste it in your group chat app.",
-                          "✓ ቻቱ ተቅድቷል።"));
+          copyText(text,t("✓ Chat copied.","✓ ቻቱ ተቅድቷል።"));
         });
     }else{
-      copyText(text,t("✓ Chat copied — paste it in your group chat app so everyone sees it.",
-                      "✓ ቻቱ ተቅድቷል — ወደ ቡድን ቻት ይለጥፉ።"));
+      copyText(text,t("✓ Chat copied.","✓ ቻቱ ተቅድቷል።"));
     }
   });
   var clearBtn=$("gcClear");
   clearBtn.addEventListener("click",function(){
-    if(!needMessages())return;
+    var localCount=messages.filter(function(m){return m.local||m.pending;}).length;
+    if(!localCount){
+      setStatus(t("Shared messages stay for everyone — Clear only removes messages saved on this phone, and there are none.",
+                  "የጋራ መልእክቶች ለሁሉም ይቆያሉ — «አጽዳ» በዚህ ስልክ ላይ የተቀመጡትን ብቻ ያጠፋል፣ አሁን የሉም።"));
+      return;
+    }
     if(!clearArmed){
       clearArmed=true;clearBtn.classList.add("armed");
-      clearBtn.textContent=t("Tap again to clear","እንደገና ይንኩ");
+      clearBtn.textContent=t("Tap again to clear this phone","እንደገና ይንኩ");
       clearTimer=setTimeout(resetClear,4000);
       return;
     }
     clearTimeout(clearTimer);resetClear();
-    messages=[];cancelReply();persist();renderList(false);
-    setStatus(t("Chat cleared from this phone.","ቻቱ ከዚህ ስልክ ጸድቷል።"));
+    messages=messages.filter(function(m){return !m.local&&!m.pending;});
+    cancelReply();persist();renderList(false);
+    setStatus(t("Messages saved on this phone cleared. Shared messages are still here for everyone.",
+                "በዚህ ስልክ ላይ የተቀመጡ መልእክቶች ጸድተዋል። የጋራ መልእክቶች ለሁሉም አሉ።"));
   });
   function resetClear(){
     clearArmed=false;clearBtn.classList.remove("armed");
@@ -4811,10 +5129,25 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   }
 
   /* re-render dynamic labels when Amharic/English toggles */
-  new MutationObserver(function(){renderWho();renderList(false);resetClear();})
-    .observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  new MutationObserver(function(){
+    updateNote();renderWho();renderList(false);resetClear();
+  }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 
-  renderWho();renderList(false);
+  renderWho();updateNote();renderList(false);
+
+  /* Shared chat: load now, then check for new messages every
+     3 seconds (paused while the tab is hidden). */
+  fetchRemote();
+  setInterval(function(){
+    if(!document.hidden)fetchRemote();
+  },3000);
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden)fetchRemote();
+  });
+  window.addEventListener("online",function(){fetchRemote();});
+  window.addEventListener("offline",function(){
+    sharedOk=false;updateNote();renderCount();
+  });
 })();
 </script>
 </body>
