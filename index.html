@@ -841,13 +841,22 @@
     html[data-theme="dark"] body{background:#fff!important;animation:none}
     html[data-theme="dark"] h1{color:#000;background:none;filter:none}
   }
+
+  /* saved-on-this-phone note */
+  .saved-note{margin:14px 0 0;font-weight:800;color:var(--green)}
+  .saved-note-sub{margin:4px 0 0;color:var(--ink2);font-size:.98rem;line-height:1.55}
+  html[data-theme="dark"] .saved-note{color:#6ee7b7;text-shadow:0 0 12px rgba(52,211,153,.45)}
+  @media print{.saved-note,.saved-note-sub{display:none!important}}
 </style>
 <script>
 /* Pick the starting page before first paint: #home / #plans / #tools,
    or an old section link (#floors, #layers, ...) mapped to its page. */
 (function(){var h=(location.hash||"").slice(1);
 var m={deadline:"home",members:"home",tasks:"home",axis:"plans",floors:"plans",layers:"plans",notes:"plans",calculators:"tools","print-check":"tools",decisions:"tools",links:"tools"};
-document.documentElement.setAttribute("data-page",m[h]||(h==="plans"||h==="tools"?h:"home"));})();
+document.documentElement.setAttribute("data-page",m[h]||(h==="plans"||h==="tools"?h:"home"));
+/* restore dark/light saved on this device, before first paint */
+try{var t=localStorage.getItem("group1-hub-theme");
+if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
 </script>
 </head>
 <body>
@@ -924,6 +933,8 @@ document.documentElement.setAttribute("data-page",m[h]||(h==="plans"||h==="tools
           <div class="overall-top"><span>Overall — all 4 floors</span><output id="overallOut">0%</output></div>
           <div class="big-progress" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallBarWrap"><i id="overallBar"></i></div>
           <p class="session-note" id="overallMsg">Not started yet. First step: axis grid + columns.</p>
+          <p class="saved-note" role="status">Saved on this phone ✓</p>
+          <p class="saved-note-sub">Reload the page — your progress stays. Each phone has its own saved progress; for shared group progress, use the editable link.</p>
           <p style="margin:14px 0 0"><button class="btn primary" type="button" id="copyProgress" style="margin-bottom:0">Copy deadline + progress for group chat</button>
           <span id="copyProgressMsg" role="status" style="color:var(--green);font-weight:600"></span></p>
         </div>
@@ -1210,6 +1221,7 @@ document.documentElement.setAttribute("data-page",m[h]||(h==="plans"||h==="tools
       <div class="progress" aria-hidden="true"><i id="printBar"></i></div>
       <span class="progress-label" id="printLabel">0 of 10 checked</span>
     </div>
+    <p class="saved-note" role="status" style="margin:0 0 14px">Saved on this phone ✓</p>
     <ul class="check" id="printList"></ul>
     <div class="next-step" id="printReady" hidden><b>✅ Ready to plot.</b> All checks done — plot at 1:50 and check the first sheet against this list before printing the rest.</div>
   </section>
@@ -1756,7 +1768,7 @@ You can also tap a question below.</div>
     {k:["offset","trim","extend","array","mirror","command","autocad tip","cad tip","how to draw"],a:"**Quick AutoCAD tips:**\n• **OFFSET** — walls 20 thick, recesses 120 deep\n• **TRIM / EXTEND** — clean wall corners and door openings\n• **ARRAY** — repeat columns, recesses, stair treads (10 treads of 30 per flight)\n• **MIRROR** — B–C strip to D–E strip (check rooms after!)\n• Always check your **current layer** before you draw\n• Save a copy often, and keep the 2007 format"},
     {k:["hatch"],a:"Hatch layers (all lineweight 0.13):\n• **HATCH FLOOR** — rooms\n• **HATCH WALL** — walls\n• **HATCH TOILET** — toilets\n• **HATCH GRASS** — garden green areas\n• **HATCH VERRENDAH** — verandah (spelled VERRENDAH in the file!)"},
     {k:["deadline","when is it due","due date","submit","countdown","days left"],a:"The **deadline is Saturday 2 January 2027** — 6 days from Sunday 27 December 2026.\nSee the live countdown in [Deadline & progress](#deadline). You can change the date there if Edl / the teacher moves it."},
-    {k:["progress","how finished","percent","% done","slider"],a:"Move the **progress sliders** for Ground, First, Second and Third in [Deadline & progress](#deadline) — the overall % updates by itself. Tap **Copy deadline + progress** to send it to the group chat."},
+    {k:["progress","how finished","percent","% done","slider"],a:"Move the **progress sliders** for Ground, First, Second and Third in [Deadline & progress](#deadline) — the overall % updates by itself. It is **saved on this phone ✓**, so reloading keeps your progress (each phone has its own; shared group progress needs the editable link). Tap **Copy deadline + progress** to send it to the group chat."},
     {k:["print checklist","before print","before plot","checklist"],a:"Before plotting, tick the [Print checklist](#print-check): **scale 1:50**, **north down**, axis labels, **25 layers**, **stair UP (no door on 1st/2nd/3rd)**, columns 40×40, room names, dimensions, title block, plot preview."},
     {k:["dark mode","light mode","dark theme","night mode"],a:"Tap the **🌙 Dark / ☀️ Light** button at the top of the page (in the menu bar) to switch the whole hub."},
     {k:["hello","hi ","hey","selam","salam"],a:"Hello! Ask me about **layers, floors, the stair, axis sizes, scale, tasks** or AutoCAD tips. Or tap a question below."},
@@ -1841,20 +1853,52 @@ You can also tap a question below.</div>
   "use strict";
   function $(id){return document.getElementById(id);}
 
-  /* dark / light toggle (follows system first) */
+  /* ---------- saved on this device (localStorage) ----------
+     Progress sliders, print checklist ticks, deadline date and
+     dark/light are loaded on start and saved on every change, so
+     reloading no longer resets them to zero. Each phone/browser
+     keeps its own copy — shared group progress needs the editable
+     link, not this snapshot page. */
+  var savedNotes=document.querySelectorAll(".saved-note");
+  function showSaved(ok){
+    Array.prototype.forEach.call(savedNotes,function(n){
+      n.textContent=ok===false?
+        "⚠️ Could not save on this phone — browser storage is off.":
+        "Saved on this phone ✓";
+    });
+  }
+  function storeGet(key){
+    try{return localStorage.getItem("group1-hub-"+key);}catch(e){return null;}
+  }
+  function storeSet(key,value){
+    try{localStorage.setItem("group1-hub-"+key,value);showSaved(true);return true;}
+    catch(e){showSaved(false);return false;}
+  }
+  function storeGetJSON(key){
+    var raw=storeGet(key);
+    if(!raw)return null;
+    try{return JSON.parse(raw);}catch(e){return null;}
+  }
+
+  /* dark / light toggle (saved choice first, else cyber dark) */
   var toggle=$("themeToggle");
   function setTheme(dark){
     document.documentElement.setAttribute("data-theme",dark?"dark":"light");
     toggle.textContent=dark?"☀️ Light":"🌙 Dark"; toggle.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");
     toggle.setAttribute("aria-pressed",dark?"true":"false");
   }
-  setTheme(true); /* cyber dark by default; toggle = clean light */
+  var savedTheme=storeGet("theme");
+  setTheme(savedTheme?savedTheme==="dark":true); /* cyber dark by default; toggle = clean light */
   toggle.addEventListener("click",function(){
-    setTheme(document.documentElement.getAttribute("data-theme")!=="dark");
+    var dark=document.documentElement.getAttribute("data-theme")!=="dark";
+    setTheme(dark);
+    storeSet("theme",dark?"dark":"light");
   });
 
-  /* deadline countdown */
+  /* deadline countdown (date saved on this device) */
   var dateInput=$("deadlineDate"), timer=null;
+  var savedDeadline=storeGet("deadline");
+  if(savedDeadline&&/^\d{4}-\d{2}-\d{2}$/.test(savedDeadline))dateInput.value=savedDeadline;
   function pad(n){return (n<10?"0":"")+n;}
   function tick(){
     if(!dateInput.value){return;}
@@ -1882,14 +1926,32 @@ You can also tap a question below.</div>
     if(timer)clearInterval(timer);
     if(dateInput.value){tick();timer=setInterval(tick,1000);}
   }
-  dateInput.addEventListener("change",startCountdown);
+  dateInput.addEventListener("input",function(){
+    if(dateInput.value)storeSet("deadline",dateInput.value);
+  });
+  dateInput.addEventListener("change",function(){
+    if(dateInput.value)storeSet("deadline",dateInput.value);
+    startCountdown();
+  });
   $("deadlineClear").addEventListener("click",function(){
-    dateInput.value="2027-01-02";startCountdown();
+    dateInput.value="2027-01-02";storeSet("deadline","2027-01-02");startCountdown();
   });
   startCountdown();
 
-  /* progress per floor */
+  /* progress per floor (saved on this device — reload keeps it) */
   var sliders=Array.prototype.slice.call(document.querySelectorAll("#floorProgress input[type=range]"));
+  var savedProgress=storeGetJSON("progress");
+  if(savedProgress&&typeof savedProgress==="object"){
+    sliders.forEach(function(sl){
+      var v=Number(savedProgress[sl.id]);
+      if(isFinite(v))sl.value=Math.max(0,Math.min(100,v));
+    });
+  }
+  function saveProgress(){
+    var data={};
+    sliders.forEach(function(sl){data[sl.id]=Number(sl.value);});
+    storeSet("progress",JSON.stringify(data));
+  }
   function updateProgress(){
     var total=0;
     sliders.forEach(function(sl){
@@ -1909,7 +1971,10 @@ You can also tap a question below.</div>
       "🎉 All 4 floors at 100% — run the print checklist and plot at 1:50!";
     return overall;
   }
-  sliders.forEach(function(sl){sl.addEventListener("input",updateProgress);});
+  sliders.forEach(function(sl){
+    sl.addEventListener("input",function(){updateProgress();saveProgress();});
+    sl.addEventListener("change",saveProgress);
+  });
   updateProgress();
 
   $("copyProgress").addEventListener("click",function(){
@@ -1949,9 +2014,18 @@ You can also tap a question below.</div>
     {t:"Plot preview checked",d:"Preview before printing: nothing cut off, lines not too light, hatch visible, correct sheet size."}
   ];
   var ul=$("printList");
+  var savedPrint=storeGetJSON("print-checklist");
+  if(!Array.isArray(savedPrint))savedPrint=[];
   ul.innerHTML=items.map(function(it,i){
-    return '<li><label><input type="checkbox" data-i="'+i+'"><span><span class="t">'+it.t+'</span><span class="d">'+it.d+'</span></span></label></li>';
+    return '<li><label><input type="checkbox" data-i="'+i+'"'+(savedPrint.indexOf(i)>-1?" checked":"")+'><span><span class="t">'+it.t+'</span><span class="d">'+it.d+'</span></span></label></li>';
   }).join("");
+  function savePrint(){
+    var checked=[];
+    Array.prototype.forEach.call(ul.querySelectorAll("input"),function(b){
+      if(b.checked)checked.push(Number(b.getAttribute("data-i")));
+    });
+    storeSet("print-checklist",JSON.stringify(checked));
+  }
   function updatePrint(){
     var boxes=ul.querySelectorAll("input"),done=0;
     Array.prototype.forEach.call(boxes,function(b){
@@ -1962,7 +2036,7 @@ You can also tap a question below.</div>
     $("printLabel").textContent=done+" of "+items.length+" checked";
     $("printReady").hidden=done!==items.length;
   }
-  ul.addEventListener("change",updatePrint);updatePrint();
+  ul.addEventListener("change",function(){updatePrint();savePrint();});updatePrint();
 })();
 </script>
 
