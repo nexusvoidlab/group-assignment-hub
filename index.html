@@ -376,15 +376,15 @@
   <!-- Deadline + progress -->
   <section id="deadline">
     <div class="sec-head"><span class="sec-no">★</span><h2>Deadline &amp; progress</h2></div>
-    <p class="lede">Set the submission date when the group knows it — the countdown starts at once. Then move each floor slider as the drawing grows.</p>
+    <p class="lede">Deadline: <b>Saturday 2 January 2027</b> — 6 days from Sunday 27 December 2026. The countdown is running. Move each floor slider as the drawing grows.</p>
     <div class="dash">
       <div class="deadline-card">
         <h3>⏳ Deadline countdown</h3>
-        <p>The deadline is <b>still unknown</b> — pick the date here as soon as Edl / the teacher confirms it.</p>
+        <p>Submit by <b>Saturday 2 January 2027</b> (6 days from 27 Dec 2026). Change the date here only if Edl / the teacher moves it.</p>
         <label for="deadlineDate">Submission date</label>
         <div class="deadline-row">
-          <input type="date" id="deadlineDate">
-          <button type="button" id="deadlineClear">Clear</button>
+          <input type="date" id="deadlineDate" value="2027-01-02">
+          <button type="button" id="deadlineClear">Reset to 2 Jan</button>
         </div>
         <div class="count-grid" aria-live="polite">
           <div class="count-box"><b id="cdDays">—</b><span>days</span></div>
@@ -392,7 +392,7 @@
           <div class="count-box"><b id="cdMins">—</b><span>mins</span></div>
           <div class="count-box"><b id="cdSecs">—</b><span>secs</span></div>
         </div>
-        <p class="deadline-status" id="deadlineStatus">No date set yet — ask Edl, the leader.</p>
+        <p class="deadline-status" id="deadlineStatus">Deadline: Saturday 2 January 2027.</p>
       </div>
       <div class="card">
         <h3 style="margin:0 0 4px;font-size:1.35rem">📐 Progress per floor</h3>
@@ -981,7 +981,7 @@
     {t:"Door and window sizes",d:"Standard sizes for everyone."},
     {t:"Roof type",d:"Flat or pitched, and how it is drawn."},
     {t:"Scale 1:50 — decided; sheet size to confirm",d:"All Floor Plans sheets are 1:50 — use 1:50. An earlier sheet’s 1:100 on A3 is superseded; confirm sheet size (A1) before plotting, and put the north arrow pointing down (axis-1 side at the bottom is north — to confirm) on every plan."},
-    {t:"Deadline",d:"The submission date — still unknown."},
+    {t:"Deadline — Saturday 2 January 2027",d:"6 days from Sunday 27 December 2026. Countdown is at the top of this page — finish, check layers together, and plot before this date."},
     {t:"Who draws which floor",d:"Divide Floors 1–4 between 7 members."},
     {t:"Four door materials — decided from the DWG",d:"DOOR ALUMINIUM, DOOR STEEL, DOOR WOOD and DOOR GLASS (all 0.25). Still to agree: which doors are which material. Also agree the balcony slab/floor layer — there is no BALCONY layer in the file."}
   ],"decided");
@@ -1013,7 +1013,8 @@
       "",
       "Tasks: 1) axis grid  2) walls  3) doors/windows  4) stairs  5) hatching  6) text/dimensions  7) check layers  8) plot/print",
       "",
-      "Still to decide: north arrow direction (shown pointing down, axis-1 side north), entrance door details, verify assumed sizes from the Floor Plan sheet, ramp near axis 3 yes/no, sheet size (A1) for 1:50 plotting, which doors are which material, balcony slab layer (no BALCONY layer in the file), floor height, lift, wall thickness, door/window sizes, roof type, deadline, who draws which floor.",
+      "Still to decide: north arrow direction (shown pointing down, axis-1 side north), entrance door details, verify assumed sizes from the Floor Plan sheet, ramp near axis 3 yes/no, sheet size (A1) for 1:50 plotting, which doors are which material, balcony slab layer (no BALCONY layer in the file), floor height, lift, wall thickness, door/window sizes, roof type, who draws which floor.",
+      "Deadline: Saturday 2 January 2027 (6 days from Sunday 27 December 2026).",
       "Next step: meet Monday or Tuesday to compare and fix layers.",
       "— Nexus Void Lab"
     ].join("\n");
@@ -1223,7 +1224,7 @@ You can also tap a question below.</div>
     {k:["wont open","won't open","cannot open","can't open","newer autocad","convert dwg","2007"],a:"CAD 2007 cannot open newer DWG files. Free fix:\n• **ODA File Converter** — converts to ACAD2007 (best choice)\n• **Autodesk DWG TrueView** — official, bigger download\n• Or download the **DXF** version of the block\n\nLinks are in [Useful links](#links)."},
     {k:["offset","trim","extend","array","mirror","command","autocad tip","cad tip","how to draw"],a:"**Quick AutoCAD tips:**\n• **OFFSET** — walls 20 thick, recesses 120 deep\n• **TRIM / EXTEND** — clean wall corners and door openings\n• **ARRAY** — repeat columns, recesses, stair treads (10 treads of 30 per flight)\n• **MIRROR** — B–C strip to D–E strip (check rooms after!)\n• Always check your **current layer** before you draw\n• Save a copy often, and keep the 2007 format"},
     {k:["hatch"],a:"Hatch layers (all lineweight 0.13):\n• **HATCH FLOOR** — rooms\n• **HATCH WALL** — walls\n• **HATCH TOILET** — toilets\n• **HATCH GRASS** — garden green areas\n• **HATCH VERRENDAH** — verandah (spelled VERRENDAH in the file!)"},
-    {k:["deadline","when is it due","due date","submit","countdown","days left"],a:"The **deadline is not known yet** — ask **Edl, the leader**.\nWhen you know the date, set it in [Deadline & progress](#deadline) and the countdown starts at once."},
+    {k:["deadline","when is it due","due date","submit","countdown","days left"],a:"The **deadline is Saturday 2 January 2027** — 6 days from Sunday 27 December 2026.\nSee the live countdown in [Deadline & progress](#deadline). You can change the date there if Edl / the teacher moves it."},
     {k:["progress","how finished","percent","% done","slider"],a:"Move the **progress sliders** for Ground, First, Second and Third in [Deadline & progress](#deadline) — the overall % updates by itself. Tap **Copy deadline + progress** to send it to the group chat."},
     {k:["print checklist","before print","before plot","checklist"],a:"Before plotting, tick the [Print checklist](#print-check): **scale 1:50**, **north down**, axis labels, **25 layers**, **stair UP (no door on 1st/2nd/3rd)**, columns 40×40, room names, dimensions, title block, plot preview."},
     {k:["dark mode","light mode","dark theme","night mode"],a:"Tap the **🌙 Dark / ☀️ Light** button at the top of the page (in the menu bar) to switch the whole hub."},
@@ -1343,15 +1344,15 @@ You can also tap a question below.</div>
       days<=7?"🟡 "+days+" days left — finish drawings, then layers check together. ":
       "🟢 "+days+" days left — keep drawing floor by floor. ")+"Deadline: "+nice+".";
   }
-  dateInput.addEventListener("change",function(){
+  function startCountdown(){
     if(timer)clearInterval(timer);
     if(dateInput.value){tick();timer=setInterval(tick,1000);}
-  });
+  }
+  dateInput.addEventListener("change",startCountdown);
   $("deadlineClear").addEventListener("click",function(){
-    dateInput.value="";if(timer)clearInterval(timer);
-    ["cdDays","cdHours","cdMins","cdSecs"].forEach(function(id){$(id).textContent="—";});
-    $("deadlineStatus").textContent="No date set yet — ask Edl, the leader.";
+    dateInput.value="2027-01-02";startCountdown();
   });
+  startCountdown();
 
   /* progress per floor */
   var sliders=Array.prototype.slice.call(document.querySelectorAll("#floorProgress input[type=range]"));
@@ -1384,7 +1385,7 @@ You can also tap a question below.</div>
       var days=Math.ceil((target-new Date())/86400000);
       lines.push("Deadline: "+target.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+
         (days>=0?" ("+days+" days left)":" (passed)"));
-    }else lines.push("Deadline: not set yet — ask Edl, the leader.");
+    }else lines.push("Deadline: Saturday 2 January 2027.");
     sliders.forEach(function(sl){lines.push(sl.getAttribute("data-floor")+" floor: "+sl.value+"%");});
     lines.push("Overall: "+updateProgress()+"%");
     var text=lines.join("\n");
