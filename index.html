@@ -174,6 +174,33 @@
   .btn.primary{background:var(--blue);color:#fff}
   .btn.primary:hover{background:var(--blue-d)}
 
+  /* useful links */
+  .link-group{margin:22px 0 0}
+  .link-group:first-of-type{margin-top:6px}
+  .link-group h3{margin:0 0 4px;font-size:1.12rem}
+  .link-group .group-lede{margin:0 0 12px;color:var(--muted);font-size:.93rem}
+  .link-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.link-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.link-grid{grid-template-columns:1fr 1fr 1fr}}
+  .link-card{display:flex;flex-direction:column;gap:7px;background:var(--paper2);border:1px solid var(--line);
+    border-radius:12px;padding:15px 16px;box-shadow:var(--shadow)}
+  .link-card h4{margin:0;font-size:1.02rem;line-height:1.35}
+  .link-card h4 a{color:var(--ink);text-decoration:none}
+  .link-card h4 a:hover{color:var(--blue-d);text-decoration:underline}
+  .link-card p{margin:0;color:var(--ink2);font-size:.94rem;flex:1}
+  .link-card .open{font-weight:700;font-size:.92rem;text-decoration:none}
+  .link-card .open:hover{text-decoration:underline}
+  .badges{display:flex;flex-wrap:wrap;gap:6px}
+  .badge{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+  .badge.ok{background:#e2f0e7;color:var(--green)}
+  .badge.dxf{background:#e3eef7;color:var(--blue-d)}
+  .badge.convert{background:#f7ecd4;color:var(--amber)}
+  .badge.free{background:#eef1f4;color:var(--ink2)}
+  .warn{margin-top:18px;background:#fdf3e3;border:1px solid #ecd9ae;border-radius:12px;padding:15px 17px;color:#6d5312}
+  .warn b{color:#54400c}
+  .warn ul{margin:8px 0 0;padding-left:20px}
+  .warn li{margin:5px 0}
+
   footer{border-top:1px solid var(--line);margin-top:10px;background:rgba(255,253,247,.7)}
   .foot-in{max-width:1040px;margin:0 auto;padding:26px 20px 34px;color:var(--ink2);font-size:.94rem}
   .foot-in p{margin:0 0 8px}
@@ -213,6 +240,7 @@
     <a href="#decisions">Decisions</a>
     <a href="#tasks">Tasks</a>
     <a href="#calculators">Calculators</a>
+    <a href="#links">Useful links</a>
   </div>
 </nav>
 
@@ -385,6 +413,133 @@
         <div class="result" id="stairOut" aria-live="polite"></div>
       </div>
 
+    </div>
+  </section>
+
+  <!-- Useful links -->
+  <section id="links">
+    <div class="sec-head"><span class="sec-no">09</span><h2>Useful links</h2></div>
+    <p class="lede">Free furniture templates (ready-made blocks) and example plans for the group. Each link says if it <b>opens in CAD 2007</b>, if you should <b>use the DXF</b> file, or if you must <b>convert first</b>. Links open in a new tab. Checked 27 Dec 2026.</p>
+
+    <div class="link-group">
+      <h3>Furniture blocks — desks, chairs, toilets, doors</h3>
+      <p class="group-lede">Download a block, then insert it into your floor plan. Start with the first two — they open in CAD 2007 with no converting.</p>
+      <div class="link-grid">
+        <article class="link-card">
+          <div class="badges"><span class="badge ok">Opens in CAD 2007</span><span class="badge free">Free · no sign-up</span></div>
+          <h4><a href="https://cadblockdwg.com/guides/free-office-cad-block-pack" target="_blank" rel="noopener noreferrer">CADBlockDWG — Free Office Block Pack</a></h4>
+          <p>Best first choice. Office desks, meeting tables and reception furniture in DWG and DXF, made for AutoCAD 2004 and later — so they open directly in 2007. Drawn in <b>millimetres</b>: insert at scale <b>0.1</b> into our centimetre drawing. More blocks in the <a href="https://cadblockdwg.com/cad-blocks" target="_blank" rel="noopener noreferrer">full library</a>.</p>
+          <a class="open" href="https://cadblockdwg.com/guides/free-office-cad-block-pack" target="_blank" rel="noopener noreferrer">Open the office pack ↗</a>
+        </article>
+        <article class="link-card">
+          <div class="badges"><span class="badge ok">Opens in CAD 2007</span><span class="badge free">Free</span></div>
+          <h4><a href="https://caddillo.com/blocks/" target="_blank" rel="noopener noreferrer">CADdillo — Block Library</a></h4>
+          <p>Toilets, trees, sofas, desks, doors and stairs. The DWG files are R2000 format, so they open in CAD 2007. Drawn in <b>inches</b>: insert at scale <b>2.54</b> into our centimetre drawing.</p>
+          <a class="open" href="https://caddillo.com/blocks/" target="_blank" rel="noopener noreferrer">Open CADdillo ↗</a>
+        </article>
+        <article class="link-card">
+          <div class="badges"><span class="badge dxf">Use DXF</span><span class="badge free">Free</span></div>
+          <h4><a href="https://ai-cad.co.kr/en/blog/free-cad-blocks" target="_blank" rel="noopener noreferrer">CAID — Free CAD Blocks</a></h4>
+          <p>Kitchen, bathroom, door, window and furniture blocks, drawn in millimetres (scale <b>0.1</b> for us). The DWG is 2018 format and will <b>not</b> open in CAD 2007 — download the <b>DXF</b> version instead.</p>
+          <a class="open" href="https://ai-cad.co.kr/en/blog/free-cad-blocks" target="_blank" rel="noopener noreferrer">Open CAID blocks ↗</a>
+        </article>
+        <article class="link-card">
+          <div class="badges"><span class="badge dxf">Use DXF / convert</span><span class="badge free">Free</span></div>
+          <h4><a href="https://cadtorial.com/" target="_blank" rel="noopener noreferrer">Cadtorial</a></h4>
+          <p>Furniture and fixture blocks in millimetres (scale <b>0.1</b> for us), plus ready title-block sheets. DWG is 2010 format — too new for CAD 2007, so use the DXF or convert the file first (see converters below).</p>
+          <a class="open" href="https://cadtorial.com/" target="_blank" rel="noopener noreferrer">Open Cadtorial ↗</a>
+        </article>
+        <article class="link-card">
+          <div class="badges"><span class="badge convert">Convert first</span><span class="badge free">Free</span></div>
+          <h4><a href="https://cadblock.org/" target="_blank" rel="noopener noreferrer">cadblock.org</a></h4>
+          <p>One of the biggest free block libraries — almost anything you can think of. But the DWG files are 2013 format or newer, so convert them to 2007 before opening (see converters below).</p>
+          <a class="open" href="https://cadblock.org/" target="_blank" rel="noopener noreferrer">Open cadblock.org ↗</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="link-group">
+      <h3>If a file won’t open — converters</h3>
+      <p class="group-lede">CAD 2007 cannot open files saved by newer AutoCAD. These free tools save a copy down to the 2007 format.</p>
+      <div class="link-grid">
+        <article class="link-card">
+          <div class="badges"><span class="badge ok">Best choice</span><span class="badge free">Free</span></div>
+          <h4><a href="https://www.opendesign.com/guestfiles/oda_file_converter" target="_blank" rel="noopener noreferrer">ODA File Converter</a></h4>
+          <p>Converts DWG files to the <b>ACAD2007</b> format, one file or a whole folder at once. Small, free, and made for exactly this job.</p>
+          <a class="open" href="https://www.opendesign.com/guestfiles/oda_file_converter" target="_blank" rel="noopener noreferrer">Download ODA Converter ↗</a>
+        </article>
+        <article class="link-card">
+          <div class="badges"><span class="badge ok">Official Autodesk</span><span class="badge free">Free</span></div>
+          <h4><a href="https://www.autodesk.com/products/dwg-trueview/overview" target="_blank" rel="noopener noreferrer">Autodesk DWG TrueView</a></h4>
+          <p>Autodesk’s own free viewer. Its DWG Convert tool saves newer files down to 2007 (and older). A bigger download, but official.</p>
+          <a class="open" href="https://www.autodesk.com/products/dwg-trueview/overview" target="_blank" rel="noopener noreferrer">Open DWG TrueView ↗</a>
+        </article>
+        <article class="link-card">
+          <div class="badges"><span class="badge dxf">DXF up to 2007</span><span class="badge free">Free</span></div>
+          <h4><a href="https://www.librecad.net/" target="_blank" rel="noopener noreferrer">LibreCAD</a></h4>
+          <p>A free, light CAD program that runs well on old PCs. It reads and writes DXF up to the 2007 version — handy for checking a block before you insert it.</p>
+          <a class="open" href="https://www.librecad.net/" target="_blank" rel="noopener noreferrer">Open LibreCAD ↗</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="link-group">
+      <h3>Example plans — look, learn, don’t copy</h3>
+      <p class="group-lede">Real 4-floor office buildings with floor-by-floor plans. Study how rooms, stairs and gardens are arranged, then draw your own.</p>
+      <div class="link-grid">
+        <article class="link-card">
+          <div class="badges"><span class="badge free">4 floors · plans</span></div>
+          <h4><a href="https://www.archdaily.com/428406/netherlands-forensic-institute-claus-en-kaan-architecten" target="_blank" rel="noopener noreferrer">Netherlands Forensic Institute</a></h4>
+          <p>A 4-floor office building on ArchDaily with plans for every floor and garden courts inside — close to our building’s garden idea.</p>
+          <a class="open" href="https://www.archdaily.com/428406/netherlands-forensic-institute-claus-en-kaan-architecten" target="_blank" rel="noopener noreferrer">See the plans ↗</a>
+        </article>
+        <article class="link-card">
+          <div class="badges"><span class="badge free">Floor-by-floor plans</span></div>
+          <h4><a href="https://www.archdaily.com/892504/canada-house-dublin-powerhouse-company?ad_medium=widget&amp;ad_name=selected-buildings-stream" target="_blank" rel="noopener noreferrer">Canada House, Dublin</a></h4>
+          <p>Office building with a clear plan for each floor — good for seeing how the same footprint changes from floor to floor.</p>
+          <a class="open" href="https://www.archdaily.com/892504/canada-house-dublin-powerhouse-company?ad_medium=widget&amp;ad_name=selected-buildings-stream" target="_blank" rel="noopener noreferrer">See the plans ↗</a>
+        </article>
+        <article class="link-card">
+          <div class="badges"><span class="badge free">Student sheet · view only</span></div>
+          <h4><a href="https://www.scribd.com/document/631317026/F2-pdf" target="_blank" rel="noopener noreferrer">Four-Storey Office — Student Sheet</a></h4>
+          <p>An example of how a student presents a 4-storey office on one sheet: plan, layout and title block. For looking only — draw your own sheet.</p>
+          <a class="open" href="https://www.scribd.com/document/631317026/F2-pdf" target="_blank" rel="noopener noreferrer">View the sheet ↗</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="link-group">
+      <h3>Guides</h3>
+      <p class="group-lede">Short help pages for the things our group is working on now.</p>
+      <div class="link-grid">
+        <article class="link-card">
+          <div class="badges"><span class="badge free">Layers</span></div>
+          <h4><a href="https://drawingviewers.com/cad-layers-lineweights-guide" target="_blank" rel="noopener noreferrer">CAD Layers &amp; Lineweights Guide</a></h4>
+          <p>How layer names, colours and lineweights work together — useful for our Monday/Tuesday layer-check meeting.</p>
+          <a class="open" href="https://drawingviewers.com/cad-layers-lineweights-guide" target="_blank" rel="noopener noreferrer">Read the guide ↗</a>
+        </article>
+        <article class="link-card">
+          <div class="badges"><span class="badge free">Stairs</span></div>
+          <h4><a href="https://archstacks.com/tools/stair-calculator" target="_blank" rel="noopener noreferrer">Stair Calculator</a></h4>
+          <p>Check riser and tread sizes for our stair. Compare it with the stair helper in the calculators above.</p>
+          <a class="open" href="https://archstacks.com/tools/stair-calculator" target="_blank" rel="noopener noreferrer">Open the calculator ↗</a>
+        </article>
+        <article class="link-card">
+          <div class="badges"><span class="badge free">Plotting</span></div>
+          <h4><a href="https://www.mahelak.com/autocad-layouts-plotting-en/" target="_blank" rel="noopener noreferrer">AutoCAD Layouts &amp; Plotting</a></h4>
+          <p>How to set up a sheet layout and plot/print at the right scale — for the final step of our task list.</p>
+          <a class="open" href="https://www.mahelak.com/autocad-layouts-plotting-en/" target="_blank" rel="noopener noreferrer">Read the guide ↗</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="warn">
+      <b>Before you insert a downloaded block — three warnings:</b>
+      <ul>
+        <li><b>Units trap:</b> our axis drawing is in <b>centimetres</b>. A block drawn in millimetres must be inserted at scale <b>0.1</b>; a block drawn in inches at scale <b>2.54</b>. If a desk looks 10× too big or too small, the scale is wrong — fix it before you place more furniture.</li>
+        <li><b>Keep layers clean:</b> put all furniture on its own layer, and run <span class="mono">PURGE</span> after inserting to remove stray layers the block brought with it. Our 25-layer standard must stay the same for everyone.</li>
+        <li><b>Convert safely:</b> use ODA File Converter or DWG TrueView above. Avoid random “convert online” upload sites — you don’t know where your file goes.</li>
+      </ul>
     </div>
   </section>
 
