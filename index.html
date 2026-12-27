@@ -847,6 +847,79 @@
   .saved-note-sub{margin:4px 0 0;color:var(--ink2);font-size:.98rem;line-height:1.55}
   html[data-theme="dark"] .saved-note{color:#6ee7b7;text-shadow:0 0 12px rgba(52,211,153,.45)}
   @media print{.saved-note,.saved-note-sub{display:none!important}}
+
+  /* ============================================================
+     V2 FRONT MERGED INTO V1 — clean dashboard stats row, summary
+     sheet, copy-layer-names, calmer headings/spacing, full print.
+     Kept from v1: real plan images, deadline, cyber dark mode,
+     3 pages + bottom nav, saved progress, AI chat.
+     (v2 problems fixed: no placeholder schematics, deadline shown,
+     no popup dialogs.)
+     ============================================================ */
+  html[data-page] h1{font-size:clamp(2.2rem,8vw,3.2rem)}
+  .page-title{font-size:clamp(1.9rem,6.5vw,2.5rem)}
+  main section{margin-bottom:44px}
+  .sec-head{padding-bottom:10px;border-bottom:1px solid var(--line2);margin-bottom:4px}
+  h2{font-size:clamp(1.5rem,5vw,1.85rem)}
+  .lede{margin:10px 0 20px}
+  .dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 4px}
+  .dash-stat{background:var(--sheet);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:16px 14px;text-align:center}
+  .dash-stat b{display:block;font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.1;color:var(--blue)}
+  .dash-stat span{display:block;margin-top:3px;color:var(--ink2);font-size:.98rem;font-weight:700}
+  .dash-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 2px}
+  .dash-actions .btn{margin-bottom:0;text-decoration:none}
+  .controls .btn{margin-bottom:0}
+  .copy-msg{color:var(--green);font-weight:700}
+  html[data-theme="dark"] .dash-stat{
+    background:linear-gradient(160deg,rgba(30,48,88,.72),rgba(10,18,40,.78));
+    border:1px solid rgba(94,234,255,.30);backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%)}
+  html[data-theme="dark"] .dash-stat b{color:#67e8f9;text-shadow:0 0 16px rgba(34,211,238,.55)}
+  html[data-theme="dark"] .dash-stat:nth-child(2) b{color:#c4b5fd;text-shadow:0 0 16px rgba(167,139,250,.55)}
+  html[data-theme="dark"] .dash-stat:nth-child(3) b{color:#f9a8d4;text-shadow:0 0 16px rgba(244,114,182,.5)}
+  html[data-theme="dark"] .copy-msg{color:#6ee7b7}
+
+  /* print-summary sheet: clean white page, readable in both modes */
+  .summary-sheet{position:fixed;inset:0;z-index:80;background:rgba(4,12,24,.72);
+    overflow:auto;padding:14px;padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .summary-sheet[hidden]{display:none}
+  .summary-in{max-width:760px;margin:0 auto;background:#fff;color:#16262f;border-radius:20px;
+    padding:26px 24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .summary-in h2{margin:0 0 4px;color:#0b3a5e;font-size:1.7rem}
+  .summary-in .sum-sub{margin:0 0 16px;color:#3f5866}
+  .summary-in h3{margin:20px 0 6px;font-size:1.12rem;color:#0b3a5e}
+  .summary-in p,.summary-in li{font-size:1.02rem;line-height:1.6}
+  .summary-in ul{margin:6px 0;padding-left:20px}
+  .summary-in .sum-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px}
+  .summary-in .sum-stat{border:1px solid #d8e3ea;border-radius:14px;padding:12px;text-align:center}
+  .summary-in .sum-stat b{display:block;font-size:1.6rem;color:#0b5fa5;line-height:1.1}
+  .summary-in .sum-stat span{font-size:.92rem;font-weight:700;color:#3f5866}
+  .summary-in .sum-layers{font-family:var(--mono);font-size:.9rem;line-height:1.7;
+    background:#eef4f8;border:1px solid #d8e3ea;border-radius:14px;padding:14px 16px;overflow-wrap:anywhere}
+  .summary-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .summary-actions .btn{margin-bottom:0}
+  .summary-note{color:#3f5866;font-size:.98rem;margin:14px 0 0}
+
+  /* print: the whole hub on paper — all 3 pages, clean and light */
+  @media print{
+    html[data-page] main>section{display:block!important;break-inside:auto}
+    html[data-page] [data-page-only]{display:none!important}
+    .dash-actions,.summary-sheet,.controls .btn,.controls .seg{display:none!important}
+    body{background:#fff!important;color:#111!important;padding-bottom:0;animation:none!important}
+    header.hero{background:#fff!important;color:#111!important}
+    h1,.page-title,h2{color:#000!important;background:none!important;filter:none!important;text-shadow:none!important}
+    .hero-sub,.lede,.stat span,.dash-stat span{color:#333!important}
+    .card,.member,.layer,.note-card,.floor,.link-card,.plan,.stat,.dash-stat,
+    ul.check label,.deadline-card,.deadline-strip,.result,.note{
+      background:#fff!important;color:#111!important;border:1px solid #bbb!important;
+      box-shadow:none!important;backdrop-filter:none!important;animation:none!important}
+    .deadline-card p,.ds-days,.ds-label,.deadline-status{color:#111!important}
+    .count-box{background:#fff!important;border-color:#bbb!important}
+    .count-box b,.count-box span,.dash-stat b,.overall-top output{color:#000!important;animation:none!important;text-shadow:none!important}
+    section{margin-bottom:26px}
+    .plan,.layer,.note-card,.floor{break-inside:avoid}
+  }
 </style>
 <script>
 /* Pick the starting page before first paint: #home / #plans / #tools,
@@ -875,6 +948,15 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
         <span class="ds-date" id="heroDate">Saturday 2 January 2027</span>
         <span class="ds-days" id="heroDays">Tap to see the countdown and progress →</span>
       </a>
+      <div class="dash-stats" aria-label="Project at a glance">
+        <div class="dash-stat"><b>07</b><span>Members</span></div>
+        <div class="dash-stat"><b>25</b><span>CAD layers</span></div>
+        <div class="dash-stat"><b>04</b><span>Floor levels</span></div>
+      </div>
+      <div class="dash-actions">
+        <a class="btn primary" href="#floors">📐 See the floor plans</a>
+        <button class="btn" type="button" id="printSummaryBtn">📋 Project summary</button>
+      </div>
       <p class="choose">What do you need? Tap one card:</p>
     </div>
     <div class="hero-page hero-plans">
@@ -1017,6 +1099,9 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     <p class="lede">The same layers for everyone, so the drawings match when the group puts them together. This is now the <b>exact list of 25 layers from the group’s <span class="mono">GROUND_FLOOR_PLAN.dwg</span></b> (received 27 Dec 2026), with the colour and lineweight set in that file — guessed names have been replaced. <b>Shared</b> = every member uses it. <b>Personal</b> = only one member’s drawing needs it. Colour “default” = no special colour set in the file.</p>
     <div class="controls">
       <input class="search" id="layerSearch" type="search" placeholder="Search layers — try “column”, “door”, “hatch”…" aria-label="Search layers">
+      <button class="btn" type="button" id="layerClear">Clear search</button>
+      <button class="btn primary" type="button" id="copyLayers">Copy 25 layer names</button>
+      <span class="copy-msg" id="copyLayersMsg" role="status"></span>
       <div class="seg" role="group" aria-label="Filter layers">
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="shared" aria-pressed="false">Shared</button>
@@ -2188,6 +2273,121 @@ You can also tap a question below.</div>
   });
 
   route();
+})();
+</script>
+
+<!-- Print summary sheet (v2 front idea, fixed: real facts, no placeholders) -->
+<div class="summary-sheet" id="summarySheet" hidden role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+  <div class="summary-in">
+    <h2 id="summaryTitle">Group 1 — Project summary</h2>
+    <p class="sum-sub">4-floor building · AutoCAD assignment · <b>Deadline: Saturday 2 January 2027</b></p>
+    <div class="sum-stats">
+      <div class="sum-stat"><b>07</b><span>Members</span></div>
+      <div class="sum-stat"><b>25</b><span>CAD layers</span></div>
+      <div class="sum-stat"><b>04</b><span>Floor levels</span></div>
+    </div>
+    <h3>Team</h3>
+    <p>Last void | K · Hamza · ABREHAM · Abna · <b>Edl (leader)</b> · yosa 16 · meli</p>
+    <h3>Building facts</h3>
+    <ul>
+      <li>Axis grid: across 600 + 200 + 702 + 200 + 600 = <b>2302 cm (23.02 m)</b>; down 503 × 4 = <b>2012 cm (20.12 m)</b>. Footprint 463.16 m² per floor.</li>
+      <li>Scale <b>1:50</b> (sheet size A1 to confirm). North points down — axis-1 side is north, to confirm.</li>
+      <li>PDF orientation: axis 5 at the top (stair + verandah, C–D), entrance at the axis-1 side, garden/courtyard in the middle.</li>
+      <li><b>Stair UP on all 4 floors</b> — not DN. Door/room at the stair <b>only on Ground</b>; none on First, Second, Third.</li>
+      <li>Floors: Ground · First · Second · Third = <b>Library</b>. Real plan images are on the Plans page.</li>
+    </ul>
+    <h3>Order of work</h3>
+    <p>1) Axis grid + columns &nbsp; 2) Walls &nbsp; 3) Doors/windows &nbsp; 4) Stair + verandah &nbsp; 5) Hatching &nbsp; 6) Text/dimensions &nbsp; 7) Check layers together &nbsp; 8) Plot at 1:50</p>
+    <h3>The 25 layer names</h3>
+    <p class="sum-layers" id="summaryLayers"></p>
+    <div class="summary-actions">
+      <button class="btn primary" type="button" id="summaryCopy">Copy summary</button>
+      <button class="btn" type="button" id="summaryDownload">Download summary (.txt)</button>
+      <button class="btn" type="button" id="summaryClose">Close</button>
+      <span class="copy-msg" id="summaryMsg" role="status"></span>
+    </div>
+    <p class="summary-note">For paper or PDF: use your browser menu → <b>Print</b>. The print version shows all 3 pages (Home, Plans, Tools) cleanly, with the real floor plans.</p>
+  </div>
+</div>
+
+<script>
+/* ---------- v2 front merge: summary sheet + copy layer names ---------- */
+(function(){
+  "use strict";
+  var LAYER_NAMES=["0","WALL","DIMENSION","WINDOW","DOOR ALUMINIUM","COLUMN","HATCH FLOOR","HATCH VERRENDAH","HATCH TOILET","TEXT","FURNITURE","GRID","HIDDEN","STAIR","WALL WOOD","WALL STEEL","GLASS FROSTED","WALL ACOUSTIC","GLASS SCREEN","DOOR STEEL","WALL PARAPET","HATCH GRASS","DOOR WOOD","DOOR GLASS","HATCH WALL"];
+  function $(id){return document.getElementById(id);}
+  function copyText(text,msgEl,doneText){
+    function done(){ if(msgEl) msgEl.textContent=doneText; }
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=text;
+      ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ if(msgEl) msgEl.textContent="Copy did not work on this device."; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,fallback);
+    }else fallback();
+  }
+
+  /* Copy the exact 25 layer names (Plans page) */
+  var copyBtn=$("copyLayers");
+  if(copyBtn) copyBtn.addEventListener("click",function(){
+    copyText(LAYER_NAMES.join("\n"),$("copyLayersMsg"),"Copied 25 layer names ✓");
+  });
+  var clearBtn=$("layerClear");
+  if(clearBtn) clearBtn.addEventListener("click",function(){
+    var q=$("layerSearch"); if(!q) return;
+    q.value=""; q.dispatchEvent(new Event("input",{bubbles:true})); q.focus();
+  });
+
+  /* Summary sheet */
+  var sheet=$("summarySheet"), openBtn=$("printSummaryBtn");
+  var layersEl=$("summaryLayers");
+  if(layersEl) layersEl.textContent=LAYER_NAMES.join(" · ");
+  function summaryText(){
+    return [
+      "GROUP 1 — PROJECT SUMMARY (4-floor building, AutoCAD assignment)",
+      "Deadline: Saturday 2 January 2027",
+      "Members (7): Last void | K, Hamza, ABREHAM, Abna, Edl (leader), yosa 16, meli",
+      "",
+      "Axis grid: across 600+200+702+200+600 = 2302 cm (23.02 m); down 503 x 4 = 2012 cm (20.12 m). Footprint 463.16 m2 per floor, 1,852.65 m2 total.",
+      "Scale 1:50 (sheet A1 to confirm). North points down (axis-1 side north) — to confirm.",
+      "PDF orientation: axis 5 top (stair + verandah C-D), entrance axis-1 side, garden/courtyard middle.",
+      "Stair UP on all 4 floors — not DN. Door/room at stair only on Ground; none on First, Second, Third.",
+      "Floors: Ground, First, Second, Third = Library.",
+      "",
+      "Order of work: 1) axis grid + columns 2) walls 3) doors/windows 4) stair + verandah 5) hatching 6) text/dimensions 7) check layers 8) plot 1:50",
+      "",
+      "25 layer names:",
+      LAYER_NAMES.join("\n"),
+      "",
+      "— Nexus Void Lab"
+    ].join("\n");
+  }
+  function openSheet(){ if(!sheet) return; sheet.hidden=false; var c=$("summaryClose"); if(c) c.focus(); }
+  function closeSheet(){ if(!sheet) return; sheet.hidden=true; if(openBtn) openBtn.focus(); }
+  if(openBtn) openBtn.addEventListener("click",openSheet);
+  var closeBtn=$("summaryClose");
+  if(closeBtn) closeBtn.addEventListener("click",closeSheet);
+  if(sheet) sheet.addEventListener("click",function(e){ if(e.target===sheet) closeSheet(); });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&sheet&&!sheet.hidden) closeSheet();
+  });
+  var copySum=$("summaryCopy");
+  if(copySum) copySum.addEventListener("click",function(){
+    copyText(summaryText(),$("summaryMsg"),"Copied — paste it in the group chat ✓");
+  });
+  var dl=$("summaryDownload");
+  if(dl) dl.addEventListener("click",function(){
+    var blob=new Blob([summaryText()],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download="group-1-summary.txt";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
+    var m=$("summaryMsg"); if(m) m.textContent="Downloaded ✓";
+  });
 })();
 </script>
 </body>
