@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-auth="locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2165,6 +2165,37 @@
   .gc-login-row .btn{margin:0;min-height:48px}
   .gc-who .gc-chip.as-label{cursor:default}
   @media print{.auth-overlay{display:none!important}}
+
+  /* ============================================================
+     FULL LOGIN GATE — until a saved session is verified (or the
+     member logs in), the ONLY thing on screen is the Group 1
+     login. Header, nav, plans, chat, footer: all hidden.
+     ============================================================ */
+  html[data-auth="locked"] body{padding-bottom:0;overflow:hidden}
+  html[data-auth="locked"] body>*:not(#authOverlay){display:none!important}
+  html[data-auth="locked"] #authOverlay{display:flex!important;z-index:200;
+    background:
+      radial-gradient(900px 520px at 12% -10%,rgba(124,58,237,.42),transparent 62%),
+      radial-gradient(820px 520px at 92% 0%,rgba(34,211,238,.34),transparent 62%),
+      linear-gradient(rgba(94,234,255,.07) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(94,234,255,.07) 1px,transparent 1px),
+      #050914;
+    background-size:auto,auto,44px 44px,44px 44px,auto;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  html[data-auth="locked"] .auth-card{background:rgba(10,18,40,.94);color:#f2f8ff;
+    border-color:rgba(94,234,255,.38)}
+  html[data-auth="locked"] .auth-card h2{margin-right:0;font-size:2.1rem;
+    background:linear-gradient(92deg,#a5f3fc 0%,#22d3ee 38%,#a78bfa 78%,#f472b6 110%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  html[data-auth="locked"] .auth-sub{color:#c2d9ee}
+  html[data-auth="locked"] .auth-field input{background:rgba(5,10,26,.68);color:#fff;
+    border-color:rgba(94,234,255,.42)}
+  html[data-auth="locked"] .auth-field input::placeholder{color:#7d9db4}
+  html[data-auth="locked"] .auth-msg{background:rgba(34,211,238,.10);color:#e8f6ff;
+    border-color:rgba(94,234,255,.35)}
+  html[data-auth="locked"] .auth-forgot-note{color:#93b4cc}
+  .auth-close[hidden]{display:none}
+  @media print{html[data-auth="locked"] body>*{display:none!important}}
 </style>
 <script>
 /* Pick the starting page before first paint: #home / #plans / #tools,
@@ -2819,9 +2850,9 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   <!-- Group chat: send + reply + react, shared for everyone (Supabase) -->
   <section id="group-chat">
     <div class="sec-head"><span class="sec-no">💬</span><h2 data-am="የቡድን ቻት">Group chat</h2></div>
-    <p class="lede" data-am="መልእክት ይጻፉ። ለማንኛውም መልእክት «መልስ» ይንኩ — መልስዎ የቀደመውን መልእክት ያሳያል።">Log in to write. Tap Reply on any message — your reply shows the message you answered. Everyone can read the chat.</p>
+    <p class="lede" data-am="መልእክት ይጻፉ። ለማንኛውም መልእክት «መልስ» ይንኩ — መልስዎ የቀደመውን መልእክት ያሳያል።">Tap Reply on any message — your reply shows the message you answered. Only logged-in Group 1 members can read and write here.</p>
     <div class="gc-card">
-      <p class="gc-note" id="gcNote">🌐 Shared chat — connecting… everyone who opens this link sees the same messages and can reply and react.</p>
+      <p class="gc-note" id="gcNote">🌐 Shared chat — connecting… only logged-in Group 1 members see these messages.</p>
       <p class="gc-who-label" id="gcWhoLabel">Log in to send messages:</p>
       <div class="gc-who" id="gcWho" role="group" aria-labelledby="gcWhoLabel"></div>
       <div class="gc-bar">
@@ -2842,7 +2873,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
           <textarea id="gcInput" rows="2" maxlength="1000" placeholder="Write a message…" autocomplete="off"></textarea>
           <button class="gc-send" type="submit" id="gcSend" data-am="ላክ">Send</button>
         </form>
-        <p class="gc-hint" data-am="Enter = ላክ · Shift+Enter = አዲስ መስመር · ለሁሉም የጋራ 🌐">Enter = send · Shift+Enter = new line · Log in to send 🔐 · Shared for everyone 🌐</p>
+        <p class="gc-hint" data-am="Enter = ላክ · Shift+Enter = አዲስ መስመር · የቡድን 1 የጋራ 🔐">Enter = send · Shift+Enter = new line · Shared with Group 1 🔐</p>
       </div>
     </div>
   </section>
@@ -3273,7 +3304,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     {k:["dark mode","light mode","dark theme","night mode"],a:"Tap the **🌙 Dark / ☀️ Light** button at the top of the page (in the menu bar) to switch the whole hub."},
     {k:["hello","hi ","hey","selam","salam"],a:"Hello! Ask me about **layers, floors, the stair, axis sizes, scale, tasks** or AutoCAD tips. Or tap a question below."},
     {k:["thank","thanks","okay"],a:"You are welcome! Ask me anything else about the assignment — layers, floors, stair, scale…"},
-    {k:["group chat","reply","message the group","chat with the group","send message"],a:"Open [Group Chat](#chat): log in with your username, write a message, and tap **Reply** on any message to answer it with a quote, or tap 👍 ❤️ 😂 🎉 to react. The chat is **shared for everyone** — anyone who opens this link sees the same messages, and new ones appear by themselves every few seconds. If you are offline, your message is saved on your phone and sends by itself when you are back online."},
+    {k:["group chat","reply","message the group","chat with the group","send message"],a:"Open [Group Chat](#chat): log in with your username, write a message, and tap **Reply** on any message to answer it with a quote, or tap 👍 ❤️ 😂 🎉 to react. The chat is **shared with Group 1** — every logged-in member sees the same messages, and new ones appear by themselves every few seconds. If you are offline, your message is saved on your phone and sends by itself when you are back online."},
     {k:["who are you","are you ai","real ai","chatgpt"],a:"I am the **simple AI assistant built into this hub**. I answer instantly from Group 1's own assignment information — no account, no waiting. For new decisions, the group and **Edl, the leader**, decide together."},
     {k:["help","what can you do","menu","options"],a:"I can help with:\n• **Layers** — “which layer for doors?”\n• **Floors & rooms** — “third floor rooms”\n• **Stair** — “UP or DN?”\n• **Sizes** — axis, column, wall, scale\n• **Tasks & decisions** — what to do next\n• **AutoCAD tips** and quick calculations — “2302 cm at 1:50”\n\nPages: **Home** (deadline, members, tasks) · **Plans** (axis, floors, layers) · **Chat** (message + reply) · **Tools** (calculators, print, links) — tap the buttons at the bottom."}
   ];
@@ -3613,7 +3644,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       '<span class="mc-go">Open Tools →</span></span></a>'+
     '<a class="menu-card" href="#chat"><span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>'+
       '<span class="mc-title">Group Chat</span>'+
-      '<span class="mc-text">Message + reply + react · shared for everyone</span>'+
+      '<span class="mc-text">Message + reply + react · Group 1 only</span>'+
       '<span class="mc-go">Open Chat →</span></span></a>'+
     '<button type="button" class="menu-card ask" data-ask-ai><span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>'+
       '<span class="mc-title">Ask AI</span>'+
@@ -4587,11 +4618,11 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
 
 <!-- Login (Supabase Auth, username + password; accounts are
      created by the admin — there is no sign-up here) -->
-<div class="auth-overlay" id="authOverlay" hidden>
+<div class="auth-overlay" id="authOverlay">
   <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-    <button type="button" class="auth-close" id="authClose" aria-label="Close login">✕</button>
-    <h2 id="authTitle">Log in</h2>
-    <p class="auth-sub" id="authSub">Log in with your Group 1 username to send messages. Everyone can read the chat without logging in.</p>
+    <button type="button" class="auth-close" id="authClose" aria-label="Close" hidden>✕</button>
+    <h2 id="authTitle">Group 1</h2>
+    <p class="auth-sub" id="authSub">Log in with your username and password to open the hub.</p>
     <p class="auth-msg" id="authMsg" role="status" hidden></p>
     <form id="authForm" novalidate>
       <div class="auth-account" id="authAccount" hidden>
@@ -4660,11 +4691,12 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   }
 
   /* Login state (Supabase Auth). myName is the Group 1 name of the
-     logged-in person; it stays null while logged out, so nobody can
-     send or react until they log in. Reading is open to everyone. */
+     logged-in person. authVerified stays false until the saved
+     session is checked with Supabase (or a fresh login succeeds);
+     while it is false the whole hub stays hidden behind the gate. */
   var KEY_SESSION="group1-hub-auth-session";
   var authUser=null, authSession=null, authMode="login",
-      refreshTimer=null;
+      refreshTimer=null, authVerified=false, authChecking=false;
   var myName=null;
   function validMemberName(name){
     return MEMBERS.some(function(m){return m.name===name;})?name:null;
@@ -4753,16 +4785,16 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     if(!noteEl)return;
     if(sharedOk===true){
       noteEl.textContent=t(
-        "🌐 Shared chat — everyone who opens this link can read the same messages. Log in to send, reply and react. New messages appear by themselves every few seconds.",
-        "🌐 የጋራ ቻት — ይህን አገናኝ የሚከፍት ሁሉ ተመሳሳይ መልእክቶችን ያያል፣ መመለስም ይችላል። አዳዲስ መልእክቶች በራሳቸው ይታያሉ።");
+        "🌐 Shared chat — only logged-in Group 1 members can read, send, reply and react. New messages appear by themselves every few seconds.",
+        "🌐 የጋራ ቻት — የገቡ የቡድን 1 አባላት ብቻ ማንበብ፣ መላክ፣ መመለስ እና ምላሽ መስጠት ይችላሉ። አዳዲስ መልእክቶች በራሳቸው ይታያሉ።");
     }else if(sharedOk===false){
       noteEl.textContent=t(
-        "⚠ No connection to the shared chat right now — you are seeing messages saved on this phone. Log in to write; messages written offline are saved here and sent automatically when you are back online.",
+        "⚠ No connection to the shared chat right now — you are seeing messages saved on this phone. Messages written offline are saved here and sent automatically when you are back online.",
         "⚠ አሁን ከጋራ ቻቱ ጋር ግንኙነት የለም — በዚህ ስልክ ላይ የተቀመጡ መልእክቶችን እያዩ ነው። አዳዲስ መልእክቶች እዚህ ይቀመጣሉ፣ ግንኙነት ሲመለስ በራሳቸው ይላካሉ።");
     }else{
       noteEl.textContent=t(
-        "🌐 Shared chat — connecting… everyone can read; log in to send, reply and react.",
-        "🌐 የጋራ ቻት — በመገናኘት ላይ… ይህን አገናኝ የሚከፍት ሁሉ ተመሳሳይ መልእክቶችን ያያል።");
+        "🌐 Shared chat — connecting… only logged-in Group 1 members can read and write.",
+        "🌐 የጋራ ቻት — በመገናኘት ላይ… የገቡ የቡድን 1 አባላት ብቻ ማንበብ እና መጻፍ ይችላሉ።");
     }
   }
 
@@ -4839,6 +4871,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     }));
   }
   function fetchRemote(){
+    if(!authVerified)return Promise.resolve(false);
     return api("?select=id,name,text,reply_to,reactions,created_at"+
                "&order=created_at.desc&limit=200")
     .then(function(rows){
@@ -4890,7 +4923,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     });
   }
   function flushOutbox(){
-    if(!authUser)return Promise.resolve(false);
+    if(!authVerified||!authUser)return Promise.resolve(false);
     if(flushing)return Promise.resolve(false);
     var next=null;
     for(var i=0;i<messages.length;i++)
@@ -4973,7 +5006,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       t(messages.length===1?"message":"messages","መልእክቶች")+" · "+
       (sharedOk===false
         ? t("offline — saved on this phone","ከመስመር ውጭ — በዚህ ስልክ ላይ ተቀምጧል")
-        : t("shared for everyone 🌐","ለሁሉም የጋራ 🌐"))+
+        : t("shared with Group 1 🌐","የቡድን 1 የጋራ 🌐"))+
       (pending?" · "+pending+" "+t("waiting to send ⏳","ለመላክ በመጠበቅ ላይ ⏳"):"");
   }
   function renderList(scrollToLast){
@@ -4986,7 +5019,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       b.textContent=t("No messages yet","እስካሁን መልእክት የለም");
       empty.appendChild(b);
       empty.appendChild(document.createTextNode(
-        t("Log in above, write the first message below, and tap Send. Everyone with this link will see it. Tap Reply on a message to answer it.",
+        t("Write the first message below and tap Send. Group 1 members will see it. Tap Reply on a message to answer it.",
           "ከላይ ስምዎን ይምረጡ፣ ከታች የመጀመሪያውን መልእክት ይጻፉ፣ «ላክ» ይንኩ። ይህን አገናኝ ያለው ሁሉ ያየዋል። ለመመለስ «መልስ» ይንኩ።")));
       listEl.appendChild(empty);
       return;
@@ -5190,7 +5223,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
         setStatus(t("📱 Saved on this phone — it will send by itself when you are back online.",
                     "📱 በዚህ ስልክ ላይ ተቀምጧል — ግንኙነት ሲመለስ በራሱ ይላካል።"));
       }else{
-        setStatus(t("✓ Sent — everyone with this link can see it now.",
+        setStatus(t("✓ Sent — Group 1 members can see it now.",
                     "✓ ተልኳል — ይህን አገናኝ ያለው ሁሉ አሁን ያየዋል።"));
       }
       fetchRemote();
@@ -5265,7 +5298,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   clearBtn.addEventListener("click",function(){
     var localCount=messages.filter(function(m){return m.local||m.pending;}).length;
     if(!localCount){
-      setStatus(t("Shared messages stay for everyone — Clear only removes messages saved on this phone, and there are none.",
+      setStatus(t("Shared messages stay for Group 1 — Clear only removes messages saved on this phone, and there are none.",
                   "የጋራ መልእክቶች ለሁሉም ይቆያሉ — «አጽዳ» በዚህ ስልክ ላይ የተቀመጡትን ብቻ ያጠፋል፣ አሁን የሉም።"));
       return;
     }
@@ -5278,7 +5311,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     clearTimeout(clearTimer);resetClear();
     messages=messages.filter(function(m){return !m.local&&!m.pending;});
     cancelReply();persist();renderList(false);
-    setStatus(t("Messages saved on this phone cleared. Shared messages are still here for everyone.",
+    setStatus(t("Messages saved on this phone cleared. Shared messages are still here for Group 1.",
                 "በዚህ ስልክ ላይ የተቀመጡ መልእክቶች ጸድተዋል። የጋራ መልእክቶች ለሁሉም አሉ።"));
   });
   function resetClear(){
@@ -5305,8 +5338,9 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
      Refresh: POST /auth/v1/token?grant_type=refresh_token
      Log out: POST /auth/v1/logout
      The session is saved in localStorage on this phone, so the
-     person stays logged in. Reading the chat needs no login;
-     sending, replying and reacting do. Forgot password: ask the
+     person stays logged in — but the hub stays hidden behind
+     the login gate until that saved session is verified with
+     Supabase. Forgot password: ask the
      leader (Edl) — no email is shown anywhere.
      ============================================================ */
   var AUTH=SB_URL+"/auth/v1";
@@ -5389,7 +5423,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     }catch(e){authSession=null;authUser=null;}
   }
   function clearSession(){
-    authSession=null;authUser=null;myName=null;
+    authSession=null;authUser=null;myName=null;authVerified=false;
     try{localStorage.removeItem(KEY_SESSION);}catch(e){}
     clearTimeout(refreshTimer);
   }
@@ -5420,6 +5454,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
            a network failure keeps the saved session. */
         if(err.status===400||err.status===401||err.status===403){
           clearSession();renderAuthUI();
+          showGate("Your saved login expired. Log in again.","err");
         }
         return false;
       });
@@ -5433,18 +5468,10 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     });
   }
 
-  /* ----- gate: sending / replying / reacting need a login ----- */
+  /* ----- gate: the whole hub needs a verified login ----- */
   function requireLogin(){
-    if(authUser&&myName)return true;
-    if(authUser&&!myName){
-      setStatus(t("Your account has no Group 1 name yet — ask the leader (Edl).",
-                  "መለያዎ የቡድን 1 ስም የለውም — መሪውን (Edl) ይጠይቁ።"));
-      openAuth("account");
-    }else{
-      setStatus(t("Log in first to send, reply and react. Reading is free for everyone.",
-                  "ለመላክ፣ ለመመለስ እና ምላሽ ለመስጠት መጀመሪያ ይግቡ።"));
-      openAuth("login");
-    }
+    if(authVerified&&authUser&&myName)return true;
+    showGate("Log in with your username and password to open the hub.");
     return false;
   }
 
@@ -5482,10 +5509,12 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   function setAuthMode(mode){
     authMode=mode;
     var account=mode==="account";
-    $("authTitle").textContent=account?"Your account":"Log in";
+    var locked=document.documentElement.getAttribute("data-auth")==="locked";
+    $("authTitle").textContent=account?"Your account":(locked?"Group 1":"Log in");
     $("authSub").textContent=account
       ? "You are logged in. Your name shows on every message you send."
-      : "Log in with your Group 1 username to send messages. Everyone can read the chat without logging in.";
+      : "Log in with your username and password to open the hub.";
+    $("authClose").hidden=locked;
     $("authAccount").hidden=!account;
     $("authUserWrap").hidden=account;
     $("authPassWrap").hidden=account;
@@ -5501,44 +5530,108 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       $("authAccountEmail").textContent=uname?"Username: "+uname:"";
     }
   }
+  function setAuthInputsDisabled(disabled){
+    $("authUsername").disabled=disabled;
+    $("authPassword").disabled=disabled;
+  }
+  /* Show ONLY the login screen: every other part of the hub is
+     hidden by the data-auth="locked" CSS until unlockHub(). */
+  function showGate(msg,kind){
+    authVerified=false;
+    document.documentElement.setAttribute("data-auth","locked");
+    if(authOverlay)authOverlay.hidden=false;
+    setAuthMode("login");
+    if(!authChecking){authBusy(false);setAuthInputsDisabled(false);}
+    $("authPassword").value="";
+    if(msg!==undefined)authMsg(msg,kind);
+    window.scrollTo(0,0);
+  }
+  function unlockHub(){
+    if(!authUser||!myName)return false;
+    authVerified=true;
+    document.documentElement.setAttribute("data-auth","open");
+    if(authOverlay)authOverlay.hidden=true;
+    authMsg("");authBusy(false);setAuthInputsDisabled(false);
+    $("authPassword").value="";
+    scheduleRefresh();
+    renderAuthUI();fetchRemote();flushOutbox();
+    return true;
+  }
+  /* A saved session keeps the member logged in, but the hub only
+     appears after Supabase confirms that session is still good.
+     A network failure keeps the saved session (and the gate, with
+     a chance to log in by hand); a real "no" clears it. */
+  function verifySavedSession(){
+    if(authChecking)return;
+    if(!authUser||!myName){showGate();return;}
+    authChecking=true;
+    showGate("Checking your saved login…");
+    authBusy(true,"Checking…");setAuthInputsDisabled(true);
+    function finish(ok){
+      authChecking=false;
+      if(ok&&authUser&&myName){unlockHub();return;}
+      if(authUser&&myName){
+        showGate("Could not check your saved login — check your connection, then log in again. Your saved login is still on this phone.","err");
+      }else{
+        showGate("Your saved login expired. Log in again.","err");
+      }
+    }
+    if(sessionExpiredSoon()){
+      refreshSession().then(function(ok){finish(!!ok);});
+    }else{
+      authFetch("/user",{method:"GET",token:authSession.access_token})
+        .then(function(user){
+          if(user&&user.id){
+            authUser=user;authSession.user=user;
+            save(KEY_SESSION,JSON.stringify(authSession));
+            applyMyName();
+            if(!myName){clearSession();renderAuthUI();}
+            finish(!!myName);
+          }else finish(false);
+        })
+        .catch(function(err){
+          if(err.status===401){
+            refreshSession().then(function(ok){finish(!!ok);});
+          }else finish(false);
+        });
+    }
+  }
   function openAuth(mode){
     if(!authOverlay)return;
+    if(!authVerified){authOverlay.hidden=false;return;}
     authMsg("");
     $("authPassword").value="";
-    setAuthMode(mode||(authUser?"account":"login"));
+    setAuthMode(mode||"account");
     authOverlay.hidden=false;
-    if(authMode==="login")
-      setTimeout(function(){$("authUsername").focus();},60);
   }
   function closeAuth(){
+    if(!authVerified){if(authOverlay)authOverlay.hidden=false;return;}
     if(authOverlay)authOverlay.hidden=true;
     $("authPassword").value="";
   }
   function afterLogin(){
     renderAuthUI();
     if(!myName){
-      openAuth("account");
-      authMsg("Your account has no Group 1 name yet — ask the leader (Edl).","err");
+      clearSession();renderAuthUI();
+      showGate("Your account has no Group 1 name yet — ask the leader (Edl).","err");
       return;
     }
-    closeAuth();
-    setStatus(t("✓ Logged in as "+myName+" — you can send, reply and react now.",
+    unlockHub();
+    setStatus(t("✓ Logged in as "+myName+" — welcome to the hub.",
                 "✓ እንደ "+myName+" ገብተዋል።"));
-    flushOutbox();fetchRemote();
     if(document.documentElement.getAttribute("data-page")==="chat")
       input.focus();
   }
   function logout(){
     var token=authSession&&authSession.access_token;
-    clearSession();closeAuth();renderAuthUI();
-    setStatus(t("Logged out. You can still read the chat — log in to write.",
-                "ወጥተዋል። ቻቱን ማንበብ ይችላሉ።"));
+    clearSession();renderAuthUI();
+    showGate("Logged out. Log in to open the hub again.","ok");
     if(token)authFetch("/logout",{token:token}).catch(function(){});
   }
-  function authBusy(busy){
+  function authBusy(busy,label){
     var submit=$("authSubmit");
     submit.disabled=busy;
-    submit.textContent=busy?"Logging in…":"Log in";
+    submit.textContent=busy?(label||"Logging in…"):"Log in";
   }
 
   if(authOverlay){
@@ -5555,7 +5648,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     $("authLogout").addEventListener("click",logout);
     $("authForm").addEventListener("submit",function(e){
       e.preventDefault();
-      if(authMode!=="login")return;
+      if(authMode!=="login"||authChecking)return;
       var username=$("authUsername").value.trim().toLowerCase();
       var password=$("authPassword").value;
       if(!USERNAME_NAMES[username]){
@@ -5581,27 +5674,16 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     });
   }
 
-  /* ----- start: saved session + validation ----- */
+  /* ----- start: gate first, then verify any saved session ----- */
   function initAuth(){
     loadSession();
     renderAuthUI();
-    if(!authUser)return;
-    scheduleRefresh();
-    if(sessionExpiredSoon()){
-      refreshSession().then(function(){renderAuthUI();});
+    if(authUser&&myName){
+      verifySavedSession();
     }else{
-      /* Check the saved login is still good. */
-      authFetch("/user",{method:"GET",token:authSession.access_token})
-        .then(function(user){
-          if(user&&user.id){
-            authUser=user;authSession.user=user;
-            save(KEY_SESSION,JSON.stringify(authSession));
-            applyMyName();renderAuthUI();
-          }
-        })
-        .catch(function(err){
-          if(err.status===401)refreshSession().then(function(){renderAuthUI();});
-        });
+      if(authUser)clearSession();
+      renderAuthUI();
+      showGate();
     }
   }
 
@@ -5616,7 +5698,10 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   document.addEventListener("visibilitychange",function(){
     if(!document.hidden)fetchRemote();
   });
-  window.addEventListener("online",function(){fetchRemote();});
+  window.addEventListener("online",function(){
+    if(!authVerified&&authUser&&myName)verifySavedSession();
+    else fetchRemote();
+  });
   window.addEventListener("offline",function(){
     sharedOk=false;updateNote();renderCount();
   });
