@@ -1966,13 +1966,130 @@
   html[data-theme] .slab[data-floor]{background:var(--sky);color:var(--ink)}
   .slab::before{left:auto}
 
+  /* ============================================================
+     GROUP CHAT page — choose your name, send, reply with quote.
+     Saved on this phone only (GitHub copy). Same cyber glass look.
+     ============================================================ */
+  html[data-page="chat"] main>section:not(#group-chat){display:none}
+  html[data-page="chat"] [data-page-only]:not([data-page-only="chat"]){display:none!important}
+  .chat-title{display:none}
+  html[data-page="chat"] .title-row h1{display:none}
+  html[data-page="chat"] .chat-title{display:block}
+  html[data-page="chat"] .hero-home{display:none}
+  html[data-page="chat"] .hero-chat{display:block;order:3}
+  html[data-page="chat"] .search-bar{order:4}
+  .page-menu .menu-card:nth-child(4) .mc-icon{background:linear-gradient(135deg,#0f766e,#34d399)}
+  /* 4 bottom-nav buttons still fit a phone */
+  .toc a.page-link{font-size:.95rem;padding:8px 2px}
+  .toc a.page-link .nav-icon{padding:4px 13px}
+
+  .gc-card{position:relative;border:1px solid var(--line);border-radius:20px;
+    background:var(--sheet);color:var(--ink);padding:16px;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 0 22px rgba(34,211,238,.08),0 10px 28px rgba(2,4,15,.28)}
+  .gc-note{border:1px solid var(--line);border-left:5px solid var(--blue);
+    border-radius:14px;background:var(--sky2);color:var(--ink2);
+    padding:12px 14px;font-size:.95rem;line-height:1.55;margin:0 0 16px}
+  .gc-note b{color:var(--ink)}
+  .gc-who-label{font-weight:700;margin:0 0 8px;font-size:1rem}
+  .gc-who{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .gc-chip{display:inline-flex;align-items:center;gap:8px;min-height:46px;
+    padding:8px 16px 8px 9px;border:1px solid var(--line);border-radius:999px;
+    background:var(--sheet);color:var(--ink);font:inherit;font-weight:600;
+    font-size:.95rem;cursor:pointer;
+    transition:transform .25s var(--ease-spring),border-color .25s ease,box-shadow .25s ease}
+  .gc-chip:hover{border-color:var(--blue);transform:translateY(-2px)}
+  .gc-chip:active{transform:scale(.96)}
+  .gc-chip .gc-av{width:30px;height:30px;font-size:.85rem}
+  .gc-chip[aria-pressed="true"]{color:#fff;border-color:transparent;
+    background:linear-gradient(92deg,#0e7490,#7c3aed,#0e7490);background-size:220% 100%;
+    animation:btnFlow 4s linear infinite;
+    box-shadow:0 0 16px var(--glow-cyan),0 0 26px var(--glow-violet)}
+  .gc-av{display:inline-flex;align-items:center;justify-content:center;flex:none;
+    width:38px;height:38px;border-radius:9999px;color:#fff;font-weight:700;
+    font-size:1rem;box-shadow:0 0 12px var(--glow-cyan)}
+  .gc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);
+    padding:12px 0;margin:0 0 6px}
+  .gc-count{font-size:.9rem;color:var(--ink2);margin-right:auto}
+  .gc-bar .btn{margin:0;min-height:44px;padding:8px 18px;font-size:.95rem}
+  .gc-bar .btn.gc-danger{color:#e11d48;border-color:rgba(225,29,72,.5)}
+  .gc-bar .btn.gc-danger.armed{background:#e11d48;color:#fff;border-color:transparent}
+  .gc-status{min-height:1.4em;font-size:.92rem;font-weight:600;color:var(--blue);margin:8px 0 0}
+  .gc-list{display:flex;flex-direction:column;gap:14px;padding:14px 0 6px}
+  .gc-empty{border:1.5px dashed var(--line);border-radius:16px;text-align:center;
+    color:var(--ink2);padding:28px 18px;font-size:1rem;line-height:1.6}
+  .gc-empty b{color:var(--ink);display:block;font-size:1.1rem;margin-bottom:4px}
+  .gc-msg{display:flex;gap:10px;max-width:90%;align-self:flex-start;
+    animation:gcIn .45s var(--ease-spring) backwards}
+  .gc-msg.mine{align-self:flex-end;flex-direction:row-reverse}
+  @keyframes gcIn{from{opacity:.15;transform:translateY(14px) scale(.95)}
+    to{opacity:1;transform:translateY(0) scale(1)}}
+  .gc-body{min-width:0}
+  .gc-meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;
+    font-size:.85rem;color:var(--ink2);margin:0 2px 4px}
+  .gc-msg.mine .gc-meta{justify-content:flex-end}
+  .gc-meta b{color:var(--ink);font-size:.92rem}
+  .gc-bubble{background:var(--sky);border:1px solid var(--line);color:var(--ink);
+    border-radius:18px;border-top-left-radius:6px;padding:10px 14px;
+    font-size:1rem;line-height:1.55;overflow-wrap:anywhere;white-space:pre-line}
+  .gc-msg.mine .gc-bubble{color:#fff;border-color:transparent;
+    border-radius:18px;border-top-right-radius:6px;
+    background:linear-gradient(135deg,#0e7490,#7c3aed);
+    box-shadow:0 0 16px var(--glow-cyan),0 0 26px var(--glow-violet)}
+  .gc-quote{display:block;width:100%;text-align:left;font:inherit;cursor:pointer;
+    border:none;border-left:4px solid var(--blue);border-radius:8px;
+    background:rgba(127,127,127,.16);color:inherit;padding:7px 10px;margin:0 0 8px;
+    font-size:.86rem;line-height:1.45;white-space:normal}
+  .gc-msg.mine .gc-quote{border-left-color:#fff;background:rgba(255,255,255,.18)}
+  .gc-quote b{display:block;font-size:.82rem}
+  .gc-tools{display:flex;gap:4px;margin:4px 2px 0}
+  .gc-msg.mine .gc-tools{justify-content:flex-end}
+  .gc-tools button{border:none;background:transparent;color:var(--blue);
+    font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;
+    min-height:38px;padding:6px 10px;border-radius:999px}
+  .gc-tools button:hover{background:var(--sky2)}
+  .gc-tools button.gc-del{color:var(--ink2)}
+  .gc-msg.gc-flash .gc-bubble{animation:gcFlash 1.3s ease}
+  @keyframes gcFlash{0%,100%{box-shadow:0 0 0 0 transparent}
+    30%{box-shadow:0 0 0 3px var(--blue),0 0 26px var(--glow-violet)}}
+  .gc-composer{margin-top:12px;
+    border:1px solid var(--line);border-radius:18px;background:var(--sheet);
+    padding:10px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 0 22px rgba(34,211,238,.10),0 10px 28px rgba(2,4,15,.28)}
+  .gc-replying{display:flex;align-items:flex-start;gap:10px;margin:0 0 10px;
+    border-left:4px solid var(--blue);border-radius:10px;background:var(--sky2);
+    padding:9px 12px;font-size:.92rem;line-height:1.45;color:var(--ink2)}
+  .gc-replying[hidden]{display:none}
+  .gc-replying b{color:var(--ink)}
+  .gc-replying .gc-reply-text{flex:1;min-width:0;overflow-wrap:anywhere}
+  .gc-replying button{flex:none;width:38px;height:38px;border:1px solid var(--line);
+    border-radius:9999px;background:var(--sheet);color:var(--ink);
+    font-size:1rem;cursor:pointer}
+  .gc-form{display:flex;gap:9px;align-items:flex-end}
+  .gc-form textarea{flex:1;min-width:0;min-height:52px;max-height:140px;resize:vertical;
+    border:1px solid var(--line);border-radius:16px;background:var(--sheet);
+    color:var(--ink);font:inherit;font-size:1rem;line-height:1.5;padding:13px 15px}
+  .gc-send{flex:none;min-height:52px;padding:12px 24px;border:none;border-radius:999px;
+    color:#fff;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;
+    background:linear-gradient(92deg,#0e7490,#7c3aed,#0e7490);background-size:220% 100%;
+    animation:btnFlow 4s linear infinite,btnGlowPulse 3s ease-in-out infinite}
+  .gc-send:active{transform:scale(.96)}
+  .gc-hint{font-size:.85rem;color:var(--ink2);margin:8px 4px 0}
+  @media(max-width:480px){
+    .gc-msg{max-width:96%}
+    .gc-card{padding:14px 12px}
+    .gc-send{padding:12px 18px}
+  }
+  @media print{.gc-composer,.gc-bar,.gc-tools,.gc-who{display:none!important}}
+
 </style>
 <script>
 /* Pick the starting page before first paint: #home / #plans / #tools,
    or an old section link (#floors, #layers, ...) mapped to its page. */
 (function(){var h=(location.hash||"").slice(1);
-var m={deadline:"home",building:"home",team:"home",share:"home",members:"home",tasks:"home",axis:"plans",floors:"plans",layers:"plans",notes:"plans",calculators:"tools","print-check":"tools",decisions:"tools",links:"tools"};
-document.documentElement.setAttribute("data-page",m[h]||(h==="plans"||h==="tools"?h:"home"));
+var m={deadline:"home",building:"home",team:"home",share:"home",members:"home",tasks:"home",axis:"plans",floors:"plans",layers:"plans",notes:"plans","group-chat":"chat",calculators:"tools","print-check":"tools",decisions:"tools",links:"tools"};
+document.documentElement.setAttribute("data-page",m[h]||(h==="plans"||h==="chat"||h==="tools"?h:"home"));
 /* restore dark/light saved on this device, before first paint */
 try{var t=localStorage.getItem("group1-hub-theme");
 if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
@@ -1993,6 +2110,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       <h1><span class="cyber-title-text">Group 1</span><span class="cyber-cursor" aria-hidden="true">_</span></h1>
       <p class="page-title plans-title"><span class="cyber-title-text plans-title-text">Plans</span></p>
       <p class="page-title tools-title"><span class="cyber-title-text tools-title-text">Tools</span></p>
+      <p class="page-title chat-title"><span class="cyber-title-text chat-title-text">Group Chat</span></p>
       <button type="button" class="ask-ai-btn" id="askAiTop" aria-haspopup="dialog" aria-controls="chatPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Ask AI</button>
     </div>
     <button type="button" class="search-bar" id="searchOpen" aria-haspopup="dialog" aria-controls="searchSheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-am="ሁሉንም ፈልግ… አባል፣ ንብርብር፣ ሥራ፣ ክፍል">Search everything… member, layer, task, room</span></button>
@@ -2047,6 +2165,9 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     <div class="hero-page hero-tools">
       <p class="hero-sub">Clean summary first, then check before printing, calculators, decisions, links and notes.</p>
     </div>
+    <div class="hero-page hero-chat">
+      <p class="hero-sub" data-am="ስምዎን ይምረጡ፣ መልእክት ይጻፉ፣ ለማንኛውም መልእክት መልስ ይስጡ።">Choose your name, write a message, reply to any message.</p>
+    </div>
   </div>
 </header>
 
@@ -2054,6 +2175,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   <div class="toc-in">
     <a class="page-link" href="#home" data-page-link="home"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span>Home</span></a>
     <a class="page-link" href="#plans" data-page-link="plans"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg></span><span>Plans</span></a>
+    <a class="page-link" href="#chat" data-page-link="chat"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>Chat</span></a>
     <a class="page-link" href="#tools" data-page-link="tools"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 8.7 15.3 2.7a1 1 0 0 0-1.4 0L2.7 13.9a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10.1a1 1 0 0 0 0-1.4Z"/><path d="m7.5 10.5 2 2M10.5 7.5l2 2M13.5 4.5l2 2"/></svg></span><span>Tools</span></a>
   </div>
 </nav>
@@ -2610,6 +2732,38 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     <img id="pvImg" alt="">
   </div>
 
+
+  <!-- Group chat: send + reply, saved on this phone only -->
+  <section id="group-chat">
+    <div class="sec-head"><span class="sec-no">💬</span><h2 data-am="የቡድን ቻት">Group chat</h2></div>
+    <p class="lede" data-am="መልእክት ይጻፉ። ለማንኛውም መልእክት «መልስ» ይንኩ — መልስዎ የቀደመውን መልእክት ያሳያል።">Write a message. Tap Reply on any message — your reply shows the message you answered.</p>
+    <div class="gc-card">
+      <p class="gc-note" data-am="⚠ በዚህ የGitHub ቅጂ ላይ ቻቱ በዚህ ስልክ ላይ ብቻ ይቀመጣል — ሌሎች አባላት እነዚህን መልእክቶች እዚህ ማየት አይችሉም። «ቻቱን ቅዳ» ንክተው ወደ ቡድን ቻት መተግበሪያዎ ይለጥፉ። ሁሉም የሚያየው እና አብሮ የሚመልስበት ቻት በሚቀየረው (editable) ሃብ ውስጥ አለ።">⚠ On this GitHub copy, chat is saved on this phone only — other members cannot see these messages here. Tap Copy chat and paste it into your group chat app to share. For chat everyone can see and reply to together, use the shared chat in the editable hub.</p>
+      <p class="gc-who-label" id="gcWhoLabel" data-am="እርስዎ ማን ነዎት? ስምዎን ይምረጡ:">Who are you? Choose your name:</p>
+      <div class="gc-who" id="gcWho" role="group" aria-labelledby="gcWhoLabel"></div>
+      <div class="gc-bar">
+        <span class="gc-count" id="gcCount" role="status"></span>
+        <button class="btn" type="button" id="gcCopy" data-am="ቻቱን ቅዳ">Copy chat</button>
+        <button class="btn" type="button" id="gcShare" data-am="አጋራ">Share</button>
+        <button class="btn gc-danger" type="button" id="gcClear" data-am="አጽዳ">Clear</button>
+      </div>
+      <p class="gc-status" id="gcStatus" role="status"></p>
+      <div class="gc-list" id="gcList" aria-live="polite" aria-label="Group chat messages"></div>
+      <div class="gc-composer">
+        <div class="gc-replying" id="gcReplying" hidden>
+          <span class="gc-reply-text" id="gcReplyText"></span>
+          <button type="button" id="gcReplyCancel" aria-label="Cancel reply">✕</button>
+        </div>
+        <form class="gc-form" id="gcForm">
+          <label for="gcInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-am="መልእክትዎን ይጻፉ">Write your message</label>
+          <textarea id="gcInput" rows="2" maxlength="1000" placeholder="Write a message…" autocomplete="off"></textarea>
+          <button class="gc-send" type="submit" id="gcSend" data-am="ላክ">Send</button>
+        </form>
+        <p class="gc-hint" data-am="Enter = ላክ · Shift+Enter = አዲስ መስመር · በዚህ ስልክ ላይ ይቀመጣል ✓">Enter = send · Shift+Enter = new line · Saved on this phone ✓</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -3036,8 +3190,9 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     {k:["dark mode","light mode","dark theme","night mode"],a:"Tap the **🌙 Dark / ☀️ Light** button at the top of the page (in the menu bar) to switch the whole hub."},
     {k:["hello","hi ","hey","selam","salam"],a:"Hello! Ask me about **layers, floors, the stair, axis sizes, scale, tasks** or AutoCAD tips. Or tap a question below."},
     {k:["thank","thanks","okay"],a:"You are welcome! Ask me anything else about the assignment — layers, floors, stair, scale…"},
+    {k:["group chat","reply","message the group","chat with the group","send message"],a:"Open [Group Chat](#chat): choose your name, write a message, and tap **Reply** on any message to answer it with a quote. On this GitHub copy the chat is **saved on this phone only** — tap **Copy chat** to paste it into your group chat app. Shared chat for everyone is in the editable hub."},
     {k:["who are you","are you ai","real ai","chatgpt"],a:"I am the **simple AI assistant built into this hub**. I answer instantly from Group 1's own assignment information — no account, no waiting. For new decisions, the group and **Edl, the leader**, decide together."},
-    {k:["help","what can you do","menu","options"],a:"I can help with:\n• **Layers** — “which layer for doors?”\n• **Floors & rooms** — “third floor rooms”\n• **Stair** — “UP or DN?”\n• **Sizes** — axis, column, wall, scale\n• **Tasks & decisions** — what to do next\n• **AutoCAD tips** and quick calculations — “2302 cm at 1:50”\n\nPages: **Home** (deadline, members, tasks) · **Plans** (axis, floors, layers) · **Tools** (calculators, print, links) — tap the big buttons at the top."}
+    {k:["help","what can you do","menu","options"],a:"I can help with:\n• **Layers** — “which layer for doors?”\n• **Floors & rooms** — “third floor rooms”\n• **Stair** — “UP or DN?”\n• **Sizes** — axis, column, wall, scale\n• **Tasks & decisions** — what to do next\n• **AutoCAD tips** and quick calculations — “2302 cm at 1:50”\n\nPages: **Home** (deadline, members, tasks) · **Plans** (axis, floors, layers) · **Chat** (message + reply) · **Tools** (calculators, print, links) — tap the buttons at the bottom."}
   ];
 
   function fmtNum(n){ return (Math.round(n*100)/100).toLocaleString("en-US"); }
@@ -3331,7 +3486,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
 </script>
 
 <script>
-/* ---------- 3 pages, link to link: #home / #plans / #tools ----------
+/* ---------- 4 pages, link to link: #home / #plans / #chat / #tools ----------
    Only one page is visible at a time. Old section links (#floors,
    #layers, #print-check, ... incl. AI-chat links) open the right page
    and jump straight to that section. */
@@ -3340,14 +3495,15 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   var PAGES={
     home:{title:"Home",icon:"",sections:[["deadline","Deadline"],["building","Building"],["team","Team plan"],["share","Share"],["members","Members"],["tasks","Tasks"]]},
     plans:{title:"Plans",icon:"",sections:[["axis","Axis"],["floors","Floors"],["layers","Layers"],["notes","Notes"]]},
+    chat:{title:"Chat",icon:"",sections:[["group-chat","Group chat"]]},
     tools:{title:"Tools",icon:"",sections:[["calculators","Calculators"],["print-check","Print"],["decisions","Decisions"],["links","Links"]]}
   };
-  var ORDER=["home","plans","tools"];
-  var NUMBERS={deadline:"★",building:"⬢",team:"👥",share:"▦",members:"01",tasks:"02",axis:"03",floors:"04",layers:"05",notes:"06",calculators:"07","print-check":"✓",decisions:"08",links:"09"};
+  var ORDER=["home","plans","chat","tools"];
+  var NUMBERS={deadline:"★",building:"⬢",team:"👥",share:"▦",members:"01",tasks:"02",axis:"03",floors:"04",layers:"05",notes:"06","group-chat":"💬",calculators:"07","print-check":"✓",decisions:"08",links:"09"};
   var sectionPage={}, main=document.querySelector("main");
   ORDER.forEach(function(p){PAGES[p].sections.forEach(function(pair){sectionPage[pair[0]]=p;});});
 
-  /* Put the sections in page order (Home, then Plans, then Tools). */
+  /* Put the sections in page order (Home, Plans, Chat, then Tools). */
   ORDER.forEach(function(p){PAGES[p].sections.forEach(function(pair){
     var el=document.getElementById(pair[0]); if(el) main.appendChild(el);
   });});
@@ -3362,7 +3518,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     n.innerHTML=html; return n;
   }
 
-  /* Home: 3 huge cards — Plans, Tools, Ask AI. Plain words, whole card taps. */
+  /* Home: huge cards — Plans, Tools, Group Chat, Ask AI. Plain words, whole card taps. */
   var menu=make("div","page-menu","home",
     '<a class="menu-card" href="#plans"><span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01"/></svg></span><span>'+
       '<span class="mc-title">Plans</span>'+
@@ -3372,6 +3528,10 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       '<span class="mc-title">Tools</span>'+
       '<span class="mc-text">Checklist · calculators · links</span>'+
       '<span class="mc-go">Open Tools →</span></span></a>'+
+    '<a class="menu-card" href="#chat"><span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>'+
+      '<span class="mc-title">Group Chat</span>'+
+      '<span class="mc-text">Message + reply · saved on this phone</span>'+
+      '<span class="mc-go">Open Chat →</span></span></a>'+
     '<button type="button" class="menu-card ask" data-ask-ai><span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>'+
       '<span class="mc-title">Ask AI</span>'+
       '<span class="mc-text">Simple answers from this hub</span>'+
@@ -3389,7 +3549,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     var chips=PAGES[p].sections.map(function(pair){
       return '<a href="#'+pair[0]+'">'+pair[1]+"</a>";
     }).join("");
-    if(p==="home") return;
+    if(p==="home"||p==="chat") return;
     var bar=make("div","subnav",p,chips);
     bar.setAttribute("aria-label","Jump to a section on the "+PAGES[p].title+" page");
     var first=document.getElementById(PAGES[p].sections[0][0]);
@@ -3399,8 +3559,9 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   /* Previous / next page buttons at the end of each page. */
   var PAGE_NAV={
     home:[null,"plans"],
-    plans:["home","tools"],
-    tools:["plans","home"]
+    plans:["home","chat"],
+    chat:["plans","tools"],
+    tools:["chat","home"]
   };
   ORDER.forEach(function(p){
     var prev=PAGE_NAV[p][0], next=PAGE_NAV[p][1], html="";
@@ -3511,7 +3672,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       <button class="btn" type="button" id="summaryClose">Close</button>
       <span class="copy-msg" id="summaryMsg" role="status"></span>
     </div>
-    <p class="summary-note">For paper or PDF: use your browser menu → <b>Print</b>. The print version shows all 3 pages (Home, Plans, Tools) cleanly, with the real floor plans.</p>
+    <p class="summary-note">For paper or PDF: use your browser menu → <b>Print</b>. The print version shows all 4 pages (Home, Plans, Chat, Tools) cleanly, with the real floor plans.</p>
   </div>
 </div>
 
@@ -3931,8 +4092,10 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     [".choose","ምን ይፈልጋሉ? አንድ ካርድ ይንኩ:"],
     [".plans-title-text","ፕላኖች"],
     [".tools-title-text","መሳሪያዎች"],
+    [".chat-title-text","የቡድን ቻት"],
     ['[data-page-link="home"] span:last-child',"መነሻ"],
     ['[data-page-link="plans"] span:last-child',"ፕላኖች"],
+    ['[data-page-link="chat"] span:last-child',"ቻት"],
     ['[data-page-link="tools"] span:last-child',"መሳሪያዎች"],
     [".page-menu .menu-card:nth-child(1) .mc-title","ፕላኖች"],
     [".page-menu .menu-card:nth-child(1) .mc-text","የፎቅ ፕላኖች · የንብርብር ዝርዝር"],
@@ -3940,9 +4103,12 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     [".page-menu .menu-card:nth-child(2) .mc-title","መሳሪያዎች"],
     [".page-menu .menu-card:nth-child(2) .mc-text","ዝርዝር · ማስሊያዎች · አገናኞች"],
     [".page-menu .menu-card:nth-child(2) .mc-go","መሳሪያዎችን ክፈት →"],
-    [".page-menu .menu-card:nth-child(3) .mc-title","AI ጠይቅ"],
-    [".page-menu .menu-card:nth-child(3) .mc-text","ተቸግረዋል? ጥያቄ ይጠይቁ። ቀላል መልሶች።"],
-    [".page-menu .menu-card:nth-child(3) .mc-go","አሁን ጠይቅ →"],
+    [".page-menu .menu-card:nth-child(3) .mc-title","የቡድን ቻት"],
+    [".page-menu .menu-card:nth-child(3) .mc-text","መልእክት + መልስ · በዚህ ስልክ ላይ ይቀመጣል"],
+    [".page-menu .menu-card:nth-child(3) .mc-go","ቻቱን ክፈት →"],
+    [".page-menu .menu-card:nth-child(4) .mc-title","AI ጠይቅ"],
+    [".page-menu .menu-card:nth-child(4) .mc-text","ተቸግረዋል? ጥያቄ ይጠይቁ። ቀላል መልሶች።"],
+    [".page-menu .menu-card:nth-child(4) .mc-go","አሁን ጠይቅ →"],
     ["#deadline h2","የመጨረሻ ቀን እና እድገት"],
     ["#members h2","አባላት"],
     ["#tasks h2","ሥራዎች"],
@@ -3972,6 +4138,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   var PH_MAP=[
     ["#layerSearch","ንብርብሮች ፈልግ — “column”፣ “door”፣ “hatch” ሞክር…"],
     ["#chatInput","ጥያቄዎን ይጻፉ…"],
+    ["#gcInput","መልእክት ይጻፉ…"],
     ["#meetPlace","ምሳሌ: ቤተ መጻሕፍት፣ ክፍል…"],
     ["#searchBig","ሞክር: stair፣ door layer፣ library፣ scale፣ Edl…"]
   ];
@@ -4194,7 +4361,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   function updateScrollBar(){}
 
   /* ---------- page transitions (direction-aware) ---------- */
-  var ORDER={home:0,plans:1,tools:2}, lastPage=root.getAttribute("data-page")||"home";
+  var ORDER={home:0,plans:1,chat:2,tools:3}, lastPage=root.getAttribute("data-page")||"home";
   var mainEl=document.querySelector("main"), heroIn=document.querySelector(".hero-in");
   function enterPage(from,to){
     if(reduced||!mainEl)return;
@@ -4223,9 +4390,9 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   /* ---------- staggered entrances ---------- */
   if(!reduced&&"IntersectionObserver" in window){
     root.classList.add("anim-ready");
-    var sel="main .sec-head,main .lede,main .menu-card,main .card,main .member,"+
+    var sel="main .sec-head,main .lede,main .card,main .member,"+
       "main .layer,main .note-card,main .floor,main .plan,main .link-card,"+
-      "main .adv-card,main .dash-stat,main .stat,main ul.check label,"+
+      "main .adv-card,main .stat,main ul.check label,"+
       "main .deadline-card,main .note,main .warn,main .correction,main .next-step,footer .foot-in";
     var items=Array.prototype.slice.call(document.querySelectorAll(sel));
     var perSection={};
@@ -4332,6 +4499,322 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       fiCard.classList.add("fi-swap");
     }).observe(fiTitle,{childList:true,characterData:true,subtree:true});
   }
+})();
+</script>
+
+<script>
+/* ---------- Group chat: send + reply, saved on this phone ----------
+   GitHub copy = this phone only (localStorage). Copy chat / Share
+   sends the words to the real group chat app. Shared chat for
+   everyone lives in the editable hub. */
+(function(){
+  "use strict";
+  function $(id){return document.getElementById(id);}
+  var MEMBERS=[
+    {name:"Last void | K",color:"#1d6fb8",tag:"Abdu"},
+    {name:"Hamza",color:"#2e9db8"},
+    {name:"ABREHAM",color:"#14548e"},
+    {name:"Abna",color:"#7a5fb5"},
+    {name:"Edl",color:"#c8452c",tag:"Leader"},
+    {name:"yosa 16",color:"#2e7d4f"},
+    {name:"meli",color:"#c2557a"}
+  ];
+  var KEY_MSG="group1-hub-groupchat-messages",
+      KEY_NAME="group1-hub-groupchat-name";
+  var whoEl=$("gcWho"),listEl=$("gcList"),countEl=$("gcCount"),
+      statusEl=$("gcStatus"),form=$("gcForm"),input=$("gcInput"),
+      replyBox=$("gcReplying"),replyText=$("gcReplyText");
+  if(!whoEl||!listEl||!form)return;
+
+  function am(){return document.documentElement.lang==="am";}
+  function t(en,amText){return am()?amText:en;}
+  function member(name){
+    for(var i=0;i<MEMBERS.length;i++)if(MEMBERS[i].name===name)return MEMBERS[i];
+    return MEMBERS[0];
+  }
+  function load(key,fallback){
+    try{var v=localStorage.getItem(key);return v===null?fallback:v;}
+    catch(e){return fallback;}
+  }
+  function save(key,value){
+    try{localStorage.setItem(key,value);return true;}catch(e){return false;}
+  }
+
+  var myName=load(KEY_NAME,MEMBERS[0].name);
+  if(!MEMBERS.some(function(m){return m.name===myName;}))myName=MEMBERS[0].name;
+
+  var messages=[];
+  try{
+    var parsed=JSON.parse(load(KEY_MSG,"[]"));
+    if(Array.isArray(parsed))messages=parsed.filter(function(m){
+      return m&&typeof m.text==="string"&&m.text.trim()&&
+        MEMBERS.some(function(x){return x.name===m.author;});
+    }).slice(-500);
+  }catch(e){messages=[];}
+
+  var replying=null, clearArmed=false, clearTimer=null, statusTimer=null;
+
+  function setStatus(msg){
+    statusEl.textContent=msg||"";
+    clearTimeout(statusTimer);
+    if(msg)statusTimer=setTimeout(function(){statusEl.textContent="";},4500);
+  }
+  function persist(){
+    if(!save(KEY_MSG,JSON.stringify(messages.slice(-500))))
+      setStatus(t("⚠ This phone could not save the chat (storage blocked/full).",
+                  "⚠ ስልኩ ቻቱን ማስቀመጥ አልቻለም።"));
+  }
+  function fmtTime(ts){
+    var d=new Date(ts),now=new Date();
+    var time=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+    if(d.toDateString()===now.toDateString())return time;
+    return d.toLocaleDateString([],{day:"numeric",month:"short"})+" · "+time;
+  }
+  function short(text,n){
+    text=String(text).replace(/\s+/g," ").trim();
+    return text.length>n?text.slice(0,n-1)+"…":text;
+  }
+
+  /* ----- name chips ----- */
+  function renderWho(){
+    whoEl.innerHTML="";
+    MEMBERS.forEach(function(m){
+      var b=document.createElement("button");
+      b.type="button";b.className="gc-chip";
+      b.setAttribute("aria-pressed",m.name===myName?"true":"false");
+      var av=document.createElement("span");
+      av.className="gc-av";av.style.background=m.color;
+      av.textContent=m.name.charAt(0);av.setAttribute("aria-hidden","true");
+      b.appendChild(av);
+      b.appendChild(document.createTextNode(m.name+(m.tag?" · "+m.tag:"")));
+      b.addEventListener("click",function(){
+        myName=m.name;save(KEY_NAME,myName);
+        renderWho();renderList(false);
+        setStatus(t("You are writing as "+myName+".","እርስዎ እንደ "+myName+" ይጽፋሉ።"));
+        input.focus();
+      });
+      whoEl.appendChild(b);
+    });
+  }
+
+  /* ----- message list ----- */
+  function renderList(scrollToLast){
+    countEl.textContent=messages.length===0
+      ? t("No messages yet","እስካሁን መልእክት የለም")
+      : messages.length+" "+t(messages.length===1?"message":"messages","መልእክቶች")+
+        " · "+t("saved on this phone ✓","በዚህ ስልክ ላይ ተቀምጧል ✓");
+    listEl.innerHTML="";
+    if(messages.length===0){
+      var empty=document.createElement("div");
+      empty.className="gc-empty";
+      var b=document.createElement("b");
+      b.textContent=t("No messages yet","እስካሁን መልእክት የለም");
+      empty.appendChild(b);
+      empty.appendChild(document.createTextNode(
+        t("Choose your name above, write the first message below, and tap Send. Tap Reply on a message to answer it.",
+          "ከላይ ስምዎን ይምረጡ፣ ከታች የመጀመሪያውን መልእክት ይጻፉ፣ «ላክ» ይንኩ። ለመመለስ «መልስ» ይንኩ።")));
+      listEl.appendChild(empty);
+      return;
+    }
+    messages.forEach(function(m){
+      var mine=m.author===myName, mem=member(m.author);
+      var row=document.createElement("div");
+      row.className="gc-msg"+(mine?" mine":"");
+      row.setAttribute("data-mid",m.id);
+
+      var av=document.createElement("span");
+      av.className="gc-av";av.style.background=mem.color;
+      av.textContent=m.author.charAt(0);av.setAttribute("aria-hidden","true");
+      row.appendChild(av);
+
+      var body=document.createElement("div");body.className="gc-body";
+      var meta=document.createElement("p");meta.className="gc-meta";
+      var who=document.createElement("b");who.textContent=m.author;
+      var when=document.createElement("span");when.textContent=fmtTime(m.ts);
+      meta.appendChild(who);meta.appendChild(when);
+      body.appendChild(meta);
+
+      var bubble=document.createElement("div");bubble.className="gc-bubble";
+      if(m.replyTo){
+        var q=document.createElement("button");
+        q.type="button";q.className="gc-quote";
+        q.setAttribute("aria-label",t("Go to the message from ","ወደ መልእክቱ ሂድ: ")+m.replyTo.author);
+        var qb=document.createElement("b");
+        qb.textContent="↩ "+m.replyTo.author;
+        q.appendChild(qb);
+        q.appendChild(document.createTextNode(short(m.replyTo.text,140)));
+        (function(targetId){
+          q.addEventListener("click",function(){jumpTo(targetId);});
+        })(m.replyTo.id);
+        bubble.appendChild(q);
+      }
+      bubble.appendChild(document.createTextNode(m.text));
+      body.appendChild(bubble);
+
+      var tools=document.createElement("div");tools.className="gc-tools";
+      var replyBtn=document.createElement("button");
+      replyBtn.type="button";replyBtn.textContent="↩ "+t("Reply","መልስ");
+      replyBtn.addEventListener("click",function(){startReply(m);});
+      var copyBtn=document.createElement("button");
+      copyBtn.type="button";copyBtn.textContent=t("Copy","ቅዳ");
+      copyBtn.addEventListener("click",function(){
+        copyText(messageText(m),t("✓ Message copied — paste it in your group chat app.",
+                                   "✓ መልእክቱ ተቅድቷል — ወደ ቡድን ቻት ይለጥፉ።"));
+      });
+      var delBtn=document.createElement("button");
+      delBtn.type="button";delBtn.className="gc-del";
+      delBtn.textContent=t("Delete","ሰርዝ");
+      delBtn.addEventListener("click",function(){
+        messages=messages.filter(function(x){return x.id!==m.id;});
+        if(replying&&replying.id===m.id)cancelReply();
+        persist();renderList(false);
+        setStatus(t("Message deleted from this phone.","መልእክቱ ከዚህ ስልክ ተሰርዟል።"));
+      });
+      tools.appendChild(replyBtn);tools.appendChild(copyBtn);tools.appendChild(delBtn);
+      body.appendChild(tools);
+      row.appendChild(body);
+      listEl.appendChild(row);
+    });
+    if(scrollToLast){
+      var last=listEl.lastElementChild;
+      if(last)last.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+  }
+
+  function jumpTo(id){
+    var el=listEl.querySelector('[data-mid="'+id+'"]');
+    if(!el){
+      setStatus(t("That message is not on this phone any more.",
+                  "ያ መልእክት በዚህ ስልክ ላይ የለም።"));
+      return;
+    }
+    el.scrollIntoView({behavior:"smooth",block:"center"});
+    el.classList.remove("gc-flash");void el.offsetWidth;
+    el.classList.add("gc-flash");
+    setTimeout(function(){el.classList.remove("gc-flash");},1400);
+  }
+
+  /* ----- reply ----- */
+  function startReply(m){
+    replying={id:m.id,author:m.author,text:m.text};
+    replyText.innerHTML="";
+    var b=document.createElement("b");
+    b.textContent=t("Replying to ","መልስ ለ")+m.author+": ";
+    replyText.appendChild(b);
+    replyText.appendChild(document.createTextNode("“"+short(m.text,120)+"”"));
+    replyBox.hidden=false;
+    input.focus();
+    form.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  function cancelReply(){replying=null;replyBox.hidden=true;}
+  $("gcReplyCancel").addEventListener("click",function(){
+    cancelReply();input.focus();
+  });
+
+  /* ----- send ----- */
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var text=input.value.trim();
+    if(!text){input.focus();return;}
+    messages.push({
+      id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+      author:myName,text:text.slice(0,1000),ts:Date.now(),
+      replyTo:replying
+    });
+    if(messages.length>500)messages=messages.slice(-500);
+    input.value="";cancelReply();
+    persist();renderList(true);
+    setStatus(t("✓ Sent — saved on this phone. Copy chat to share it with the group.",
+                "✓ ተልኳል — በዚህ ስልክ ላይ ተቀምጧል። ለቡድኑ ለማጋራት ቻቱን ይቅዱ።"));
+    input.focus();
+  });
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"&&!e.shiftKey){
+      e.preventDefault();
+      if(form.requestSubmit)form.requestSubmit();
+      else form.dispatchEvent(new Event("submit",{cancelable:true}));
+    }
+  });
+
+  /* ----- copy / share / clear ----- */
+  function messageText(m){
+    var head=m.replyTo
+      ? "↩ Reply to "+m.replyTo.author+": “"+short(m.replyTo.text,140)+"”\n"
+      : "";
+    return head+m.author+": "+m.text;
+  }
+  function chatText(){
+    var lines=["Group 1 — Group chat",""];
+    messages.forEach(function(m){
+      lines.push("["+fmtTime(m.ts)+"] "+messageText(m));
+    });
+    return lines.join("\n");
+  }
+  function copyText(text,okMsg){
+    function done(){setStatus(okMsg);}
+    function fail(){
+      setStatus(t("Copy did not work on this device — long-press a message to copy it.",
+                  "መቅዳት አልተሳካም።"));
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,fail);
+    }else{
+      var ta=document.createElement("textarea");
+      ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}catch(e){fail();}
+      document.body.removeChild(ta);
+    }
+  }
+  function needMessages(){
+    if(messages.length)return true;
+    setStatus(t("No messages yet — write one first.","እስካሁን መልእክት የለም — መጀመሪያ ይጻፉ።"));
+    input.focus();return false;
+  }
+  $("gcCopy").addEventListener("click",function(){
+    if(!needMessages())return;
+    copyText(chatText(),t("✓ Chat copied — paste it in your group chat app so everyone sees it.",
+                          "✓ ቻቱ ተቅድቷል — ሁሉም እንዲያየው ወደ ቡድን ቻት ይለጥፉ።"));
+  });
+  $("gcShare").addEventListener("click",function(){
+    if(!needMessages())return;
+    var text=chatText();
+    if(navigator.share){
+      navigator.share({title:"Group 1 — Group chat",text:text}).then(
+        function(){setStatus(t("✓ Shared.","✓ ተጋርቷል።"));},
+        function(err){
+          if(err&&err.name==="AbortError")return;
+          copyText(text,t("✓ Chat copied — paste it in your group chat app.",
+                          "✓ ቻቱ ተቅድቷል።"));
+        });
+    }else{
+      copyText(text,t("✓ Chat copied — paste it in your group chat app so everyone sees it.",
+                      "✓ ቻቱ ተቅድቷል — ወደ ቡድን ቻት ይለጥፉ።"));
+    }
+  });
+  var clearBtn=$("gcClear");
+  clearBtn.addEventListener("click",function(){
+    if(!needMessages())return;
+    if(!clearArmed){
+      clearArmed=true;clearBtn.classList.add("armed");
+      clearBtn.textContent=t("Tap again to clear","እንደገና ይንኩ");
+      clearTimer=setTimeout(resetClear,4000);
+      return;
+    }
+    clearTimeout(clearTimer);resetClear();
+    messages=[];cancelReply();persist();renderList(false);
+    setStatus(t("Chat cleared from this phone.","ቻቱ ከዚህ ስልክ ጸድቷል።"));
+  });
+  function resetClear(){
+    clearArmed=false;clearBtn.classList.remove("armed");
+    clearBtn.textContent=am()?"አጽዳ":"Clear";
+  }
+
+  /* re-render dynamic labels when Amharic/English toggles */
+  new MutationObserver(function(){renderWho();renderList(false);resetClear();})
+    .observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+
+  renderWho();renderList(false);
 })();
 </script>
 </body>
