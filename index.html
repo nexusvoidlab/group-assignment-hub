@@ -147,6 +147,18 @@
   .status{display:inline-block;margin-top:10px;font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
     background:#eef1f4;color:var(--ink2);border-radius:999px;padding:4px 11px}
 
+  /* floor plan diagrams */
+  .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 16px;font-size:.88rem;color:var(--ink2)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:18px;height:18px;border-radius:5px;border:1.5px solid rgba(23,50,79,.4);flex:none}
+  .plans{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:22px}
+  @media(min-width:900px){.plans{grid-template-columns:1fr 1fr}}
+  .plan{margin:0;background:var(--paper2);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 12px 8px}
+  .plan h3{margin:0 4px 2px;font-size:1.15rem}
+  .plan .plan-sub{margin:0 4px 8px;color:var(--muted);font-size:.88rem}
+  .plan svg{width:100%;height:auto;display:block}
+  .plan figcaption{color:var(--muted);font-size:.85rem;padding:6px 6px 8px}
+
   /* checklists */
   .check-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
   .progress{flex:1 1 180px;height:10px;background:var(--sky);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
@@ -328,8 +340,32 @@
 
   <!-- Floors -->
   <section id="floors">
-    <div class="sec-head"><span class="sec-no">05</span><h2>Floor guide</h2></div>
-    <p class="lede">Rooms read from the group’s hand-drawn floor plans, scale 1:50 — <b>read from hand drawings, group to confirm</b> (a few labels were hard to read). Who draws which floor is still to be decided.</p>
+    <div class="sec-head"><span class="sec-no">05</span><h2>Floor plans — Ground, 1, 2, 3</h2></div>
+    <p class="lede">All four floors placed on the same grid and orientation as the axis diagram above: axes <b>A–F</b> across (600 + 200 + 702 + 200 + 600 cm), axes <b>5 at the top to 1 at the bottom</b> (503 × 4 cm), entrance on the axis-1 side, stair + verandah at the axis-5 end between C–D. These are <b>schematic room blocks</b> read from the group’s hand-drawn floor plans (scale 1:50) — <b>group to confirm</b> positions and the few labels that were hard to read. Who draws which floor is still to be decided.</p>
+    <div class="legend" aria-label="Plan legend">
+      <span><i style="background:#e3eef7"></i>Room / office</span>
+      <span><i style="background:#e8eef4"></i>Corridor</span>
+      <span><i style="background:#dff0e4"></i>Garden</span>
+      <span><i style="background:#fbe3ef"></i>Stair + verandah</span>
+      <span><i style="background:#f7ecd4"></i>Store / toilet</span>
+      <span><i style="background:#e9e2f6"></i>Library</span>
+      <span><i style="background:#fffdf7;border-style:dashed"></i>Open / to confirm</span>
+    </div>
+    <div class="plans">
+      <figure class="plan"><h3>Ground floor</h3><p class="plan-sub">Entrance at axis 1 · garden in the middle · stair at axis 5</p>
+        <div id="planGround" role="img" aria-label="Ground floor schematic plan: Studio, wood-partition office and Vocational Guidance and Counselling Office on the A-B side; garden in the middle C-D bay axes 1 to 4; Training and Academic Affairs Vice Dean, Trainee Development Vice Dean, store and toilet on the E-F side; corridors along B-C and D-E; stair and verandah at the axis-5 end; entrance arrows on the axis-1 side."></div>
+        <figcaption>Schematic — group to confirm. Green arrows = entrance (axis-1 side, same side as the floor title on the sheet).</figcaption></figure>
+      <figure class="plan"><h3>First floor</h3><p class="plan-sub">Vice Dean + secretary · open over the garden · stair at axis 5</p>
+        <div id="planFirst" role="img" aria-label="First floor schematic plan: Industry Extension and Technology Transfer Vice Dean, secretary room with glass partition, store and toilet on the A-B side; open area over the garden in the middle C-D bay, to confirm; large open area with wood partitions on the E-F side, label unclear; corridors along B-C and D-E; stair and verandah at the axis-5 end."></div>
+        <figcaption>Schematic — group to confirm, especially the open middle bay and the E–F area (label unclear on the sheet).</figcaption></figure>
+      <figure class="plan"><h3>Second floor</h3><p class="plan-sub">Dean + conference · approximate (sheet was upside down)</p>
+        <div id="planSecond" role="img" aria-label="Second floor schematic plan, approximate because the sheet was photographed upside down: Dean Office, secretary room and rooms on one side; Capacity Building and Administration Vice Dean, secretary room and Conference Room on the other side; open middle bay; corridors along B-C and D-E; stair and verandah at the axis-5 end."></div>
+        <figcaption>Schematic and approximate — the second-floor sheet was upside down, so the group must confirm which side is which.</figcaption></figure>
+      <figure class="plan"><h3>Third floor</h3><p class="plan-sub">Library over most of the floor · stair at axis 5</p>
+        <div id="planThird" role="img" aria-label="Third floor schematic plan: library with reading tables and book shelves over most of the floor; toilets near the stair; rooms at the E-F end; stair and verandah at the axis-5 end between C and D."></div>
+        <figcaption>Schematic — group to confirm. Small blocks in the library = reading tables and book shelves.</figcaption></figure>
+    </div>
+    <h3 style="margin:0 0 12px">Room list by floor</h3>
     <div class="floors">
       <div class="floor"><div class="fhead"><div class="fnum">G</div><h3>Ground floor</h3></div>
         <ul>
@@ -726,6 +762,128 @@
   cx.forEach(function(v,i){rows+="<tr><td>Axis "+"ABCDEF".charAt(i)+'</td><td class="num">'+v+'</td><td class="num">'+fmt(v/100,2)+"</td></tr>";});
   cy.forEach(function(v,j){rows+="<tr><td>Axis "+(5-j)+" (from axis 5)</td><td class=\"num\">"+v+"</td><td class=\"num\">"+fmt(v/100,2)+"</td></tr>";});
   $("cumBody").innerHTML=rows;
+
+  /* ---------- floor plan diagrams (schematic, same grid/orientation) ---------- */
+  /* Room block: x = [letter-axis index from, to] (A=0 … F=5),
+     a = [numbered axis from, to] (1 at bottom … 5 at top). */
+  var planStyle={
+    room:    {fill:"#e3eef7",stroke:"#1d6fb8",text:"#17324f"},
+    corridor:{fill:"#e8eef4",stroke:"#7fa6c4",text:"#41607f",dash:"6 4"},
+    garden:  {fill:"#dff0e4",stroke:"#2e7d4f",text:"#1e6b3e"},
+    stair:   {fill:"#fbe3ef",stroke:"#c2187a",text:"#a31364"},
+    service: {fill:"#f7ecd4",stroke:"#b7791f",text:"#6d5312"},
+    library: {fill:"#e9e2f6",stroke:"#7a5fb5",text:"#46306e"},
+    open:    {fill:"#fffdf7",stroke:"#8aa2b8",text:"#41607f",dash:"7 5"}
+  };
+  function planSVG(rooms,entrance){
+    var px0=56,py0=92,pw=512,ps=pw/W,ph=H*ps,bot=py0+ph;
+    function PX(v){return px0+v*ps;} function PY(axis){return py0+(5-axis)*503*ps;}
+    var out='<svg viewBox="0 0 640 '+(bot+92).toFixed(0)+'" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,Consolas,monospace">';
+    /* faint bay shading + grid lines */
+    for(var i=0;i<hx.length;i++)for(var j=0;j<vy.length;j++)
+      if((i+j)%2===0)out+='<rect x="'+n1(PX(cx[i]))+'" y="'+n1(py0+cy[j]*ps)+'" width="'+n1(hx[i]*ps)+'" height="'+n1(vy[j]*ps)+'" fill="#eef4fa"/>';
+    rooms.forEach(function(r){
+      var st=planStyle[r.t],x=PX(cx[r.x[0]]),w=(cx[r.x[1]]-cx[r.x[0]])*ps;
+      var y=PY(r.a[1]),h=(r.a[1]-r.a[0])*503*ps;
+      if(r.t==="stair"){y-=40;h+=40;} /* stair projects beyond axis 5 */
+      out+='<rect x="'+n1(x)+'" y="'+n1(y)+'" width="'+n1(w)+'" height="'+n1(h)+'" fill="'+st.fill+'" fill-opacity="0.95" stroke="'+st.stroke+'" stroke-width="2"'+(st.dash?' stroke-dasharray="'+st.dash+'"':"")+'/>';
+      var ccx=x+w/2,ccy=y+h/2;
+      if(r.t==="garden"){
+        [x+10,x+w-40].forEach(function(bx){
+          out+='<rect x="'+n1(bx)+'" y="'+n1(y+14)+'" width="30" height="'+n1(h-28)+'" fill="#ffffff" fill-opacity="0.75" stroke="#7dbb8f" stroke-width="1.4"/>';
+          for(var gy=y+34;gy<y+h-18;gy+=32)out+='<circle cx="'+n1(bx+15)+'" cy="'+n1(gy)+'" r="7.5" fill="#bfe3c9" stroke="#2e7d4f" stroke-width="1.2"/>';
+        });
+      }
+      if(r.t==="library"){
+        for(var lx=x+14;lx<x+w-30;lx+=44)for(var ly=y+16;ly<y+h-26;ly+=52)
+          out+='<rect x="'+n1(lx)+'" y="'+n1(ly)+'" width="32" height="20" fill="#ffffff" fill-opacity="0.65" stroke="#a68fd0" stroke-width="1.2"/>';
+      }
+      if(r.t==="stair"){
+        var fx1=x+16,fx2=x+w-16,fy1=y+12,fy2=py0+38;
+        out+='<rect x="'+n1(fx1)+'" y="'+n1(fy1)+'" width="'+n1(fx2-fx1)+'" height="'+n1(fy2-fy1)+'" fill="#ffffff" stroke="#c2187a" stroke-width="1.6"/>';
+        for(var ty=fy1+9;ty<fy2-2;ty+=9)out+='<line x1="'+n1(fx1)+'" y1="'+n1(ty)+'" x2="'+n1(fx2)+'" y2="'+n1(ty)+'" stroke="#e58abb" stroke-width="1.2"/>';
+        out+='<line x1="'+n1(ccx)+'" y1="'+n1(fy2-5)+'" x2="'+n1(ccx)+'" y2="'+n1(fy1+11)+'" stroke="#c2187a" stroke-width="3.5"/>';
+        out+='<polygon points="'+n1(ccx)+','+n1(fy1+2)+' '+n1(ccx-7.5)+','+n1(fy1+15)+' '+n1(ccx+7.5)+','+n1(fy1+15)+'" fill="#c2187a"/>';
+        ccy=y+h-30;
+      }
+      var lines=r.label||[],longest=lines.reduce(function(m,l){return Math.max(m,l.replace(/&amp;/g,"&").length);},1);
+      var size=r.t==="corridor"?14:Math.min(16.5,(w-16)/(longest*0.62));
+      if(r.t==="corridor"){
+        out+='<text x="'+n1(ccx)+'" y="'+n1(ccy)+'" text-anchor="middle" font-size="'+size+'" font-weight="bold" letter-spacing="2" fill="'+st.text+'" stroke="#fffdf7" stroke-width="3.5" paint-order="stroke" transform="rotate(-90 '+n1(ccx)+' '+n1(ccy)+')">'+lines.join(" ")+'</text>';
+      }else if(lines.length){
+        var startY=ccy-(lines.length-1)*(size+3)/2+(r.sub?-8:5);
+        lines.forEach(function(ln,k){
+          out+='<text x="'+n1(ccx)+'" y="'+n1(startY+k*(size+3))+'" text-anchor="middle" font-size="'+size+'" font-weight="bold" fill="'+st.text+'" stroke="'+st.fill+'" stroke-width="4" paint-order="stroke">'+ln+'</text>';
+        });
+        if(r.sub)out+='<text x="'+n1(ccx)+'" y="'+n1(startY+lines.length*(size+3)+2)+'" text-anchor="middle" font-size="'+n1(Math.min(12,(w-12)/(r.sub.length*0.62)))+'" fill="'+st.text+'" stroke="'+st.fill+'" stroke-width="4" paint-order="stroke">'+r.sub+'</text>';
+      }
+    });
+    cx.forEach(function(v){out+='<line x1="'+n1(PX(v))+'" y1="'+(py0-58)+'" x2="'+n1(PX(v))+'" y2="'+n1(bot+14)+'" stroke="#1d6fb8" stroke-width="1.2" stroke-dasharray="14 5 3 5" opacity="0.65"/>';});
+    cy.forEach(function(v){out+='<line x1="'+(px0-26)+'" y1="'+n1(py0+v*ps)+'" x2="'+(px0+pw+20)+'" y2="'+n1(py0+v*ps)+'" stroke="#1d6fb8" stroke-width="1.2" stroke-dasharray="14 5 3 5" opacity="0.65"/>';});
+    out+='<rect x="'+px0+'" y="'+py0+'" width="'+pw+'" height="'+n1(ph)+'" fill="none" stroke="#17324f" stroke-width="2.6"/>';
+    cx.forEach(function(v,i){
+      out+='<circle cx="'+n1(PX(v))+'" cy="'+(py0-72)+'" r="14" fill="#fffdf7" stroke="#17324f" stroke-width="1.6"/>';
+      out+='<text x="'+n1(PX(v))+'" y="'+(py0-67)+'" text-anchor="middle" font-size="14" font-weight="bold" fill="#17324f">'+"ABCDEF".charAt(i)+'</text>';
+    });
+    cy.forEach(function(v,j){
+      out+='<circle cx="'+(px0-40)+'" cy="'+n1(py0+v*ps)+'" r="14" fill="#fffdf7" stroke="#17324f" stroke-width="1.6"/>';
+      out+='<text x="'+(px0-40)+'" y="'+n1(py0+v*ps+5)+'" text-anchor="middle" font-size="14" font-weight="bold" fill="#17324f">'+(5-j)+'</text>';
+    });
+    if(entrance){
+      [[1,2],[3,4]].forEach(function(b){
+        var ex=PX((cx[b[0]]+cx[b[1]])/2);
+        out+='<rect x="'+n1(ex-16)+'" y="'+n1(bot-3.5)+'" width="32" height="7" fill="#fffdf7"/>';
+        out+='<line x1="'+n1(ex)+'" y1="'+n1(bot+46)+'" x2="'+n1(ex)+'" y2="'+n1(bot+13)+'" stroke="#2e7d4f" stroke-width="4.5"/>';
+        out+='<polygon points="'+n1(ex)+','+n1(bot+1)+' '+n1(ex-9)+','+n1(bot+17)+' '+n1(ex+9)+','+n1(bot+17)+'" fill="#2e7d4f"/>';
+      });
+      out+='<text x="'+n1(PX((cx[2]+cx[3])/2))+'" y="'+n1(bot+70)+'" text-anchor="middle" font-size="16" font-weight="bold" letter-spacing="2.5" fill="#1e6b3e">ENTRANCE</text>';
+    }else{
+      out+='<text x="'+n1(px0+pw/2)+'" y="'+n1(bot+42)+'" text-anchor="middle" font-size="13" fill="#6b7f93">axis 1 side below · stair + verandah at axis 5 (top)</text>';
+    }
+    return out+"</svg>";
+  }
+  var corr=[{x:[1,2],a:[1,5],t:"corridor",label:["CORRIDOR"]},
+            {x:[3,4],a:[1,5],t:"corridor",label:["CORRIDOR"]}];
+  var stairBlock={x:[2,3],a:[4,5],t:"stair",label:["STAIR +","VERANDAH"]};
+  $("planGround").innerHTML=planSVG(corr.concat([
+    {x:[0,1],a:[1,2],t:"room",label:["STUDIO"],sub:"wood inner wall"},
+    {x:[0,1],a:[2,4],t:"room",label:["OFFICE"],sub:"wood partition"},
+    {x:[0,1],a:[4,5],t:"room",label:["VOCATIONAL","GUIDANCE &amp;","COUNSELLING"]},
+    {x:[2,3],a:[1,4],t:"garden",label:["GARDEN"],sub:"courtyard · planted beds"},
+    stairBlock,
+    {x:[4,5],a:[1,3],t:"room",label:["TRAINING &amp;","ACADEMIC AFFAIRS","VICE DEAN"]},
+    {x:[4,5],a:[3,4],t:"room",label:["TRAINEE","DEVELOPMENT","VICE DEAN"]},
+    {x:[4,5],a:[4,5],t:"service",label:["STORE +","TOILET"]}
+  ]),true);
+  $("planFirst").innerHTML=planSVG(corr.concat([
+    {x:[0,1],a:[1,3],t:"room",label:["INDUSTRY EXTENSION","&amp; TECHNOLOGY","TRANSFER VICE DEAN"]},
+    {x:[0,1],a:[3,4],t:"room",label:["SECRETARY","ROOM"],sub:"glass partition"},
+    {x:[0,1],a:[4,5],t:"service",label:["STORE +","TOILET"]},
+    {x:[2,3],a:[1,4],t:"open",label:["OPEN OVER","GARDEN"],sub:"to confirm"},
+    stairBlock,
+    {x:[4,5],a:[1,5],t:"open",label:["LARGE OPEN","AREA"],sub:"wood partitions · label unclear"}
+  ]),false);
+  $("planSecond").innerHTML=planSVG(corr.concat([
+    {x:[0,1],a:[1,3],t:"room",label:["DEAN","OFFICE"]},
+    {x:[0,1],a:[3,4],t:"room",label:["SECRETARY","ROOM"],sub:"frosted glass"},
+    {x:[0,1],a:[4,5],t:"room",label:["ROOMS"],sub:"to confirm"},
+    {x:[2,3],a:[1,4],t:"open",label:["OPEN OVER","GARDEN"],sub:"to confirm"},
+    stairBlock,
+    {x:[4,5],a:[1,2],t:"room",label:["CAPACITY BUILDING","&amp; ADMINISTRATION","VICE DEAN"]},
+    {x:[4,5],a:[2,3],t:"room",label:["SECRETARY","ROOM"]},
+    {x:[4,5],a:[3,5],t:"room",label:["CONFERENCE","ROOM"]}
+  ]),false);
+  $("planThird").innerHTML=planSVG([
+    {x:[1,2],a:[1,4],t:"corridor",label:["CIRCULATION"]},
+    {x:[3,4],a:[1,3],t:"corridor",label:["CIRCULATION"]},
+    {x:[0,1],a:[1,5],t:"library",label:["LIBRARY"],sub:"tables + shelves"},
+    {x:[2,3],a:[1,4],t:"library",label:["LIBRARY"],sub:"reading tables"},
+    stairBlock,
+    {x:[4,5],a:[1,3],t:"library",label:["LIBRARY"],sub:"book shelves"},
+    {x:[4,5],a:[3,5],t:"room",label:["ROOMS"],sub:"E–F end · to confirm"},
+    {x:[1,2],a:[4,5],t:"service",label:["TOILET"]},
+    {x:[3,4],a:[3,5],t:"service",label:["TOILETS"],sub:"near stair"}
+  ],false);
 
   /* ---------- layers ---------- */
   var layers=[
