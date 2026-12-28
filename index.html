@@ -2487,13 +2487,77 @@
     html[data-page] body{background:#fff!important;color:#111!important}
     .solaris-status,.solaris-cta{display:none!important}
   }
+
+  /* ===== AI AGENT page (own page, compact, Solaris dark green) ===== */
+  html[data-page="ai"] main>section:not(#ai-agent){display:none}
+  html[data-page="ai"] [data-page-only]:not([data-page-only="ai"]){display:none!important}
+  .ai-title{display:none}
+  html[data-page="ai"] .title-row h1{display:none}
+  html[data-page="ai"] .ai-title{display:block;font-size:1.3rem;margin:0;line-height:1.2;text-transform:none}
+  html[data-page="ai"] .hero-home{display:none}
+  html[data-page="ai"] .solaris-kicker,html[data-page="ai"] .solaris-sub,html[data-page="ai"] .solaris-cta{display:none}
+  html[data-page="ai"] .solaris-status{padding:5px 2px 7px}
+  html[data-page="ai"] .topbar{padding:8px 0 2px}
+  html[data-page="ai"] .title-row{margin-top:6px;gap:8px}
+  html[data-page="ai"] .ask-ai-btn{display:none}
+  html[data-page="ai"] .search-bar{margin-top:8px;min-height:40px;padding:7px 13px}
+  html[data-page="ai"] main{padding:8px 10px 10px}
+  html[data-page="ai"] main section{margin-bottom:0}
+  html[data-page="ai"] footer{display:none}
+  html[data-page="ai"] #ai-agent .sec-head{display:none}
+  .agent-card{display:flex;flex-direction:column;background:#05170f;border:1px solid var(--line);
+    border-radius:18px;padding:10px;min-height:calc(100dvh - 250px)}
+  .agent-tools{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+  .agent-tools::-webkit-scrollbar{display:none}
+  .agent-tools button,.agent-chips button{flex:none;min-height:32px;padding:4px 11px;border-radius:999px;
+    border:1px solid rgba(46,230,107,.45);background:#0b2b1c;color:#d9ffe6;font:inherit;
+    font-size:.84rem;font-weight:650;cursor:pointer}
+  .agent-msgs{flex:1;display:flex;flex-direction:column;gap:9px;padding:6px 2px 10px;overflow-y:auto}
+  .agent-msg{max-width:90%;font-size:.95rem;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+  .agent-msg.user{align-self:flex-end;background:#0d5c32;color:#eafff1;border-radius:15px;
+    border-bottom-right-radius:5px;padding:8px 12px}
+  .agent-msg.bot{align-self:flex-start;background:#0b2b1c;color:var(--ink);
+    border:1px solid var(--line2);border-radius:15px;border-top-left-radius:5px;padding:8px 12px}
+  .agent-msg.bot a{color:#2ee66b}
+  .agent-steps{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 7px}
+  .agent-steps span{font-size:.7rem;font-weight:700;color:#baffd2;background:rgba(46,230,107,.12);
+    border:1px solid rgba(46,230,107,.35);border-radius:999px;padding:1px 7px}
+  .agent-brain{font-size:.74rem;color:var(--muted);margin-top:7px}
+  .agent-actions{display:flex;gap:5px;margin-top:7px}
+  .agent-actions button{min-height:28px;padding:2px 9px;border-radius:999px;border:1px solid var(--line2);
+    background:transparent;color:#baffd2;font:inherit;font-size:.78rem;cursor:pointer}
+  .agent-chips{display:flex;gap:6px;flex-wrap:wrap;padding:6px 0}
+  .agent-composer{position:sticky;z-index:30;bottom:calc(80px + env(safe-area-inset-bottom));
+    background:#05170f;border:1px solid var(--line);border-radius:16px;padding:7px}
+  .agent-form{display:flex;gap:7px;align-items:center}
+  .agent-form input{flex:1;min-width:0;min-height:42px;border-radius:999px;padding:8px 14px;
+    background:#020b07;color:#fff;border:1px solid var(--line);font:inherit;font-size:.95rem}
+  .agent-mic{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);
+    background:#0b2b1c;color:#d9ffe6;cursor:pointer;font-size:1rem}
+  .agent-send{flex:none;min-height:42px;padding:8px 17px;border:none;border-radius:999px;
+    background:#2ee66b;color:#03130c;font:inherit;font-weight:800;cursor:pointer}
+  .agent-settings{margin-top:10px;background:#071a12;border:1px solid var(--line);border-radius:16px;padding:12px}
+  .agent-settings summary{cursor:pointer;font-weight:750;color:#d9ffe6}
+  .agent-settings p{font-size:.9rem;color:var(--ink2);line-height:1.5}
+  .agent-settings a{color:#2ee66b}
+  .agent-settings label{display:block;font-size:.85rem;font-weight:650;margin:10px 0 4px;color:var(--ink2)}
+  .agent-settings input,.agent-settings select{width:100%;min-height:40px;border-radius:10px;padding:7px 10px;
+    background:#020b07;color:#fff;border:1px solid var(--line);font:inherit;font-size:.92rem}
+  .agent-settings .row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+  .agent-settings .row button{min-height:36px;padding:6px 14px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(46,230,107,.5);background:#0b2b1c;color:#d9ffe6;font:inherit;font-weight:700}
+  .agent-key-status{font-size:.85rem;color:#baffd2}
+  /* 5 bottom-nav tabs fit a phone */
+  html[data-page] .toc a.page-link{font-size:.86rem;padding:8px 1px;min-width:0}
+  html[data-page] .toc a.page-link .nav-icon{padding:4px 9px}
+  html[data-page] .toc a.page-link .nav-icon svg{width:21px;height:21px}
 </style>
 <script>
 /* Pick the starting page before first paint: #home / #plans / #tools,
    or an old section link (#floors, #layers, ...) mapped to its page. */
 (function(){var h=(location.hash||"").slice(1);
-var m={deadline:"home",building:"home",team:"home",share:"home",members:"home",tasks:"home",axis:"plans",floors:"plans",layers:"plans",notes:"plans","group-chat":"chat",calculators:"tools","print-check":"tools",decisions:"tools",links:"tools"};
-document.documentElement.setAttribute("data-page",m[h]||(h==="plans"||h==="chat"||h==="tools"?h:"home"));
+var m={deadline:"home",building:"home",team:"home",share:"home",members:"home",tasks:"home",axis:"plans",floors:"plans",layers:"plans",notes:"plans","group-chat":"chat","ai-agent":"ai",calculators:"tools","print-check":"tools",decisions:"tools",links:"tools"};
+document.documentElement.setAttribute("data-page",m[h]||(h==="plans"||h==="chat"||h==="ai"||h==="tools"?h:"home"));
 /* restore dark/light saved on this device, before first paint */
 try{var t=localStorage.getItem("group1-hub-theme");
 if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
@@ -2518,9 +2582,10 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       <p class="page-title plans-title"><span class="cyber-title-text plans-title-text">Plans</span></p>
       <p class="page-title tools-title"><span class="cyber-title-text tools-title-text">Tools</span></p>
       <p class="page-title chat-title"><span class="cyber-title-text chat-title-text">Group Chat</span></p>
-      <button type="button" class="ask-ai-btn" id="askAiTop" aria-haspopup="dialog" aria-controls="chatPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Ask AI</button>
+      <p class="page-title ai-title"><span class="cyber-title-text ai-title-text">AI Agent</span></p>
+      <a class="ask-ai-btn" id="askAiTop" href="#ai" style="text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Ask AI</a>
     </div>
-    <p class="solaris-sub"><span class="sub-home">Our 4-floor building assignment in one place — plans, layers, tasks and group chat.</span><span class="sub-plans">Your floor plans first, then building size and the exact 25 layers.</span><span class="sub-tools">Summary, print check, calculators, decisions and links.</span><span class="sub-chat">Group chat for logged-in members.</span></p>
+    <p class="solaris-sub"><span class="sub-home">Our 4-floor building assignment in one place — plans, layers, tasks and group chat.</span><span class="sub-plans">Your floor plans first, then building size and the exact 25 layers.</span><span class="sub-tools">Summary, print check, calculators, decisions and links.</span><span class="sub-chat">Group chat for logged-in members.</span><span class="sub-ai">Ask, calculate, quiz and plan.</span></p>
     <div class="solaris-cta"><a class="cta-main" href="#plans">Open Plans →</a><a class="cta-ghost" href="#chat">Open Chat</a></div>
     <button type="button" class="search-bar" id="searchOpen" aria-haspopup="dialog" aria-controls="searchSheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-am="ሁሉንም ፈልግ… አባል፣ ንብርብር፣ ሥራ፣ ክፍል">Search everything… member, layer, task, room</span></button>
     <div class="hero-home">
@@ -2582,6 +2647,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     <a class="page-link" href="#home" data-page-link="home"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span>Home</span></a>
     <a class="page-link" href="#plans" data-page-link="plans"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg></span><span>Plans</span></a>
     <a class="page-link" href="#chat" data-page-link="chat"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>Chat</span></a>
+    <a class="page-link" href="#ai" data-page-link="ai"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8L19 20.6l-.8-2-2-.8 2-.8z"/></svg></span><span>AI</span></a>
     <a class="page-link" href="#tools" data-page-link="tools"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 8.7 15.3 2.7a1 1 0 0 0-1.4 0L2.7 13.9a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10.1a1 1 0 0 0 0-1.4Z"/><path d="m7.5 10.5 2 2M10.5 7.5l2 2M13.5 4.5l2 2"/></svg></span><span>Tools</span></a>
   </div>
 </nav>
@@ -3168,6 +3234,57 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     </div>
   </section>
 
+  <!-- AI Agent: own page -->
+  <section id="ai-agent">
+    <div class="sec-head"><span class="sec-no">AI</span><h2>AI Agent</h2></div>
+    <div class="agent-card">
+      <details class="agent-settings" id="agentSettings" style="margin:0 0 10px">
+        <summary>🧠 Real AI brain — turn on with a free key</summary>
+        <p class="agent-key-status" id="agentBrainTop" role="status">Brain now: Local hub brain. Add a free key below for real AI answers.</p>
+        <p>Without a key, the agent answers from hub data on this phone. With your own free key, answers use Gemini or Groq with hub facts. Key stays <b>only on this phone</b> — never in the hub code. Do not share your key.</p>
+        <p>1. Get a free key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini key</a> or <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq key</a>.<br>2. Paste it below, tap Save, then Test.</p>
+        <label for="agentBrain">Brain</label>
+        <select id="agentBrain"><option value="local">Local hub agent (no key)</option><option value="gemini">Gemini</option><option value="groq">Groq</option></select>
+        <label for="agentKey">API key (this phone only)</label>
+        <input id="agentKey" type="password" autocomplete="off" placeholder="Paste key…">
+        <label for="agentModel">Model</label>
+        <input id="agentModel" type="text" autocomplete="off" value="gemini-3.5-flash-lite">
+        <div class="row">
+          <button type="button" id="agentKeySave">Save</button>
+          <button type="button" id="agentKeyTest">Test key</button>
+          <button type="button" id="agentKeyShow">Show</button>
+          <button type="button" id="agentKeyClear">Clear key</button>
+        </div>
+        <p class="agent-key-status" id="agentKeyStatus" role="status"></p>
+      </details>
+      <div class="agent-tools" aria-label="Agent tools">
+        <button type="button" data-agent-tool="What can you do?">Tools</button>
+        <button type="button" data-agent-tool="Print checklist">Checklist</button>
+        <button type="button" data-agent-tool="Quiz me">Quiz</button>
+        <button type="button" data-agent-tool="Meeting agenda">Meeting</button>
+        <button type="button" data-agent-tool="Copy all layer names">Layers</button>
+        <button type="button" data-agent-tool="My saved notes">Notes</button>
+      </div>
+      <div class="agent-msgs" id="agentMsgs" aria-live="polite" aria-label="AI agent messages"></div>
+      <div class="agent-chips" id="agentChips" aria-label="Suggested questions">
+        <button type="button">Stair UP or DN?</button>
+        <button type="button">503 cm at 1:50</button>
+        <button type="button">Which layer for doors?</button>
+        <button type="button">First floor checklist</button>
+        <button type="button">Quiz me</button>
+        <button type="button">Translate deadline to Amharic</button>
+      </div>
+      <div class="agent-composer">
+        <form class="agent-form" id="agentForm">
+          <label for="agentInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask the AI agent</label>
+          <input id="agentInput" type="text" autocomplete="off" placeholder="Ask… or: remember …" maxlength="500">
+          <button type="button" class="agent-mic" id="agentMic" aria-label="Ask by voice" title="Ask by voice">🎤</button>
+          <button type="submit" class="agent-send">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -3448,82 +3565,11 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
 })();
 </script>
 
-<!-- AI chat support -->
-<button type="button" class="chat-fab" id="chatFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="chatPanel">
-  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="3"/></svg>
-  Ask AI <span class="dot" aria-hidden="true"></span>
-</button>
-
-<section class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" hidden>
-  <div class="chat-head">
-    <div>
-      <h2 id="chatTitle">Ask Group 1 AI</h2>
-      <p>Simple answers from this hub</p>
-    </div>
-    <button type="button" class="chat-close" id="chatClose" aria-label="Close AI chat">&times;</button>
-  </div>
-  <div class="chat-msgs" id="chatMsgs" aria-live="polite">
-    <div class="msg bot">Hello, Group 1! Ask me about members, axis dimensions, layers, floors and rooms, the stair, scale, tasks, decisions, calculators, or AutoCAD tips.</div>
-  </div>
-  <div class="chat-chips" id="chatChips" aria-label="Suggested questions">
-    <button type="button">Stair UP or DN?</button>
-    <button type="button">Which layer for doors?</button>
-    <button type="button">What are the axis sizes?</button>
-    <button type="button">Ground floor rooms</button>
-    <button type="button">What scale do we use?</button>
-    <button type="button">Who is the leader?</button>
-  </div>
-  <form class="chat-form" id="chatForm">
-    <label class="sr-only" for="chatInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Type your question</label>
-    <input id="chatInput" type="text" autocomplete="off" placeholder="Type your question…" maxlength="300">
-    <button type="button" class="chat-mic" id="chatMic" aria-label="Ask by voice" title="Ask by voice">🎤</button>
-    <button type="submit" class="chat-send" data-am="ላክ">Send</button>
-  </form>
-</section>
-
+<!-- AI Agent page logic -->
 <script>
-(function(){
+/*AGENT_CORE_START*/
+var Group1AgentCore=(function(){
   "use strict";
-  var fab=document.getElementById("chatFab"), panel=document.getElementById("chatPanel"),
-      closeBtn=document.getElementById("chatClose"), msgs=document.getElementById("chatMsgs"),
-      form=document.getElementById("chatForm"), input=document.getElementById("chatInput"),
-      chips=document.getElementById("chatChips"), lastFocus=null;
-
-  function openChat(){
-    lastFocus=document.activeElement;
-    panel.hidden=false; fab.hidden=true; fab.setAttribute("aria-expanded","true");
-    /* greeting first: never open scrolled past its top */
-    msgs.scrollTop=msgs.children.length<=1?0:msgs.scrollHeight;
-    setTimeout(function(){ input.focus(); },30);
-  }
-  function closeChat(){
-    panel.hidden=true; fab.hidden=false; fab.setAttribute("aria-expanded","false");
-    var top=document.getElementById("askAiTop");
-    if(top)top.focus(); else fab.focus();
-  }
-  var askTop=document.getElementById("askAiTop");
-  if(askTop)askTop.addEventListener("click",openChat);
-  fab.addEventListener("click",openChat);
-  closeBtn.addEventListener("click",closeChat);
-  document.querySelectorAll("[data-open-chat]").forEach(function(b){ b.addEventListener("click",openChat); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !panel.hidden) closeChat(); });
-
-  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-  function render(text){
-    return esc(text)
-      .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
-      .replace(/\[([^\]]+)\]\((#[a-z-]+)\)/g,'<a href="$2" data-chat-link>$1</a>');
-  }
-  function addMsg(text,who){
-    var d=document.createElement("div");
-    d.className="msg "+who; d.innerHTML=render(text);
-    msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
-    return d;
-  }
-  msgs.addEventListener("click",function(e){
-    if(e.target.hasAttribute && e.target.hasAttribute("data-chat-link")) closeChat();
-  });
-
   /* ---------- knowledge: exact layer details from the group DWG ---------- */
   var LAYERS={
     "0":"**0** — AutoCAD default layer. Do not draw assignment work on it.",
@@ -3558,8 +3604,8 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   var INTENTS=[
     {k:["stair up","up or dn","dn or up","arrow","stair direction","up or down"],a:"**Stair arrow = UP on all 4 floors** — Ground, First, Second and Third. **Not DN** on the upper floors.\n\nAlso: the door/room at the stair is **only on Ground**. On First, Second and Third there is **no door and no room** there — draw none in CAD.\n\nSee [Floors](#floors)."},
     {k:["door at the stair","door near stair","room at the stair","no door","door on first","door on second","door on third","upper floor door"],a:"The door/room at the stair/verandah is **only on the Ground floor**.\nOn **First, Second and Third: no door, no room** there. The plans on this page already have it removed — draw it the same way in CAD."},
-    {k:["who is the leader","leader","owner","who leads","edl"],a:"**Edl is the group leader** of Group 1.\nThe 7 members: Last void | K (Abdu), Hamza, ABREHAM, Abna, **Edl (Leader)**, yosa 16 and meli.\n\nSee [Members](#members)."},
-    {k:["member","who is in","group members","how many people","how many members","team"],a:"Group 1 has **7 members**:\n• Last void | K (Abdu)\n• Hamza\n• ABREHAM\n• Abna\n• **Edl — Leader**\n• yosa 16\n• meli"},
+    {k:["who is the leader","leader","owner","who leads","edl"],a:"**Edl is the group leader** of Group 1.\nThe 7 members: Last void | K, Hamza, ABREHAM, Abna, **Edl (Leader)**, yosa 16 and meli.\n\nSee [Members](#members)."},
+    {k:["member","who is in","group members","how many people","how many members","team"],a:"Group 1 has **7 members**:\n• Last void | K\n• Hamza\n• ABREHAM\n• Abna\n• **Edl — Leader**\n• yosa 16\n• meli"},
     {k:["axis","grid size","dimensions","dimension of building","building size","footprint","how big","width","depth","2302","2012","503","600","702"],a:"**Axis sizes (decided — use these everywhere):**\n• Across A→F: **600 + 200 + 702 + 200 + 600 = 2302 cm = 23.02 m**\n• Down 5→1: **503 × 4 = 2012 cm = 20.12 m**\n• Footprint: **463.16 m²** per floor, **1,852.65 m²** for 4 floors\n• Axis **5 at the top** (stair end), axis **1 at the bottom** (entrance)\n\nSee [Axis grid](#axis)."},
     {k:["scale","1:50","1:100","plot","print size","paper size","a1","a3"],a:"**Scale is 1:50 — decided.** ✅\nThe old 1:100 on A3 is finished — do not use it.\nSheet size **A1** still needs group confirmation before plotting.\n\nQuick check: 2302 cm at 1:50 = **460.4 mm** on paper. Try the [Calculators](#calculators)."},
     {k:["north","compass"],a:"**North points down** ↓ — the axis-1 side (bottom of the plan) is north. This is **to confirm** as a group, so check before final plotting."},
@@ -3574,7 +3620,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     {k:["first floor","floor 1","classroom"],a:"**First floor:**\n• A–B: Toilet + Store (4–5), Secretary (3–4), Industry Extension Dean (1–3)\n• E–F: Toilet + Store (4–5), Classroom 1 (3–4), Classroom 2 (1–3)\n• Middle: open to below over the garden\n• Stair **UP**, **no door/room at the stair**"},
     {k:["second floor","floor 2"],a:"**Second floor:**\n• A–B: Two Offices (4–5), Secretary (3–4), Dean Office (1–3)\n• E–F: Conference (3–5), Secretary (2–3), Capacity Building Dean (1–2)\n• Middle: open to below\n• Stair **UP**, **no door/room at the stair**"},
     {k:["third floor","floor 3","library"],a:"**Third floor:**\n• **Library** across axes 1–4 — Book Stacks (A–B), reading tables (middle), Study Room (E–F)\n• Librarian Office (E–F, 4–5)\n• Women toilet (B–C) and Men toilet (D–E) beside the stair\n• Stair **UP**, **no door/room at the stair**"},
-    {k:["which floor","who draws","my floor","assign"],a:"**Who draws which floor:**\n• Ground — **Edl**\n• First — **Last void | K (Abdu)**\n• Second — **meli**\n• Third — **yosa 16**\nChange it in [Team plan](#team) on Home. Room lists: [Floors](#floors)."},
+    {k:["which floor","who draws","my floor","assign"],a:"**Who draws which floor:**\n• Ground — **Edl**\n• First — **Last void | K**\n• Second — **meli**\n• Third — **yosa 16**\nChange it in [Team plan](#team) on Home. Room lists: [Floors](#floors)."},
     {k:["list layers","all layers","how many layers","25 layers","layer list","layers list"],a:"There are **25 layers** in the group DWG file:\n0, WALL, DIMENSION, WINDOW, DOOR ALUMINIUM, COLUMN, HATCH FLOOR, HATCH VERRENDAH, HATCH TOILET, TEXT, FURNITURE, GRID, HIDDEN, STAIR, WALL WOOD, WALL STEEL, GLASS FROSTED, WALL ACOUSTIC, GLASS SCREEN, DOOR STEEL, WALL PARAPET, HATCH GRASS, DOOR WOOD, DOOR GLASS, HATCH WALL.\n\nSearch them in [Layers](#layers). Ask me about any one, e.g. “COLUMN layer?”"},
     {k:["door layer","which layer for door","layers for door","door material"],a:"Doors have **4 layers** by material (all lineweight 0.25):\n• **DOOR ALUMINIUM**\n• **DOOR STEEL** (colour 20)\n• **DOOR WOOD** (colour 17)\n• **DOOR GLASS** (colour cyan 4)\n\nThe group still needs to agree which doors are which material."},
     {k:["balcony"],a:"Balcony railing = **WALL PARAPET** (colour 253, lineweight 0.40).\n⚠️ There is **no BALCONY layer** in the DWG file — do not invent one alone. The group must agree which layer the balcony slab is on."},
@@ -3598,77 +3644,253 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     {k:["who are you","are you ai","real ai","chatgpt"],a:"I am the **simple AI assistant built into this hub**. I answer instantly from Group 1's own assignment information — no account, no waiting. For new decisions, the group and **Edl, the leader**, decide together."},
     {k:["help","what can you do","menu","options"],a:"I can help with:\n• **Layers** — “which layer for doors?”\n• **Floors & rooms** — “third floor rooms”\n• **Stair** — “UP or DN?”\n• **Sizes** — axis, column, wall, scale\n• **Tasks & decisions** — what to do next\n• **AutoCAD tips** and quick calculations — “2302 cm at 1:50”\n\nPages: **Home** (deadline, members, tasks) · **Plans** (axis, floors, layers) · **Chat** (message + reply) · **Tools** (calculators, print, links) — tap the buttons at the bottom."}
   ];
-
-  function fmtNum(n){ return (Math.round(n*100)/100).toLocaleString("en-US"); }
-
-  function answer(raw){
-    var q=" "+raw.toLowerCase().replace(/[?!.,]/g," ").replace(/\s+/g," ")+" ";
-
-    /* quick calculation: scale, e.g. "2302 cm at 1:50" */
-    var m=q.match(/(\d+(?:\.\d+)?)\s*(cm|m|mm)?[^0-9]{0,12}1\s*:\s*(\d+)/);
-    if(m){
-      var v=parseFloat(m[1]), unit=m[2]||"cm", sc=parseFloat(m[3]);
-      var mm=unit==="mm"?v:unit==="m"?v*1000:v*10;
-      return "**"+fmtNum(v)+" "+unit+" at 1:"+sc+" = "+fmtNum(mm/sc)+" mm on paper** ("+fmtNum(mm/sc/10)+" cm).\nOur scale is **1:50**. More in [Calculators](#calculators).";
+  var LAYER_NAMES=["0","WALL","DIMENSION","WINDOW","DOOR ALUMINIUM","COLUMN","HATCH FLOOR","HATCH VERRENDAH","HATCH TOILET","TEXT","FURNITURE","GRID","HIDDEN","STAIR","WALL WOOD","WALL STEEL","GLASS FROSTED","WALL ACOUSTIC","GLASS SCREEN","DOOR STEEL","WALL PARAPET","HATCH GRASS","DOOR WOOD","DOOR GLASS","HATCH WALL"];
+  var FLOORS={ground:{who:"Edl",rooms:"A–B: Toilet + Store (4–5), Secretary (3–4), Conference (1–3). E–F: Staff Office (4–5), Dean Office (2–4), Studio (1–2). Middle: courtyard/garden, entrance at axis 1. Stair UP, door/room at stair on this floor only."},
+    first:{who:"Last void | K",rooms:"A–B: Toilet + Store (4–5), Secretary (3–4), Industry Extension Dean (1–3). E–F: Toilet + Store (4–5), Classroom 1 (3–4), Classroom 2 (1–3). Middle: open to below. Stair UP, no door/room at stair."},
+    second:{who:"meli",rooms:"A–B: Two Offices (4–5), Secretary (3–4), Dean Office (1–3). E–F: Conference (3–5), Secretary (2–3), Capacity Building Dean (1–2). Middle: open to below. Stair UP, no door/room at stair."},
+    third:{who:"yosa 16",rooms:"Library axes 1–4: Book Stacks (A–B), reading tables (middle), Study Room (E–F). Librarian Office (E–F, 4–5). Women toilet (B–C), Men toilet (D–E) beside stair. Stair UP, no door/room at stair."}};
+  var DICT=[["deadline","የመጨረሻ ቀን"],["floor plan","የወለል ፕላን"],["ground floor","የመሬት ወለል"],["first floor","አንደኛ ወለል"],["second floor","ሁለተኛ ወለል"],["third floor","ሦስተኛ ወለል"],["stair","ደረጃ"],["entrance","መግቢያ"],["meeting","ስብሰባ"],["layer","ንብርብር"],["wall","ግድግዳ"],["column","አምድ"],["window","መስኮት"],["door","በር"],["thank you","አመሰግናለሁ"],["hello","ሰላም"],["please check","እባክዎ ይፈትሹ"],["we meet tomorrow","ነገ እንገናኛለን"],["bring your drawing","ስዕልዎን ይዘው ይምጡ"]];
+  var QUIZ=[
+    {q:"Quiz 1: Stair arrow on First floor — UP or DN?",a:["up"],why:"Stair is UP on all floors. No door/room at the stair on First, Second, Third."},
+    {q:"Quiz 2: How many layers are in our DWG?",a:["25"],why:"25 exact layers. HATCH VERRENDAH is spelled VERRENDAH in the file."},
+    {q:"Quiz 3: Axis sizes A to F add to how many cm?",a:["2302","2,302"],why:"600+200+702+200+600 = 2302 cm = 23.02 m."},
+    {q:"Quiz 4: What scale do we plot?",a:["1:50","1 : 50","50"],why:"Scale 1:50, decided. Sheet size A1 still to confirm."},
+    {q:"Quiz 5: Who is the Group 1 leader?",a:["edl"],why:"Edl is leader and draws Ground. Last void | K draws First."},
+    {q:"Quiz 6: Column size in cm? (example 40x40)",a:["40x40","40 x 40","40×40"],why:"30 columns, assumed 40 × 40 cm — verify as a group."}];
+  function fmt(n){return (Math.round(n*100)/100).toLocaleString("en-US");}
+  function create(storage){
+    var quizIndex=-1;
+    function notes(){try{return JSON.parse(storage.get("group1-agent-notes")||"[]");}catch(e){return[];}}
+    function saveNotes(n){storage.set("group1-agent-notes",JSON.stringify(n));}
+    function result(tool,text){return {tool:tool,text:text};}
+    function floorOf(q){for(var k in FLOORS){if(q.indexOf(k)>-1)return k;}return null;}
+    function checklist(floor){
+      var head=floor?("**"+floor[0].toUpperCase()+floor.slice(1)+" floor checklist** ("+FLOORS[floor].who+")\nRooms: "+FLOORS[floor].rooms+"\n"):"**Print checklist**\n";
+      return head+"☐ Axis grid 503×4 and 600+200+702+200+600 cm\n☐ 30 columns, assumed 40×40 cm\n☐ Walls 20 cm, verandah recess 120 cm\n☐ Doors/windows on correct layers\n☐ Stair UP; door/room at stair only on Ground\n☐ Exact 25 layers (HATCH VERRENDAH spelling)\n☐ Room names, text, dimensions\n☐ Scale 1:50; north/sheet size/ramp confirmed with group\n☐ Plot preview before print\n\nTap Copy under this answer to copy it.";
     }
-    /* quick calculation: unit conversion */
-    m=q.match(/(\d+(?:\.\d+)?)\s*(cm|mm|m)\s+(?:in|to|=)\s*(cm|mm|m)/);
-    if(m){
-      var val=parseFloat(m[1]), from=m[2], to=m[3];
-      var inMm=from==="mm"?val:from==="cm"?val*10:val*1000;
-      var out=to==="mm"?inMm:to==="cm"?inMm/10:inMm/1000;
-      return "**"+fmtNum(val)+" "+from+" = "+fmtNum(out)+" "+to+"**";
+    function answer(raw){
+      var text=(raw||"").trim(), q=" "+text.toLowerCase().replace(/\s+/g," ")+" ";
+      if(!text) return result("Hub Q&A","Ask me something — example: “Stair UP or DN?”");
+      /* quiz answer first */
+      if(quizIndex>=0 && text.length<=30 && text.indexOf("?")===-1 && !/quiz|teach me|stop|checklist|agenda|deadline|layer|message|remember|translate/.test(q)){
+        var item=QUIZ[quizIndex], ok=item.a.some(function(a){return q.indexOf(a)>-1;});
+        quizIndex++;
+        var next=quizIndex<QUIZ.length?("\n\n"+QUIZ[quizIndex].q):"\n\nQuiz finished ✅ Tap Quiz to play again.";
+        if(quizIndex>=QUIZ.length) quizIndex=-1;
+        return result("Quiz",(ok?"✅ Correct. ":"Not quite. ")+item.why+next);
+      }
+      if(/quiz|teach me|test me/.test(q)){quizIndex=0;return result("Quiz","One question at a time. Type your answer.\n\n"+QUIZ[0].q);}
+      if(/stop quiz/.test(q)){quizIndex=-1;return result("Quiz","Quiz stopped.");}
+      /* memory */
+      var rem=text.match(/^remember[:\s]+(.+)/i);
+      if(rem){var n=notes();n.push(rem[1].trim());saveNotes(n);return result("Memory","Saved on this phone ✓\n“"+rem[1].trim()+"”\nPhone-only — other members cannot see it.");}
+      if(/clear (my )?(notes|memory)/.test(q)){saveNotes([]);return result("Memory","Saved notes cleared on this phone.");}
+      if(/saved notes|my notes|what did i save|remembered/.test(q)){
+        var ns=notes();return result("Memory",ns.length?("Your saved notes (this phone only):\n"+ns.map(function(x,i){return (i+1)+". "+x;}).join("\n")):"No saved notes yet. Say: remember meeting at 10");
+      }
+      /* translate */
+      if(/translate|amharic|english/.test(q)){
+        for(var i=0;i<DICT.length;i++){
+          if(q.indexOf(DICT[i][0])>-1) return result("Translate","**"+DICT[i][0]+"** = **"+DICT[i][1]+"**\nSmall built-in dictionary — limited words only.");
+          if(text.indexOf(DICT[i][1])>-1) return result("Translate","**"+DICT[i][1]+"** = **"+DICT[i][0]+"**\nSmall built-in dictionary — limited words only.");
+        }
+        return result("Translate","I know small hub words only: deadline, floor plan, stair, entrance, meeting, layer, wall, column, window, door.\nExample: translate stair to Amharic");
+      }
+      /* checklist / agenda / message */
+      if(/checklist/.test(q)) return result("Checklist",checklist(floorOf(q)));
+      if(/meeting agenda|agenda/.test(q)) return result("Plan","**Group 1 meeting agenda**\n1. Compare 4 floor drawings + layers\n2. Confirm: ramp, north, sheet size A1, floor height\n3. Verify sizes: column 40×40, wall 20, recess 120, landing 582\n4. Stair UP all floors; door at stair only Ground\n5. Door materials + balcony slab layer\n6. Deadline Sat 2 Jan 2027 — who finishes what\n\nTap Copy to copy this.");
+      var msg=text.match(/(?:write|make) (?:a )?(?:group )?message[:\s]*(.*)/i);
+      if(msg||/message to (the )?group/.test(q)){
+        var topic=(msg&&msg[1])?msg[1].trim():"please check your floor drawing and layers";
+        return result("Message writer","Copy this to Group 1:\n\nHello Group 1, "+topic+".\nDeadline: Saturday 2 January 2027. Scale 1:50, stair UP on all floors.\nPlease reply here. — Last void | K");
+      }
+      if(/what.*next|next step|what should i do|plan for/.test(q)){
+        var f=floorOf(q);
+        return result("Plan",(f?("**Next for "+f+" floor ("+FLOORS[f].who+"):**\n"):"**Next steps:**\n")+
+          "1. Axis grid + 30 columns\n2. Walls + verandah recesses\n3. Doors/windows\n4. Stair UP + hatching\n5. Text + dimensions\n6. Check 25 layers, then print checklist\nDeadline: **Saturday 2 January 2027**.");
+      }
+      /* calculators */
+      var m=q.match(/(\d+(?:\.\d+)?)\s*(cm|mm|m)?\s*(?:on paper|paper)[^0-9]{0,10}1\s*:\s*(\d+)/);
+      if(m){var pv=parseFloat(m[1]),pu=m[2]||"cm",ps=parseFloat(m[3]);var pmm=pu==="mm"?pv:pu==="m"?pv*1000:pv*10;
+        return result("Calculator","**"+fmt(pv)+" "+pu+" on paper at 1:"+ps+" = "+fmt(pmm*ps/10)+" cm real** ("+fmt(pmm*ps/1000)+" m).");}
+      m=q.match(/(\d+(?:\.\d+)?)\s*(cm|m|mm)?[^0-9]{0,12}1\s*:\s*(\d+)/);
+      if(m){var v=parseFloat(m[1]),unit=m[2]||"cm",sc=parseFloat(m[3]);var mm=unit==="mm"?v:unit==="m"?v*1000:v*10;
+        return result("Calculator","**"+fmt(v)+" "+unit+" at 1:"+sc+" = "+fmt(mm/sc)+" mm on paper** ("+fmt(mm/sc/10)+" cm).\nOur scale is **1:50**.");}
+      m=q.match(/(\d+(?:\.\d+)?)\s*(cm|mm|m)\s+(?:in|to|=)\s*(cm|mm|m)/);
+      if(m){var val=parseFloat(m[1]),from=m[2],to=m[3];var inMm=from==="mm"?val:from==="cm"?val*10:val*1000;
+        var out=to==="mm"?inMm:to==="cm"?inMm/10:inMm/1000;
+        return result("Calculator","**"+fmt(val)+" "+from+" = "+fmt(out)+" "+to+"**");}
+      if(/^\s*[\d.]+\s*(\+\s*[\d.]+\s*)+$/.test(text)){
+        var parts=text.split("+").map(function(x){return parseFloat(x);});
+        var sum=parts.reduce(function(a,b){return a+b;},0);
+        return result("Calculator","**"+parts.join(" + ")+" = "+fmt(sum)+"**"+(sum>300?"\nIf cm: "+fmt(sum/100)+" m.":""));
+      }
+      m=q.match(/(\d+(?:\.\d+)?)\s*(?:x|×|by)\s*(\d+(?:\.\d+)?)/);
+      if(m&&/area|m2|square|room/.test(q)){var a=parseFloat(m[1]),b=parseFloat(m[2]);
+        return result("Calculator","**"+fmt(a)+" × "+fmt(b)+" = "+fmt(a*b)+" m²**\nBuilding footprint: 23.02 × 20.12 = 463.16 m² per floor.");}
+      if(/stair.*(riser|tread|height|calculate|helper)|riser|tread/.test(q)){
+        var hm=q.match(/(\d+(?:\.\d+)?)\s*(cm|m)?/);
+        if(hm&&parseFloat(hm[1])>50){var h=parseFloat(hm[1])*(hm[2]==="m"?100:1);
+          var risers=Math.max(2,Math.round(h/17)),riser=h/risers,tread=63-2*riser;
+          return result("Stair helper","Floor height **"+fmt(h)+" cm** (confirm real height with group):\n• **"+risers+" risers** × "+fmt(riser)+" cm\n• Tread ≈ **"+fmt(tread)+" cm** (2r+t=63)\n• Our plan: landing width **582 cm**, tread assumed 30 cm — verify.");}
+        return result("Stair helper","Stair basics: riser about 15–18 cm, tread about 25–30 cm.\nOur plan: **UP all floors**, landing **582 cm**, tread assumed **30 cm**.\nFloor height is not confirmed yet. Example: stair riser for 340 cm");
+      }
+      /* layers */
+      if(/copy.*layer|all layer names|layer names/.test(q))
+        return result("Layers","**25 layer names** — tap Copy under this answer:\n"+LAYER_NAMES.join("\n"));
+      var bestLayer=null;
+      Object.keys(LAYERS).forEach(function(name){
+        if(name.length>1&&q.indexOf(name)>-1&&(!bestLayer||name.length>bestLayer.length))bestLayer=name;});
+      if(bestLayer&&(/layer/.test(q)||q.trim()===bestLayer||bestLayer.indexOf(" ")>-1))
+        return result("Layers",LAYERS[bestLayer]+"\n\nAll 25: [Layers](#layers).");
+      /* deadline dynamic */
+      if(/deadline|days left|due date|when.*submit/.test(q)){
+        var days=Math.ceil((new Date(2027,0,2)-new Date())/86400000);
+        return result("Hub Q&A","**Deadline: Saturday 2 January 2027**"+(days>=0?" — about **"+days+" day"+(days===1?"":"s")+"** from today.":".")+"\nSee [Deadline](#deadline).");
+      }
+      if(/open question|to confirm|undecided|decision/.test(q))
+        return result("Hub Q&A","**Open questions — confirm with group:**\n• Ramp near axis 3?\n• North down?\n• Sheet size A1?\n• Floor height / lift?\n• Verify column 40×40, wall 20, recess 120, landing 582\n• Door materials, balcony slab layer");
+      if(/what can you do|tools|help|menu/.test(q))
+        return result("Tools","I can:\n• Answer hub questions — stair, rooms, members, deadline\n• Explain / copy the 25 layers\n• Calculate scale, units, area, sums, stair\n• Make checklists, meeting agenda, group message\n• Quiz / teach you\n• Translate small hub words EN ↔ Amharic\n• Remember notes on this phone: “remember …”\n• Optional real AI brain in Settings below");
+      /* intents */
+      var best=null,bestScore=0;
+      INTENTS.forEach(function(it){var score=0;it.k.forEach(function(kw){if(q.indexOf(kw)>-1)score+=kw.length;});
+        if(score>bestScore){bestScore=score;best=it;}});
+      if(best) return result("Hub Q&A",best.a);
+      if(bestLayer) return result("Layers",LAYERS[bestLayer]);
+      var ns2=notes();
+      return result("Hub Q&A","I am not sure about that — I only know hub facts, so I will not invent.\nTry: stair, layers, rooms, deadline, checklist, quiz, or a calculation like “503 cm at 1:50”."+(ns2.length?"\nYour saved note: “"+ns2[ns2.length-1]+"”":"")+"\nFor a new decision, ask Edl, the leader.");
     }
-    /* quick calculation: area, e.g. "23.02 x 20.12" */
-    m=q.match(/(\d+(?:\.\d+)?)\s*(?:x|×|by)\s*(\d+(?:\.\d+)?)/);
-    if(m && (q.indexOf("area")>-1 || q.indexOf("m2")>-1 || q.indexOf("square")>-1)){
-      var a=parseFloat(m[1]), b=parseFloat(m[2]);
-      return "**"+fmtNum(a)+" × "+fmtNum(b)+" = "+fmtNum(a*b)+" m²**\n(Building footprint 23.02 × 20.12 = 463.16 m² per floor.)";
-    }
-
-    /* exact layer name? longest match wins */
-    var bestLayer=null;
-    Object.keys(LAYERS).forEach(function(name){
-      if(name.length>1 && q.indexOf(name)>-1 && (!bestLayer || name.length>bestLayer.length)) bestLayer=name;
-    });
-    if(bestLayer && (q.indexOf("layer")>-1 || q.trim()===bestLayer || bestLayer.indexOf(" ")>-1)){
-      return LAYERS[bestLayer]+"\n\nAll 25 layers: [Layers](#layers).";
-    }
-
-    /* intent scoring */
-    var best=null,bestScore=0;
-    INTENTS.forEach(function(it){
-      var score=0;
-      it.k.forEach(function(kw){ if(q.indexOf(kw)>-1) score+=kw.length; });
-      if(score>bestScore){ bestScore=score; best=it; }
-    });
-    if(best) return best.a;
-
-    if(bestLayer) return LAYERS[bestLayer]+"\n\nAll 25 layers: [Layers](#layers).";
-
-    return "Sorry, I do not know that one yet.\nTry asking about:\n• **Layers** — “which layer for windows?”\n• **Floors** — “second floor rooms”\n• **Stair** — “UP or DN?”\n• **Sizes** — “axis sizes”, “what scale?”\n• **Tasks** — “what do we do next?”\n\nFor a new decision, ask **Edl, the leader**, at the group meeting.";
+    return {answer:answer,layerNames:LAYER_NAMES};
   }
-
+  return {create:create};
+})();
+/*AGENT_CORE_END*/
+</script>
+<script>
+(function(){
+  "use strict";
+  var msgs=document.getElementById("agentMsgs"),form=document.getElementById("agentForm"),
+      input=document.getElementById("agentInput"),chips=document.getElementById("agentChips");
+  if(!msgs||!form||!input) return;
+  var storage={get:function(k){try{return localStorage.getItem(k);}catch(e){return null;}},
+               set:function(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+  var agent=Group1AgentCore.create(storage);
+  var HUB_FACTS="Group 1 hub facts. 7 members: Edl leader draws Ground, Last void | K First, meli Second, yosa 16 Third, Hamza, ABREHAM, Abna. Deadline Saturday 2 Jan 2027. Axis 503x4 cm and 600+200+702+200+600 cm, scale 1:50. Axis 5 top stair+verandah C-D beyond axis 5, entrance axis 1, garden/open-to-below middle. Stair UP all floors, door/room at stair only Ground. Exact 25 layers incl HATCH VERRENDAH spelling. 30 columns assumed 40x40, wall 20, recess 120, landing 582. Open: ramp, north, sheet size. Answer simple English, short steps. Do not invent; say confirm with group when unsure. Never ask for passwords or keys.";
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function render(t){return esc(t).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+    .replace(/\[([^\]]+)\]\((#[a-z-]+)\)/g,'<a href="$2">$1</a>');}
+  function addUser(t){var d=document.createElement("div");d.className="agent-msg user";d.textContent=t;
+    msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+  function addBot(text,tool,brain){
+    var d=document.createElement("div");d.className="agent-msg bot";
+    var steps=document.createElement("div");steps.className="agent-steps";
+    ["Understand","Choose tool: "+tool,"Do","Answer"].forEach(function(x){
+      var sp=document.createElement("span");sp.textContent=x;steps.appendChild(sp);});
+    var body=document.createElement("div");body.innerHTML=render(text);
+    var b=document.createElement("div");b.className="agent-brain";b.textContent=brain;
+    var acts=document.createElement("div");acts.className="agent-actions";
+    var copy=document.createElement("button");copy.type="button";copy.textContent="Copy";
+    copy.addEventListener("click",function(){
+      var done=function(){copy.textContent="Copied ✓";setTimeout(function(){copy.textContent="Copy";},1500);};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,done);else done();});
+    var listen=document.createElement("button");listen.type="button";listen.textContent="🔊 Listen";
+    listen.addEventListener("click",function(){
+      if(!("speechSynthesis" in window)){listen.textContent="No voice here";return;}
+      speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text.replace(/\*\*/g,""));u.lang="en-US";speechSynthesis.speak(u);});
+    acts.appendChild(copy);acts.appendChild(listen);
+    d.appendChild(steps);d.appendChild(body);d.appendChild(b);d.appendChild(acts);
+    msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
+  }
+  function brainCfg(){try{return JSON.parse(storage.get("group1-agent-brain")||"{}");}catch(e){return{};}}
+  function callBrain(cfg,question){
+    var prompt=HUB_FACTS+"\nSaved notes on this phone: "+(storage.get("group1-agent-notes")||"[]")+"\nQuestion: "+question;
+    if(cfg.brain==="gemini"){
+      return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(cfg.model||"gemini-3.5-flash-lite")+":generateContent",
+        {method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":cfg.key},
+         body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})})
+        .then(function(r){if(!r.ok)throw new Error("Gemini "+r.status);return r.json();})
+        .then(function(j){var t=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts.map(function(p){return p.text||"";}).join("");
+          if(!t)throw new Error("empty");return t;});
+    }
+    return fetch("https://api.groq.com/openai/v1/chat/completions",
+      {method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+cfg.key},
+       body:JSON.stringify({model:cfg.model||"llama-3.3-70b-versatile",
+         messages:[{role:"system",content:HUB_FACTS},{role:"user",content:question}]})})
+      .then(function(r){if(!r.ok)throw new Error("Groq "+r.status);return r.json();})
+      .then(function(j){var t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+        if(!t)throw new Error("empty");return t;});
+  }
   function ask(text){
-    text=(text||"").trim(); if(!text) return;
-    addMsg(text,"user");
-    var typing=addMsg("Typing…","bot typing");
-    setTimeout(function(){
-      typing.remove();
-      addMsg(answer(text),"bot");
-    },420);
+    text=(text||"").trim();if(!text)return;
+    addUser(text);
+    var local=agent.answer(text);
+    var cfg=brainCfg();
+    var localTools=["Quiz","Memory","Calculator","Stair helper","Checklist","Layers","Translate","Message writer"];
+    if(cfg.brain&&cfg.brain!=="local"&&cfg.key&&localTools.indexOf(local.tool)===-1){
+      var wait=addBot("Thinking…","Real AI brain","Using "+cfg.brain+" key on this phone…");
+      callBrain(cfg,text).then(function(t){wait.remove();addBot(t,"Real AI brain","Answered by "+cfg.brain+" ("+(cfg.model||"")+") with hub facts.");})
+      .catch(function(){wait.remove();addBot(local.text,local.tool,"Real AI did not answer — local hub agent answered.");});
+    }else{
+      addBot(local.text,local.tool,(cfg.brain&&cfg.brain!=="local"&&cfg.key)?"Local tool used (exact hub data).":"Local hub agent — no key needed.");
+    }
   }
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
-    var v=input.value; input.value="";
-    ask(v); input.focus();
+  form.addEventListener("submit",function(e){e.preventDefault();var v=input.value;input.value="";ask(v);input.focus();});
+  chips.addEventListener("click",function(e){if(e.target.tagName==="BUTTON")ask(e.target.textContent);});
+  document.querySelectorAll("[data-agent-tool]").forEach(function(b){
+    b.addEventListener("click",function(){ask(b.getAttribute("data-agent-tool"));});});
+  var mic=document.getElementById("agentMic");
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(mic){if(!SR){mic.title="Voice not supported in this browser";}
+    mic.addEventListener("click",function(){
+      if(!SR){ask("What can you do?");return;}
+      var rec=new SR();rec.lang="en-US";rec.interimResults=false;
+      rec.onresult=function(e){var t=e.results[0][0].transcript;input.value=t;ask(t);input.value="";};
+      rec.onerror=function(){mic.textContent="🎤";};
+      mic.textContent="●";rec.onend=function(){mic.textContent="🎤";};
+      try{rec.start();}catch(e){mic.textContent="🎤";}
+    });}
+  /* settings */
+  var brainSel=document.getElementById("agentBrain"),keyIn=document.getElementById("agentKey"),
+      modelIn=document.getElementById("agentModel"),status=document.getElementById("agentKeyStatus");
+  function refreshSettings(){
+    var cfg=brainCfg();
+    if(brainSel)brainSel.value=cfg.brain||"local";
+    if(modelIn)modelIn.value=cfg.model||(cfg.brain==="groq"?"llama-3.3-70b-versatile":"gemini-3.5-flash-lite");
+    if(keyIn){keyIn.value="";keyIn.placeholder=cfg.key?"Key saved on this phone ••••":"Paste key…";}
+    if(status)status.textContent=cfg.key?("Key saved on this phone ("+cfg.brain+"). Masked, not in hub code."):"No key saved. Local agent works free.";
+    var top=document.getElementById("agentBrainTop");
+    if(top)top.textContent=(cfg.key&&cfg.brain!=="local")?("Brain now: "+cfg.brain+" ("+(cfg.model||"")+") — key on this phone only."):"Brain now: Local hub brain. Add a free Gemini or Groq key below for real AI answers.";
+    var det=document.getElementById("agentSettings");
+    if(det&&!cfg.key)det.open=true;
+  }
+  if(brainSel)brainSel.addEventListener("change",function(){
+    if(modelIn)modelIn.value=brainSel.value==="groq"?"llama-3.3-70b-versatile":"gemini-3.5-flash-lite";});
+  function saveCfg(){
+    var cfg=brainCfg();cfg.brain=brainSel?brainSel.value:"local";
+    cfg.model=modelIn?modelIn.value.trim():"";
+    if(keyIn&&keyIn.value.trim())cfg.key=keyIn.value.trim();
+    storage.set("group1-agent-brain",JSON.stringify(cfg));refreshSettings();return cfg;
+  }
+  var saveBtn=document.getElementById("agentKeySave"),testBtn=document.getElementById("agentKeyTest"),
+      showBtn=document.getElementById("agentKeyShow"),clearBtn=document.getElementById("agentKeyClear");
+  if(saveBtn)saveBtn.addEventListener("click",function(){saveCfg();if(status)status.textContent="Saved on this phone ✓";});
+  if(showBtn)showBtn.addEventListener("click",function(){if(keyIn)keyIn.type=keyIn.type==="password"?"text":"password";});
+  if(clearBtn)clearBtn.addEventListener("click",function(){
+    storage.set("group1-agent-brain",JSON.stringify({brain:"local"}));refreshSettings();
+    if(status)status.textContent="Key cleared. Local agent only.";});
+  if(testBtn)testBtn.addEventListener("click",function(){
+    var cfg=saveCfg();
+    if(!cfg.key||cfg.brain==="local"){if(status)status.textContent="Choose Gemini or Groq and paste a key first.";return;}
+    if(status)status.textContent="Testing…";
+    callBrain(cfg,"Say: Key works. One short line.").then(function(t){
+      if(status)status.textContent="✅ Key works: "+t.slice(0,90);})
+    .catch(function(e){if(status)status.textContent="Key test failed ("+e.message+"). Check key/model. Local agent still works.";});
   });
-  chips.addEventListener("click",function(e){
-    if(e.target.tagName==="BUTTON") ask(e.target.textContent);
-  });
+  refreshSettings();
+  addBot("Hello Group 1 👋 I am your AI agent.\nAsk me, tap a tool above, or say “remember …”.","Hub Q&A","Local hub agent — no key needed.");
 })();
 </script>
-
 
 <script>
 (function(){
@@ -3900,10 +4122,11 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     home:{title:"Home",icon:"",sections:[["deadline","Deadline"],["building","Building"],["team","Team plan"],["share","Share"],["members","Members"],["tasks","Tasks"]]},
     plans:{title:"Plans",icon:"",sections:[["axis","Axis"],["floors","Floors"],["layers","Layers"],["notes","Notes"]]},
     chat:{title:"Chat",icon:"",sections:[["group-chat","Group chat"]]},
+    ai:{title:"AI Agent",icon:"",sections:[["ai-agent","AI Agent"]]},
     tools:{title:"Tools",icon:"",sections:[["calculators","Calculators"],["print-check","Print"],["decisions","Decisions"],["links","Links"]]}
   };
-  var ORDER=["home","plans","chat","tools"];
-  var NUMBERS={deadline:"★",building:"⬢",team:"👥",share:"▦",members:"01",tasks:"02",axis:"03",floors:"04",layers:"05",notes:"06","group-chat":"💬",calculators:"07","print-check":"✓",decisions:"08",links:"09"};
+  var ORDER=["home","plans","chat","ai","tools"];
+  var NUMBERS={deadline:"★",building:"⬢",team:"👥",share:"▦",members:"01",tasks:"02",axis:"03",floors:"04",layers:"05",notes:"06","group-chat":"💬","ai-agent":"AI",calculators:"07","print-check":"✓",decisions:"08",links:"09"};
   var sectionPage={}, main=document.querySelector("main");
   ORDER.forEach(function(p){PAGES[p].sections.forEach(function(pair){sectionPage[pair[0]]=p;});});
 
@@ -3939,21 +4162,17 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     '<button type="button" class="menu-card ask" data-ask-ai><span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>'+
       '<span class="mc-title">Ask AI</span>'+
       '<span class="mc-text">Simple answers from this hub</span>'+
-      '<span class="mc-go">Ask now →</span></span></button>');
+      '<span class="mc-go">Open AI →</span></span></a>');
   menu.setAttribute("aria-label","What do you need?");
   var deadlineEl=document.getElementById("deadline");
   main.insertBefore(menu,deadlineEl);
-  var askBtn=menu.querySelector("[data-ask-ai]");
-  if(askBtn) askBtn.addEventListener("click",function(){
-    var fab=document.getElementById("chatFab"); if(fab) fab.click();
-  });
 
   /* Jump chips at the top of each page. */
   ORDER.forEach(function(p){
     var chips=PAGES[p].sections.map(function(pair){
       return '<a href="#'+pair[0]+'">'+pair[1]+"</a>";
     }).join("");
-    if(p==="home"||p==="chat") return;
+    if(p==="home"||p==="chat"||p==="ai") return;
     var bar=make("div","subnav",p,chips);
     bar.setAttribute("aria-label","Jump to a section on the "+PAGES[p].title+" page");
     var first=document.getElementById(PAGES[p].sections[0][0]);
@@ -4682,7 +4901,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   });
 
   /* ---------- voice Ask AI (if the browser supports it) ---------- */
-  var mic=$("chatMic"),chatInput=$("chatInput"),chatForm=$("chatForm");
+  var mic=$("chatMic"),chatInput=$("chatInput"),chatForm=$("chatForm"); if(!mic||!chatInput||!chatForm) return;
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(mic&&!SR){
     mic.hidden=true;
