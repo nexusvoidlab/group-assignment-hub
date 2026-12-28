@@ -3239,12 +3239,12 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     <div class="sec-head"><span class="sec-no">AI</span><h2>AI Agent</h2></div>
     <div class="agent-card">
       <details class="agent-settings" id="agentSettings" style="margin:0 0 10px">
-        <summary>🧠 Real AI brain — turn on with a free key</summary>
-        <p class="agent-key-status" id="agentBrainTop" role="status">Brain now: Local hub brain. Add a free key below for real AI answers.</p>
-        <p>Without a key, the agent answers from hub data on this phone. With your own free key, answers use Gemini or Groq with hub facts. Key stays <b>only on this phone</b> — never in the hub code. Do not share your key.</p>
-        <p>1. Get a free key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini key</a> or <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq key</a>.<br>2. Paste it below, tap Save, then Test.</p>
+        <summary>🧠 Real AI brain — shared for Group 1</summary>
+        <p class="agent-key-status" id="agentBrainTop" role="status">Brain now: Group real brain (shared). No key needed.</p>
+        <p><b>Group brain</b> is shared: every logged-in member can use it, no key on your phone. Exact tools (calculator, layers, quiz, checklist) still run locally. Your own free key is optional; it stays <b>only on this phone</b> — never in the hub code. Do not share your key.</p>
+        <p>Own key (optional): 1. Get a free key: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini key</a> or <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq key</a>.<br>2. Paste it below, tap Save, then Test.</p>
         <label for="agentBrain">Brain</label>
-        <select id="agentBrain"><option value="local">Local hub agent (no key)</option><option value="gemini">Gemini</option><option value="groq">Groq</option></select>
+        <select id="agentBrain"><option value="group">Group brain (shared)</option><option value="local">Local hub agent (no key)</option><option value="gemini">Gemini (own key)</option><option value="groq">Groq (own key)</option></select>
         <label for="agentKey">API key (this phone only)</label>
         <input id="agentKey" type="password" autocomplete="off" placeholder="Paste key…">
         <label for="agentModel">Model</label>
@@ -3751,7 +3751,7 @@ var Group1AgentCore=(function(){
       if(/open question|to confirm|undecided|decision/.test(q))
         return result("Hub Q&A","**Open questions — confirm with group:**\n• Ramp near axis 3?\n• North down?\n• Sheet size A1?\n• Floor height / lift?\n• Verify column 40×40, wall 20, recess 120, landing 582\n• Door materials, balcony slab layer");
       if(/what can you do|tools|help|menu/.test(q))
-        return result("Tools","I can:\n• Answer hub questions — stair, rooms, members, deadline\n• Explain / copy the 25 layers\n• Calculate scale, units, area, sums, stair\n• Make checklists, meeting agenda, group message\n• Quiz / teach you\n• Translate small hub words EN ↔ Amharic\n• Remember notes on this phone: “remember …”\n• Optional real AI brain in Settings below");
+        return result("Tools","I can:\n• Answer hub questions — stair, rooms, members, deadline\n• Explain / copy the 25 layers\n• Calculate scale, units, area, sums, stair\n• Make checklists, meeting agenda, group message\n• Quiz / teach you\n• Translate small hub words EN ↔ Amharic\n• Remember notes on this phone: “remember …”\n• Group real brain (shared) for normal questions");
       /* intents */
       var best=null,bestScore=0;
       INTENTS.forEach(function(it){var score=0;it.k.forEach(function(kw){if(q.indexOf(kw)>-1)score+=kw.length;});
@@ -3803,6 +3803,31 @@ var Group1AgentCore=(function(){
     msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
   }
   function brainCfg(){try{return JSON.parse(storage.get("group1-agent-brain")||"{}");}catch(e){return{};}}
+  function effectiveBrain(cfg){
+    if(cfg.brain==="group"||cfg.brain==="local")return cfg.brain;
+    if((cfg.brain==="gemini"||cfg.brain==="groq")&&cfg.key)return cfg.brain;
+    return "group"; /* default: shared brain, no own key needed */
+  }
+  var agentHistory=[];
+  function callGroupBrain(question){
+    var token=null;
+    try{var sess=JSON.parse(localStorage.getItem("group1-hub-auth-session")||"null");
+        token=sess&&sess.access_token;}catch(e){}
+    if(!token)return Promise.reject(new Error("no login"));
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
+    return fetch("https://cswzpefellxkhrxocjby.supabase.co/functions/v1/ai-brain",
+      {method:"POST",signal:ctrl?ctrl.signal:undefined,
+       headers:{"Content-Type":"application/json",
+                "apikey":"sb_publishable_pQ45_VqztToPByTrPHuP2w_QkeGtQVD",
+                "Authorization":"Bearer "+token},
+       body:JSON.stringify({prompt:question,history:agentHistory.slice(-6)})})
+      .then(function(r){if(timer)clearTimeout(timer);
+        return r.json().catch(function(){return{};}).then(function(j){
+          if(!r.ok||!j.answer){var e=new Error("group "+r.status);e.status=r.status;throw e;}
+          return j.answer;});})
+      .catch(function(e){if(timer)clearTimeout(timer);throw e;});
+  }
   function callBrain(cfg,question){
     var prompt=HUB_FACTS+"\nSaved notes on this phone: "+(storage.get("group1-agent-notes")||"[]")+"\nQuestion: "+question;
     if(cfg.brain==="gemini"){
@@ -3825,14 +3850,26 @@ var Group1AgentCore=(function(){
     text=(text||"").trim();if(!text)return;
     addUser(text);
     var local=agent.answer(text);
-    var cfg=brainCfg();
+    var cfg=brainCfg(),eff=effectiveBrain(cfg);
     var localTools=["Quiz","Memory","Calculator","Stair helper","Checklist","Layers","Translate","Message writer"];
-    if(cfg.brain&&cfg.brain!=="local"&&cfg.key&&localTools.indexOf(local.tool)===-1){
-      var wait=addBot("Thinking…","Real AI brain","Using "+cfg.brain+" key on this phone…");
-      callBrain(cfg,text).then(function(t){wait.remove();addBot(t,"Real AI brain","Answered by "+cfg.brain+" ("+(cfg.model||"")+") with hub facts.");})
-      .catch(function(){wait.remove();addBot(local.text,local.tool,"Real AI did not answer — local hub agent answered.");});
+    function done(answerText){agentHistory.push({role:"user",text:text});
+      agentHistory.push({role:"model",text:String(answerText).slice(0,1000)});
+      agentHistory=agentHistory.slice(-12);}
+    if(localTools.indexOf(local.tool)===-1&&eff==="group"){
+      var waitG=addBot("Thinking…","Group real brain","Asking shared Group brain…");
+      callGroupBrain(text).then(function(t){waitG.remove();done(t);
+        addBot(t,"Group real brain","Answered by Group real brain (shared).");})
+      .catch(function(e){waitG.remove();done(local.text);
+        addBot(local.text,local.tool,(e&&e.status===429)?
+          "Group brain limit this hour — local hub agent answered.":
+          "Group brain not ready yet — local hub agent answered.");});
+    }else if(localTools.indexOf(local.tool)===-1&&(eff==="gemini"||eff==="groq")){
+      var wait=addBot("Thinking…","Real AI brain","Using "+eff+" key on this phone…");
+      callBrain(cfg,text).then(function(t){wait.remove();done(t);addBot(t,"Real AI brain","Answered by "+eff+" ("+(cfg.model||"")+") with hub facts.");})
+      .catch(function(){wait.remove();done(local.text);addBot(local.text,local.tool,"Real AI did not answer — local hub agent answered.");});
     }else{
-      addBot(local.text,local.tool,(cfg.brain&&cfg.brain!=="local"&&cfg.key)?"Local tool used (exact hub data).":"Local hub agent — no key needed.");
+      done(local.text);
+      addBot(local.text,local.tool,eff==="local"?"Local hub agent — no key needed.":"Local tool used (exact hub data).");
     }
   }
   form.addEventListener("submit",function(e){e.preventDefault();var v=input.value;input.value="";ask(v);input.focus();});
@@ -3855,14 +3892,15 @@ var Group1AgentCore=(function(){
       modelIn=document.getElementById("agentModel"),status=document.getElementById("agentKeyStatus");
   function refreshSettings(){
     var cfg=brainCfg();
-    if(brainSel)brainSel.value=cfg.brain||"local";
+    var eff=effectiveBrain(cfg);
+    if(brainSel)brainSel.value=eff;
     if(modelIn)modelIn.value=cfg.model||(cfg.brain==="groq"?"llama-3.3-70b-versatile":"gemini-3.5-flash-lite");
     if(keyIn){keyIn.value="";keyIn.placeholder=cfg.key?"Key saved on this phone ••••":"Paste key…";}
-    if(status)status.textContent=cfg.key?("Key saved on this phone ("+cfg.brain+"). Masked, not in hub code."):"No key saved. Local agent works free.";
+    if(status)status.textContent=cfg.key?("Own key saved on this phone ("+cfg.brain+"). Masked, not in hub code."):"No own key saved. Group brain (shared) needs no key.";
     var top=document.getElementById("agentBrainTop");
-    if(top)top.textContent=(cfg.key&&cfg.brain!=="local")?("Brain now: "+cfg.brain+" ("+(cfg.model||"")+") — key on this phone only."):"Brain now: Local hub brain. Add a free Gemini or Groq key below for real AI answers.";
-    var det=document.getElementById("agentSettings");
-    if(det&&!cfg.key)det.open=true;
+    if(top)top.textContent=eff==="group"?"Brain now: Group real brain (shared). No key needed.":
+      eff==="local"?"Brain now: Local hub brain (this phone only).":
+      ("Brain now: "+eff+" ("+(cfg.model||"")+") — own key on this phone only.");
   }
   if(brainSel)brainSel.addEventListener("change",function(){
     if(modelIn)modelIn.value=brainSel.value==="groq"?"llama-3.3-70b-versatile":"gemini-3.5-flash-lite";});
@@ -3877,18 +3915,23 @@ var Group1AgentCore=(function(){
   if(saveBtn)saveBtn.addEventListener("click",function(){saveCfg();if(status)status.textContent="Saved on this phone ✓";});
   if(showBtn)showBtn.addEventListener("click",function(){if(keyIn)keyIn.type=keyIn.type==="password"?"text":"password";});
   if(clearBtn)clearBtn.addEventListener("click",function(){
-    storage.set("group1-agent-brain",JSON.stringify({brain:"local"}));refreshSettings();
-    if(status)status.textContent="Key cleared. Local agent only.";});
+    storage.set("group1-agent-brain",JSON.stringify({brain:"group"}));refreshSettings();
+    if(status)status.textContent="Own key cleared. Group brain (shared) is on.";});
   if(testBtn)testBtn.addEventListener("click",function(){
     var cfg=saveCfg();
-    if(!cfg.key||cfg.brain==="local"){if(status)status.textContent="Choose Gemini or Groq and paste a key first.";return;}
+    if(cfg.brain==="group"){if(status)status.textContent="Testing Group brain…";
+      callGroupBrain("Say: Group brain works. One short line.").then(function(t){
+        if(status)status.textContent="✅ Group brain works: "+t.slice(0,90);})
+      .catch(function(){if(status)status.textContent="Group brain not ready yet. Local agent still works.";});
+      return;}
+    if(!cfg.key||cfg.brain==="local"){if(status)status.textContent="Choose Group brain, or Gemini/Groq with a key.";return;}
     if(status)status.textContent="Testing…";
     callBrain(cfg,"Say: Key works. One short line.").then(function(t){
       if(status)status.textContent="✅ Key works: "+t.slice(0,90);})
     .catch(function(e){if(status)status.textContent="Key test failed ("+e.message+"). Check key/model. Local agent still works.";});
   });
   refreshSettings();
-  addBot("Hello Group 1 👋 I am your AI agent.\nAsk me, tap a tool above, or say “remember …”.","Hub Q&A","Local hub agent — no key needed.");
+  addBot("Hello Group 1 👋 I am your AI agent.\nAsk me, tap a tool above, or say “remember …”.","Hub Q&A","Brain now: Group real brain (shared); exact tools run locally.");
 })();
 </script>
 
