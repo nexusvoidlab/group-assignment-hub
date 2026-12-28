@@ -327,10 +327,12 @@
   /* ---------- 3 pages, link to link: Home / Plans / Tools ---------- */
   html.no-smooth{scroll-behavior:auto}
   html[data-page="home"] main>section:not(#deadline):not(#building):not(#team):not(#share):not(#members):not(#tasks),
-  html[data-page="plans"] main>section:not(#axis):not(#floors):not(#layers):not(#notes),
+  html[data-page="plans"] main>section:not(#axis):not(#floors):not(#notes),
+  html[data-page="layers"] main>section:not(#layers),
   html[data-page="tools"] main>section:not(#calculators):not(#print-check):not(#decisions):not(#links){display:none}
   html[data-page="home"] [data-page-only]:not([data-page-only="home"]),
   html[data-page="plans"] [data-page-only]:not([data-page-only="plans"]),
+  html[data-page="layers"] [data-page-only]:not([data-page-only="layers"]),
   html[data-page="tools"] [data-page-only]:not([data-page-only="tools"]){display:none!important}
   section{scroll-margin-top:98px}
   .toc-in{gap:8px;padding:10px 12px;align-items:stretch}
@@ -422,7 +424,7 @@
   h1::after{display:none}
   .hero-sub{font-size:1.05rem;color:var(--ink2);margin:12px 0 0;line-height:1.55}
   .hero-page{display:none}
-  html[data-page="plans"] .hero-home,html[data-page="tools"] .hero-home{display:none}
+  html[data-page="plans"] .hero-home,html[data-page="layers"] .hero-home,html[data-page="tools"] .hero-home{display:none}
   html[data-page="plans"] .hero-plans,html[data-page="tools"] .hero-tools{display:block}
   .page-title{font-family:var(--display);font-weight:800;font-size:clamp(2rem,7vw,2.8rem);
     line-height:1.1;margin:22px 0 0;letter-spacing:-.02em}
@@ -1957,11 +1959,11 @@
   .hero-in{display:flex;flex-direction:column}
   .topbar{order:1}.title-row{order:2}.search-bar{order:3}
   .hero-home{order:4}.hero-page{order:5}
-  .plans-title,.tools-title{display:none}
-  html[data-page="plans"] .title-row h1,html[data-page="tools"] .title-row h1{display:none}
-  html[data-page="plans"] .plans-title,html[data-page="tools"] .tools-title{display:block}
-  html[data-page="plans"] .hero-plans,html[data-page="tools"] .hero-tools{order:3}
-  html[data-page="plans"] .search-bar,html[data-page="tools"] .search-bar{order:4}
+  .plans-title,.layers-title,.tools-title{display:none}
+  html[data-page="plans"] .title-row h1,html[data-page="layers"] .title-row h1,html[data-page="tools"] .title-row h1{display:none}
+  html[data-page="plans"] .plans-title,html[data-page="layers"] .layers-title,html[data-page="tools"] .tools-title{display:block}
+  html[data-page="plans"] .hero-plans,html[data-page="layers"] .hero-layers,html[data-page="tools"] .hero-tools{order:3}
+  html[data-page="plans"] .search-bar,html[data-page="layers"] .search-bar,html[data-page="tools"] .search-bar{order:4}
 
   html[data-theme] .slab[data-floor]{background:var(--sky);color:var(--ink)}
   .slab::before{left:auto}
@@ -2327,7 +2329,7 @@
   .solaris-kicker b{color:#2ee66b}
   html[data-page] .title-row{margin-top:0;align-items:flex-start}
   html[data-page="home"] h1,html[data-page="plans"] .plans-title,
-  html[data-page="tools"] .tools-title{
+  html[data-page="layers"] .layers-title,html[data-page="tools"] .tools-title{
     font-size:clamp(2.7rem,12vw,4.6rem);font-weight:800;line-height:.98;
     letter-spacing:-.015em;text-transform:uppercase;margin:0}
   html[data-page] h1 .cyber-title-text,html[data-page] .page-title .cyber-title-text{
@@ -2340,6 +2342,7 @@
   .solaris-sub span{display:none}
   html[data-page="home"] .solaris-sub .sub-home,
   html[data-page="plans"] .solaris-sub .sub-plans,
+  html[data-page="layers"] .solaris-sub .sub-layers,
   html[data-page="tools"] .solaris-sub .sub-tools,
   html[data-page="chat"] .solaris-sub .sub-chat{display:inline}
   /* CTA pills */
@@ -2547,17 +2550,18 @@
   .agent-settings .row button{min-height:36px;padding:6px 14px;border-radius:999px;cursor:pointer;
     border:1px solid rgba(46,230,107,.5);background:#0b2b1c;color:#d9ffe6;font:inherit;font-weight:700}
   .agent-key-status{font-size:.85rem;color:#baffd2}
-  /* 5 bottom-nav tabs fit a phone */
-  html[data-page] .toc a.page-link{font-size:.86rem;padding:8px 1px;min-width:0}
-  html[data-page] .toc a.page-link .nav-icon{padding:4px 9px}
-  html[data-page] .toc a.page-link .nav-icon svg{width:21px;height:21px}
+  /* 6 bottom-nav tabs fit a phone: Home Plans Layers Chat Kebe Tools */
+  html[data-page] .toc-in{padding:4px 4px;gap:2px}
+  html[data-page] .toc a.page-link{font-size:.78rem;padding:7px 0;min-width:0;flex:1 1 0}
+  html[data-page] .toc a.page-link .nav-icon{padding:3px 7px}
+  html[data-page] .toc a.page-link .nav-icon svg{width:19px;height:19px}
 </style>
 <script>
 /* Pick the starting page before first paint: #home / #plans / #tools,
    or an old section link (#floors, #layers, ...) mapped to its page. */
 (function(){var h=(location.hash||"").slice(1);
-var m={deadline:"home",building:"home",team:"home",share:"home",members:"home",tasks:"home",axis:"plans",floors:"plans",layers:"plans",notes:"plans","group-chat":"chat","ai-agent":"ai",calculators:"tools","print-check":"tools",decisions:"tools",links:"tools"};
-document.documentElement.setAttribute("data-page",m[h]||(h==="plans"||h==="chat"||h==="ai"||h==="tools"?h:"home"));
+var m={deadline:"home",building:"home",team:"home",share:"home",members:"home",tasks:"home",axis:"plans",floors:"plans",layers:"layers",notes:"plans","group-chat":"chat","ai-agent":"ai",calculators:"tools","print-check":"tools",decisions:"tools",links:"tools"};
+document.documentElement.setAttribute("data-page",m[h]||(h==="plans"||h==="layers"||h==="chat"||h==="ai"||h==="tools"?h:"home"));
 /* restore dark/light saved on this device, before first paint */
 try{var t=localStorage.getItem("group1-hub-theme");
 if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
@@ -2580,12 +2584,13 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     <div class="title-row">
       <h1><span class="cyber-title-text">Group 1</span><span class="cyber-cursor" aria-hidden="true">_</span></h1>
       <p class="page-title plans-title"><span class="cyber-title-text plans-title-text">Plans</span></p>
+      <p class="page-title layers-title"><span class="cyber-title-text layers-title-text">Layers</span></p>
       <p class="page-title tools-title"><span class="cyber-title-text tools-title-text">Tools</span></p>
       <p class="page-title chat-title"><span class="cyber-title-text chat-title-text">Group Chat</span></p>
       <p class="page-title ai-title"><span class="cyber-title-text ai-title-text">Kebe</span></p>
       <a class="ask-ai-btn" id="askAiTop" href="#ai" style="text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Ask Kebe</a>
     </div>
-    <p class="solaris-sub"><span class="sub-home">Our 4-floor building assignment in one place — plans, layers, tasks and group chat.</span><span class="sub-plans">Your floor plans first, then building size and the exact 25 layers.</span><span class="sub-tools">Summary, print check, calculators, decisions and links.</span><span class="sub-chat">Group chat for logged-in members.</span><span class="sub-ai">Kebe — AI Support: ask, calculate, quiz and plan.</span></p>
+    <p class="solaris-sub"><span class="sub-home">Our 4-floor building assignment in one place — plans, layers, tasks and group chat.</span><span class="sub-plans">Your floor plans first, then building size and notes.</span><span class="sub-layers">All 25 layers — colour, linetype and lineweight quantity.</span><span class="sub-tools">Summary, print check, calculators, decisions and links.</span><span class="sub-chat">Group chat for logged-in members.</span><span class="sub-ai">Kebe — AI Support: ask, calculate, quiz and plan.</span></p>
     <div class="solaris-cta"><a class="cta-main" href="#plans">Open Plans →</a><a class="cta-ghost" href="#chat">Open Chat</a></div>
     <button type="button" class="search-bar" id="searchOpen" aria-haspopup="dialog" aria-controls="searchSheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-am="ሁሉንም ፈልግ… አባል፣ ንብርብር፣ ሥራ፣ ክፍል">Search everything… member, layer, task, room</span></button>
     <div class="hero-home">
@@ -2634,7 +2639,10 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       <p class="choose">What do you need? Tap one card:</p>
     </div>
     <div class="hero-page hero-plans">
-      <p class="hero-sub">Your floor plans first, then floors, building size and the layers list.</p>
+      <p class="hero-sub">Your floor plans first, then floors and building size. Layers have their own page below.</p>
+    </div>
+    <div class="hero-page hero-layers">
+      <p class="hero-sub">Exact 25 layers from the group DWG. Lineweight quantity is the big green number on every card.</p>
     </div>
     <div class="hero-page hero-tools">
       <p class="hero-sub">Clean summary first, then check before printing, calculators, decisions, links and notes.</p>
@@ -2646,6 +2654,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   <div class="toc-in">
     <a class="page-link" href="#home" data-page-link="home"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><span>Home</span></a>
     <a class="page-link" href="#plans" data-page-link="plans"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg></span><span>Plans</span></a>
+    <a class="page-link" href="#layers" data-page-link="layers"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><span>Layers</span></a>
     <a class="page-link" href="#chat" data-page-link="chat"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span>Chat</span></a>
     <a class="page-link" href="#ai" data-page-link="ai"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8L19 20.6l-.8-2-2-.8 2-.8z"/></svg></span><span>Kebe</span></a>
     <a class="page-link" href="#tools" data-page-link="tools"><span class="nav-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 8.7 15.3 2.7a1 1 0 0 0-1.4 0L2.7 13.9a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10.1a1 1 0 0 0 0-1.4Z"/><path d="m7.5 10.5 2 2M10.5 7.5l2 2M13.5 4.5l2 2"/></svg></span><span>Tools</span></a>
@@ -2860,7 +2869,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
 
   <!-- Layers -->
   <section id="layers">
-    <div class="sec-head"><span class="sec-no">03</span><h2>Layer names</h2></div>
+    <div class="sec-head"><span class="sec-no">03</span><h2>Layers — all 25</h2></div>
     <p class="lede">The same layers for everyone, so the drawings match when the group puts them together. This is now the <b>exact list of 25 layers from the group’s <span class="mono">GROUND_FLOOR_PLAN.dwg</span></b> (received 27 Dec 2026), with the colour and lineweight set in that file — guessed names have been replaced. <b>Shared</b> = every member uses it. <b>Personal</b> = only one member’s drawing needs it. Colour “Default” = no special colour set in the file. <b>Lineweight quantity is the big green number on every card</b> (in mm; “Default” = no quantity set in the file).</p>
     <div class="controls">
       <input class="search" id="layerSearch" type="search" placeholder="Search layers — try “column”, “0.53”, “door”…" aria-label="Search layers">
@@ -3663,7 +3672,7 @@ var Group1AgentCore=(function(){
     {k:["thank","thanks","okay"],a:"You are welcome! Ask me anything else about the assignment — layers, floors, stair, scale…"},
     {k:["group chat","reply","message the group","chat with the group","send message"],a:"Open [Group Chat](#chat): log in with your username, write a message, and tap **Reply** on any message to answer it with a quote, or tap 👍 ❤️ 😂 🎉 to react. The chat is **shared with Group 1** — every logged-in member sees the same messages, and new ones appear by themselves every few seconds. If you are offline, your message is saved on your phone and sends by itself when you are back online."},
     {k:["who are you","your name","kebe","are you ai","real ai","chatgpt"],a:"I am **Kebe**, Group 1's AI support in this hub — your AI support. I answer from Group 1's own assignment information and tools, and with the shared Group brain for normal questions. For new decisions, the group and **Edl, the leader**, decide together."},
-    {k:["help","what can you do","menu","options"],a:"I am **Kebe**. I can help with:\n• **Layers** — “which layer for doors?”\n• **Floors & rooms** — “third floor rooms”\n• **Stair** — “UP or DN?”\n• **Sizes** — axis, column, wall, scale\n• **Tasks & decisions** — what to do next\n• **AutoCAD tips** and quick calculations — “2302 cm at 1:50”\n\nPages: **Home** (deadline, members, tasks) · **Plans** (axis, floors, layers) · **Chat** (message + reply) · **Kebe** (AI support) · **Tools** (calculators, print, links) — tap the buttons at the bottom."}
+    {k:["help","what can you do","menu","options"],a:"I am **Kebe**. I can help with:\n• **Layers** — “which layer for doors?”\n• **Floors & rooms** — “third floor rooms”\n• **Stair** — “UP or DN?”\n• **Sizes** — axis, column, wall, scale\n• **Tasks & decisions** — what to do next\n• **AutoCAD tips** and quick calculations — “2302 cm at 1:50”\n\nPages: **Home** (deadline, members, tasks) · **Plans** (axis, floors) · **Layers** (all 25 + lineweights) · **Chat** (message + reply) · **Kebe** (AI support) · **Tools** (calculators, print, links) — tap the buttons at the bottom."}
   ];
   var LAYER_NAMES=["0","WALL","DIMENSION","WINDOW","DOOR ALUMINIUM","COLUMN","HATCH FLOOR","HATCH VERRENDAH","HATCH TOILET","TEXT","FURNITURE","GRID","HIDDEN","STAIR","WALL WOOD","WALL STEEL","GLASS FROSTED","WALL ACOUSTIC","GLASS SCREEN","DOOR STEEL","WALL PARAPET","HATCH GRASS","DOOR WOOD","DOOR GLASS","HATCH WALL"];
   var FLOORS={ground:{who:"Edl",rooms:"A–B: Toilet + Store (4–5), Secretary (3–4), Conference (1–3). E–F: Staff Office (4–5), Dean Office (2–4), Studio (1–2). Middle: courtyard/garden, entrance at axis 1. Stair UP, door/room at stair on this floor only."},
@@ -4186,12 +4195,13 @@ var Group1AgentCore=(function(){
   "use strict";
   var PAGES={
     home:{title:"Home",icon:"",sections:[["deadline","Deadline"],["building","Building"],["team","Team plan"],["share","Share"],["members","Members"],["tasks","Tasks"]]},
-    plans:{title:"Plans",icon:"",sections:[["axis","Axis"],["floors","Floors"],["layers","Layers"],["notes","Notes"]]},
+    plans:{title:"Plans",icon:"",sections:[["axis","Axis"],["floors","Floors"],["notes","Notes"]]},
+    layers:{title:"Layers",icon:"",sections:[["layers","Layers"]]},
     chat:{title:"Chat",icon:"",sections:[["group-chat","Group chat"]]},
     ai:{title:"Kebe",icon:"",sections:[["ai-agent","Kebe"]]},
     tools:{title:"Tools",icon:"",sections:[["calculators","Calculators"],["print-check","Print"],["decisions","Decisions"],["links","Links"]]}
   };
-  var ORDER=["home","plans","chat","ai","tools"];
+  var ORDER=["home","plans","layers","chat","ai","tools"];
   var NUMBERS={deadline:"★",building:"⬢",team:"👥",share:"▦",members:"01",tasks:"02",axis:"03",floors:"04",layers:"05",notes:"06","group-chat":"💬","ai-agent":"K",calculators:"07","print-check":"✓",decisions:"08",links:"09"};
   var sectionPage={}, main=document.querySelector("main");
   ORDER.forEach(function(p){PAGES[p].sections.forEach(function(pair){sectionPage[pair[0]]=p;});});
@@ -4215,8 +4225,12 @@ var Group1AgentCore=(function(){
   var menu=make("div","page-menu","home",
     '<a class="menu-card" href="#plans"><span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01"/></svg></span><span>'+
       '<span class="mc-title">Plans</span>'+
-      '<span class="mc-text">Floor plans · layers list</span>'+
+      '<span class="mc-text">Floor plans · axis · notes</span>'+
       '<span class="mc-go">Open Plans →</span></span></a>'+
+    '<a class="menu-card" href="#layers"><span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><span>'+
+      '<span class="mc-title">Layers</span>'+
+      '<span class="mc-text">All 25 layers · lineweight quantities</span>'+
+      '<span class="mc-go">Open Layers →</span></span></a>'+
     '<a class="menu-card" href="#tools"><span class="mc-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 8.7 15.3 2.7a1 1 0 0 0-1.4 0L2.7 13.9a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10.1a1 1 0 0 0 0-1.4Z"/><path d="m7.5 10.5 2 2M10.5 7.5l2 2M13.5 4.5l2 2"/></svg></span><span>'+
       '<span class="mc-title">Tools</span>'+
       '<span class="mc-text">Checklist · calculators · links</span>'+
@@ -4238,7 +4252,7 @@ var Group1AgentCore=(function(){
     var chips=PAGES[p].sections.map(function(pair){
       return '<a href="#'+pair[0]+'">'+pair[1]+"</a>";
     }).join("");
-    if(p==="home"||p==="chat"||p==="ai") return;
+    if(p==="home"||p==="layers"||p==="chat"||p==="ai") return;
     var bar=make("div","subnav",p,chips);
     bar.setAttribute("aria-label","Jump to a section on the "+PAGES[p].title+" page");
     var first=document.getElementById(PAGES[p].sections[0][0]);
@@ -4772,6 +4786,8 @@ var Group1AgentCore=(function(){
     [".chat-title-text","የቡድን ቻት"],
     ['[data-page-link="home"] span:last-child',"መነሻ"],
     ['[data-page-link="plans"] span:last-child',"ፕላኖች"],
+    ['[data-page-link="layers"] span:last-child',"ንብርብሮች"],
+    [".layers-title-text","ንብርብሮች"],
     ['[data-page-link="chat"] span:last-child',"ቻት"],
     ['[data-page-link="tools"] span:last-child',"መሳሪያዎች"],
     [".page-menu .menu-card:nth-child(1) .mc-title","ፕላኖች"],
@@ -5038,7 +5054,7 @@ var Group1AgentCore=(function(){
   function updateScrollBar(){}
 
   /* ---------- page transitions (direction-aware) ---------- */
-  var ORDER={home:0,plans:1,chat:2,tools:3}, lastPage=root.getAttribute("data-page")||"home";
+  var ORDER={home:0,plans:1,layers:2,chat:3,ai:4,tools:5}, lastPage=root.getAttribute("data-page")||"home";
   var mainEl=document.querySelector("main"), heroIn=document.querySelector(".hero-in");
   function enterPage(from,to){
     if(reduced||!mainEl)return;
@@ -6313,7 +6329,8 @@ html.super-large{font-size:112.5%}
 .super-dash-line:empty{display:none}
 html[data-page="tools"] #super-tools{display:block}
 html[data-page="home"] #super-tools,html[data-page="plans"] #super-tools,
-html[data-page="chat"] #super-tools,html[data-page="ai"] #super-tools{display:none}
+html[data-page="layers"] #super-tools,html[data-page="chat"] #super-tools,
+html[data-page="ai"] #super-tools{display:none}
 .super-card{margin-bottom:14px}
 .super-card textarea{width:100%;border-radius:12px;padding:10px;background:#020b07;
   color:#fff;border:1px solid var(--line);font:inherit;font-size:.95rem;resize:vertical}
@@ -6562,8 +6579,11 @@ try{
   if(main){
     var sec=document.createElement("section");
     sec.id="super-tools";
-    sec.innerHTML='<div class="sec-head"><span class="sec-no">★</span><h2>Layer checker + export</h2></div>'+
+    sec.innerHTML='<div class="sec-head"><span class="sec-no">★</span><h2>Export + backup</h2></div>'+
     '<div class="card super-card"><h3>✓ Check my layers</h3>'+
+    '<p>The layer checker is on the <b>Layers</b> page, under all 25 layers.</p>'+
+    '<div class="super-row"><a class="btn primary" href="#layers" style="text-decoration:none">Open Layers + checker →</a></div></div>'+
+    '<div class="card super-card" id="layerCheckerCard" hidden><h3>✓ Check my layers</h3>'+
     '<p>Paste your layer names from AutoCAD — one per line, or with commas. Kebe checks them against the exact 25.</p>'+
     '<textarea id="layerCheckIn" rows="6" placeholder="WALL&#10;COLUMN&#10;HATCH VERRENDAH&#10;…" aria-label="Paste layer names"></textarea>'+
     '<div class="super-row"><button type="button" class="btn primary" id="layerCheckBtn">Check layers</button>'+
@@ -6579,6 +6599,9 @@ try{
     '<button type="button" class="btn" id="superPrint">Print report</button></div>'+
     '<p class="super-msg" id="superExportMsg" role="status"></p></div>';
     main.appendChild(sec);
+    var checker=document.getElementById("layerCheckerCard");
+    var layersSec=document.getElementById("layers");
+    if(checker&&layersSec){checker.hidden=false;layersSec.appendChild(checker);}
   }
   var pal=document.createElement("div");
   pal.id="cmdPalette";pal.className="cmd-palette";pal.hidden=true;
@@ -6902,7 +6925,8 @@ function askKebe(text){
 }
 function paletteItems(){
   var items=[];
-  [["home","Home","deadline progress dashboard"],["plans","Plans","floor plans layers axis"],
+  [["home","Home","deadline progress dashboard"],["plans","Plans","floor plans axis notes"],
+   ["layers","Layers","25 layers lineweight colour linetype checker"],
    ["chat","Group Chat","messages reply"],["ai","Kebe","ai ask quiz kebe"],
    ["tools","Tools","calculators checklist layer checker export"]]
   .forEach(function(p){items.push({title:p[1],sub:"Page",keywords:p[2],
@@ -6932,8 +6956,9 @@ function paletteItems(){
   Object.keys(NAMES).forEach(function(u){
     items.push({title:NAMES[u]+(u==="edl"?" (leader)":""),sub:"Member",
       keywords:"member "+u,run:function(){goHash("#members");}});});
-  items.push({title:"Layer checker",sub:"Tools",keywords:"check paste layers missing extra",
-    run:function(){goHash("#super-tools");}});
+  items.push({title:"Layer checker",sub:"Layers page",keywords:"check paste layers missing extra",
+    run:function(){goHash("#layers");setTimeout(function(){
+      var t=$("layerCheckIn");if(t){t.scrollIntoView({block:"center"});t.focus();}},250);}});
   items.push({title:"Export backup",sub:"Tools",keywords:"download json ics calendar report",
     run:function(){goHash("#super-tools");}});
   return items;
@@ -7486,7 +7511,7 @@ try{
     langBtn.parentNode.insertBefore(fontBtn,langBtn.nextSibling);
     renderFont();
   }
-  var ORDER=["home","plans","chat","ai","tools"],touch=null;
+  var ORDER=["home","plans","layers","chat","ai","tools"],touch=null;
   document.addEventListener("touchstart",function(e){
     var t=e.touches&&e.touches[0];if(!t)return;
     var el=e.target;
