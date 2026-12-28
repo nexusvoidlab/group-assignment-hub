@@ -3743,22 +3743,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     main.insertBefore(bar,first);
   });
 
-  /* Previous / next page buttons at the end of each page. */
-  var PAGE_NAV={
-    home:[null,"plans"],
-    plans:["home","chat"],
-    chat:["plans","tools"],
-    tools:["chat","home"]
-  };
-  ORDER.forEach(function(p){
-    var prev=PAGE_NAV[p][0], next=PAGE_NAV[p][1], html="";
-    if(prev) html+='<a class="prev" href="#'+prev+'"><small>← Back</small>'+PAGES[prev].icon+" "+PAGES[prev].title+"</a>";
-    if(next) html+='<a class="next" href="#'+next+'"><small>'+(p==="tools"?"Back to start":"Next")+"</small>"+PAGES[next].icon+" "+PAGES[next].title+" →</a>";
-    var nav=make("nav","page-nav",p,html);
-    nav.setAttribute("aria-label","Previous and next page");
-    var last=document.getElementById(PAGES[p].sections[PAGES[p].sections.length-1][0]);
-    last.parentNode.insertBefore(nav,last.nextSibling);
-  });
+  /* No previous / next page buttons: the bottom nav moves between pages. */
 
   var current=null, backTop=document.getElementById("backTop");
 
