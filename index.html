@@ -2861,11 +2861,12 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   <!-- Layers -->
   <section id="layers">
     <div class="sec-head"><span class="sec-no">03</span><h2>Layer names</h2></div>
-    <p class="lede">The same layers for everyone, so the drawings match when the group puts them together. This is now the <b>exact list of 25 layers from the group’s <span class="mono">GROUND_FLOOR_PLAN.dwg</span></b> (received 27 Dec 2026), with the colour and lineweight set in that file — guessed names have been replaced. <b>Shared</b> = every member uses it. <b>Personal</b> = only one member’s drawing needs it. Colour “default” = no special colour set in the file.</p>
+    <p class="lede">The same layers for everyone, so the drawings match when the group puts them together. This is now the <b>exact list of 25 layers from the group’s <span class="mono">GROUND_FLOOR_PLAN.dwg</span></b> (received 27 Dec 2026), with the colour and lineweight set in that file — guessed names have been replaced. <b>Shared</b> = every member uses it. <b>Personal</b> = only one member’s drawing needs it. Colour “Default” = no special colour set in the file. <b>Lineweight quantity is the big green number on every card</b> (in mm; “Default” = no quantity set in the file).</p>
     <div class="controls">
-      <input class="search" id="layerSearch" type="search" placeholder="Search layers — try “column”, “door”, “hatch”…" aria-label="Search layers">
+      <input class="search" id="layerSearch" type="search" placeholder="Search layers — try “column”, “0.53”, “door”…" aria-label="Search layers">
       <button class="btn" type="button" id="layerClear">Clear search</button>
       <button class="btn primary" type="button" id="copyLayers">Copy 25 layer names</button>
+      <button class="btn" type="button" id="copyLayerSpecs">Copy layers + lineweights</button>
       <span class="copy-msg" id="copyLayersMsg" role="status"></span>
       <div class="seg" role="group" aria-label="Filter layers">
         <button type="button" data-filter="all" aria-pressed="true">All</button>
@@ -3394,7 +3395,7 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     var q=$("layerSearch").value.trim().toLowerCase();
     var shown=layers.filter(function(l){
       if(filter!=="all"&&l.tag!==filter)return false;
-      if(q&&(l.name+" "+l.use+" "+l.color).toLowerCase().indexOf(q)===-1)return false;
+      if(q&&(l.name+" "+l.use+" "+l.color+" "+l.type+" "+l.weight+" lineweight").toLowerCase().indexOf(q)===-1)return false;
       return true;
     });
     $("layerCount").textContent="Showing "+shown.length+" of "+layers.length+" layers — the exact 25 from GROUND_FLOOR_PLAN.dwg.";
@@ -3405,7 +3406,10 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
         '<span class="swatch" style="background:'+l.sw+'" aria-hidden="true"></span>'+
         '<span class="layer-name">'+l.name+'</span>'+
         '<span class="tag '+l.tag+'">'+tagLabel+'</span></div>'+
-        '<div class="layer-meta"><span>Colour <b>'+l.color+'</b></span><span>Linetype <b>'+l.type+'</b></span><span>Lineweight <b>'+l.weight+'</b></span></div>'+
+        '<div class="layer-specs">'+
+        '<span class="lspec"><small>Colour</small><b>'+(l.color==="default"?"Default":l.color)+'</b></span>'+
+        '<span class="lspec"><small>Linetype</small><b>'+l.type+'</b></span>'+
+        '<span class="lspec lw"><small>Lineweight</small><b>'+(l.weight==="default"?"Default":l.weight+" mm")+'</b></span></div>'+
         '<p class="layer-use">'+l.use+"</p></article>";
     }).join("");
   }
@@ -3420,6 +3424,21 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     });
   });
   renderLayers();
+  var specBtn=$("copyLayerSpecs");
+  if(specBtn)specBtn.addEventListener("click",function(){
+    var text=layers.map(function(l){
+      return l.name+" — Colour "+(l.color==="default"?"Default":l.color)+
+        " · Linetype "+l.type+
+        " · Lineweight "+(l.weight==="default"?"Default":l.weight+" mm");
+    }).join("\n");
+    function done(){var m=$("copyLayersMsg");if(m)m.textContent="Copied 25 layers with lineweights ✓";}
+    function fb(){var ta=document.createElement("textarea");ta.value=text;
+      ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+      ta.select();try{document.execCommand("copy");done();}catch(e){}
+      document.body.removeChild(ta);}
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(done,fb);else fb();
+  });
 
   /* ---------- checklists ---------- */
   function checklist(listId,barId,labelId,items,verb){
@@ -3573,33 +3592,33 @@ var Group1AgentCore=(function(){
   "use strict";
   /* ---------- knowledge: exact layer details from the group DWG ---------- */
   var LAYERS={
-    "0":"**0** — AutoCAD default layer. Do not draw assignment work on it.",
-    "wall":"**WALL** — normal masonry walls. Colour white, lineweight **0.40**.",
-    "dimension":"**DIMENSION** — all dimensions. Lineweight **0.18**.",
-    "window":"**WINDOW** — windows, same on Ground, First and Second. Colour cyan (5), lineweight **0.25**.",
-    "column":"**COLUMN** — columns at every axis crossing (A–F × 1–5 = **30 columns**, **40 × 40 cm**, centred). Colour 50, lineweight **0.53** — the thickest line.",
-    "text":"**TEXT** — all text and room labels. Colour 204, lineweight **0.18**.",
-    "furniture":"**FURNITURE** — desks, chairs, tables and blocks. Colour 72, lineweight **0.18**.",
-    "grid":"**GRID** — the axis grid. Colour 41, linetype **CENTER2**, lineweight **0.13**.",
-    "hidden":"**HIDDEN** — hidden lines, for example at the stair. Colour 254, linetype **HIDDEN2**, lineweight **0.13**.",
-    "stair":"**STAIR** — the stair. Colour 221, lineweight **0.25**. Remember: arrow **UP on all floors**.",
-    "hatch floor":"**HATCH FLOOR** — room floor hatch. Colour 253, lineweight **0.13**.",
-    "hatch wall":"**HATCH WALL** — wall hatch. Colour 254, lineweight **0.13**. This is the current layer in the DWG file.",
-    "hatch toilet":"**HATCH TOILET** — toilet floor hatch, separate material. Lineweight **0.13**.",
-    "hatch grass":"**HATCH GRASS** — garden / green-area hatch. Lineweight **0.13** (personal layer).",
-    "hatch verrendah":"**HATCH VERRENDAH** — verandah hatch. Colour 23, lineweight **0.13**. Note the spelling: **VERRENDAH**, exactly like the file.",
-    "hatch verandah":"**HATCH VERRENDAH** — verandah hatch. Colour 23, lineweight **0.13**. Note the spelling in the file: **VERRENDAH**.",
-    "wall wood":"**WALL WOOD** — wood partitions. Colour 17, lineweight **0.30**.",
-    "wall steel":"**WALL STEEL** — steel partition by the stair/store (Ground). Colour 8, lineweight **0.30**.",
-    "wall acoustic":"**WALL ACOUSTIC** — studio wall, inner material is wood (not soundproofing). Colour magenta (6), lineweight **0.40**.",
-    "wall parapet":"**WALL PARAPET** — balcony railing. Colour 253, lineweight **0.40**. There is **no BALCONY layer** in the file.",
-    "glass frosted":"**GLASS FROSTED** — blurred glass between Dean office and secretary. Colour 141, lineweight **0.25**.",
-    "glass screen":"**GLASS SCREEN** — short, low glass screens at the garden. Lineweight **0.25** (personal layer).",
-    "door aluminium":"**DOOR ALUMINIUM** — aluminium doors. Lineweight **0.25**.",
-    "door aluminum":"**DOOR ALUMINIUM** — aluminium doors. Lineweight **0.25**.",
-    "door steel":"**DOOR STEEL** — steel doors. Colour 20, lineweight **0.25**.",
-    "door wood":"**DOOR WOOD** — wood doors. Colour 17, lineweight **0.25**.",
-    "door glass":"**DOOR GLASS** — glass doors. Colour cyan (4), lineweight **0.25**."
+    "0":"**0** — AutoCAD default layer. Colour **Default**, linetype **Continuous**, lineweight **Default** (no quantity set in the file). Do not draw assignment work on it.",
+    "wall":"**WALL** — normal masonry walls. Colour white, lineweight **0.40 mm**.",
+    "dimension":"**DIMENSION** — all dimensions. Colour **Default**, linetype **Continuous**, lineweight **0.18 mm**.",
+    "window":"**WINDOW** — windows, same on Ground, First and Second. Colour cyan (5), lineweight **0.25 mm**.",
+    "column":"**COLUMN** — columns at every axis crossing (A–F × 1–5 = **30 columns**, **40 × 40 cm**, centred). Colour 50, lineweight **0.53 mm** — the thickest line.",
+    "text":"**TEXT** — all text and room labels. Colour 204, lineweight **0.18 mm**.",
+    "furniture":"**FURNITURE** — desks, chairs, tables and blocks. Colour 72, lineweight **0.18 mm**.",
+    "grid":"**GRID** — the axis grid. Colour 41, linetype **CENTER2**, lineweight **0.13 mm**.",
+    "hidden":"**HIDDEN** — hidden lines, for example at the stair. Colour 254, linetype **HIDDEN2**, lineweight **0.13 mm**.",
+    "stair":"**STAIR** — the stair. Colour 221, lineweight **0.25 mm**. Remember: arrow **UP on all floors**.",
+    "hatch floor":"**HATCH FLOOR** — room floor hatch. Colour 253, lineweight **0.13 mm**.",
+    "hatch wall":"**HATCH WALL** — wall hatch. Colour 254, lineweight **0.13 mm**. This is the current layer in the DWG file.",
+    "hatch toilet":"**HATCH TOILET** — toilet floor hatch, separate material. Colour **Default**, linetype **Continuous**, lineweight **0.13 mm**.",
+    "hatch grass":"**HATCH GRASS** — garden / green-area hatch. Colour **Default**, linetype **Continuous**, lineweight **0.13 mm** (personal layer).",
+    "hatch verrendah":"**HATCH VERRENDAH** — verandah hatch. Colour 23, lineweight **0.13 mm**. Note the spelling: **VERRENDAH**, exactly like the file.",
+    "hatch verandah":"**HATCH VERRENDAH** — verandah hatch. Colour 23, lineweight **0.13 mm**. Note the spelling in the file: **VERRENDAH**.",
+    "wall wood":"**WALL WOOD** — wood partitions. Colour 17, lineweight **0.30 mm**.",
+    "wall steel":"**WALL STEEL** — steel partition by the stair/store (Ground). Colour 8, lineweight **0.30 mm**.",
+    "wall acoustic":"**WALL ACOUSTIC** — studio wall, inner material is wood (not soundproofing). Colour magenta (6), lineweight **0.40 mm**.",
+    "wall parapet":"**WALL PARAPET** — balcony railing. Colour 253, lineweight **0.40 mm**. There is **no BALCONY layer** in the file.",
+    "glass frosted":"**GLASS FROSTED** — blurred glass between Dean office and secretary. Colour 141, lineweight **0.25 mm**.",
+    "glass screen":"**GLASS SCREEN** — short, low glass screens at the garden. Colour **Default**, linetype **Continuous**, lineweight **0.25 mm** (personal layer).",
+    "door aluminium":"**DOOR ALUMINIUM** — aluminium doors. Colour **Default**, linetype **Continuous**, lineweight **0.25 mm**.",
+    "door aluminum":"**DOOR ALUMINIUM** — aluminium doors. Colour **Default**, linetype **Continuous**, lineweight **0.25 mm**.",
+    "door steel":"**DOOR STEEL** — steel doors. Colour 20, lineweight **0.25 mm**.",
+    "door wood":"**DOOR WOOD** — wood doors. Colour 17, lineweight **0.25 mm**.",
+    "door glass":"**DOOR GLASS** — glass doors. Colour cyan (4), lineweight **0.25 mm**."
   };
 
   var INTENTS=[
@@ -3622,7 +3641,8 @@ var Group1AgentCore=(function(){
     {k:["second floor","floor 2"],a:"**Second floor:**\n• A–B: Two Offices (4–5), Secretary (3–4), Dean Office (1–3)\n• E–F: Conference (3–5), Secretary (2–3), Capacity Building Dean (1–2)\n• Middle: open to below\n• Stair **UP**, **no door/room at the stair**"},
     {k:["third floor","floor 3","library"],a:"**Third floor:**\n• **Library** across axes 1–4 — Book Stacks (A–B), reading tables (middle), Study Room (E–F)\n• Librarian Office (E–F, 4–5)\n• Women toilet (B–C) and Men toilet (D–E) beside the stair\n• Stair **UP**, **no door/room at the stair**"},
     {k:["which floor","who draws","my floor","assign"],a:"**Who draws which floor:**\n• Ground — **Edl**\n• First — **Last void | K**\n• Second — **meli**\n• Third — **yosa 16**\nChange it in [Team plan](#team) on Home. Room lists: [Floors](#floors)."},
-    {k:["list layers","all layers","how many layers","25 layers","layer list","layers list"],a:"There are **25 layers** in the group DWG file:\n0, WALL, DIMENSION, WINDOW, DOOR ALUMINIUM, COLUMN, HATCH FLOOR, HATCH VERRENDAH, HATCH TOILET, TEXT, FURNITURE, GRID, HIDDEN, STAIR, WALL WOOD, WALL STEEL, GLASS FROSTED, WALL ACOUSTIC, GLASS SCREEN, DOOR STEEL, WALL PARAPET, HATCH GRASS, DOOR WOOD, DOOR GLASS, HATCH WALL.\n\nSearch them in [Layers](#layers). Ask me about any one, e.g. “COLUMN layer?”"},
+    {k:["list layers","all layers","how many layers","25 layers","layer list","layers list"],a:"There are **25 layers** in the group DWG file:\n0, WALL, DIMENSION, WINDOW, DOOR ALUMINIUM, COLUMN, HATCH FLOOR, HATCH VERRENDAH, HATCH TOILET, TEXT, FURNITURE, GRID, HIDDEN, STAIR, WALL WOOD, WALL STEEL, GLASS FROSTED, WALL ACOUSTIC, GLASS SCREEN, DOOR STEEL, WALL PARAPET, HATCH GRASS, DOOR WOOD, DOOR GLASS, HATCH WALL.\n\nLineweight quantities:\n• **0.53 mm** — COLUMN\n• **0.40 mm** — WALL, WALL ACOUSTIC, WALL PARAPET\n• **0.30 mm** — WALL WOOD, WALL STEEL\n• **0.25 mm** — WINDOW, STAIR, GLASS FROSTED, GLASS SCREEN, 4 door layers\n• **0.18 mm** — DIMENSION, TEXT, FURNITURE\n• **0.13 mm** — 5 hatch layers, GRID, HIDDEN\n• **Default** — layer 0\n\nSearch them in [Layers](#layers) — lineweight is the big green number on every card. Ask me about any one, e.g. “COLUMN lineweight?”"},
+    {k:["lineweight","line weight","line quantity","weight quantity","how thick is the line"],a:"**Lineweight quantities (mm) — exact from the DWG:**\n• **0.53** — COLUMN (thickest)\n• **0.40** — WALL, WALL ACOUSTIC, WALL PARAPET\n• **0.30** — WALL WOOD, WALL STEEL\n• **0.25** — WINDOW, STAIR, GLASS FROSTED, GLASS SCREEN, DOOR ALUMINIUM, DOOR STEEL, DOOR WOOD, DOOR GLASS\n• **0.18** — DIMENSION, TEXT, FURNITURE\n• **0.13** — HATCH FLOOR, HATCH VERRENDAH, HATCH TOILET, HATCH GRASS, HATCH WALL, GRID, HIDDEN\n• **Default** — layer 0 (no quantity set)\n\nOn [Layers](#layers) the lineweight is the **big green number** on every card."},
     {k:["door layer","which layer for door","layers for door","door material"],a:"Doors have **4 layers** by material (all lineweight 0.25):\n• **DOOR ALUMINIUM**\n• **DOOR STEEL** (colour 20)\n• **DOOR WOOD** (colour 17)\n• **DOOR GLASS** (colour cyan 4)\n\nThe group still needs to agree which doors are which material."},
     {k:["balcony"],a:"Balcony railing = **WALL PARAPET** (colour 253, lineweight 0.40).\n⚠️ There is **no BALCONY layer** in the DWG file — do not invent one alone. The group must agree which layer the balcony slab is on."},
     {k:["dean","secretary","frosted","glass partition"],a:"Dean office → secretary is divided by **blurred glass**: layer **GLASS FROSTED** (colour 141, lineweight 0.25). Not normal glass."},
@@ -3739,10 +3759,12 @@ var Group1AgentCore=(function(){
       /* layers */
       if(/copy.*layer|all layer names|layer names/.test(q))
         return result("Layers","**25 layer names** — tap Copy under this answer:\n"+LAYER_NAMES.join("\n"));
+      if(/(^|\s)0\s+layer|layer\s+0(\s|$)/.test(q))
+        return result("Layers",LAYERS["0"]+"\n\nAll 25: [Layers](#layers).");
       var bestLayer=null;
       Object.keys(LAYERS).forEach(function(name){
         if(name.length>1&&q.indexOf(name)>-1&&(!bestLayer||name.length>bestLayer.length))bestLayer=name;});
-      if(bestLayer&&(/layer/.test(q)||q.trim()===bestLayer||bestLayer.indexOf(" ")>-1))
+      if(bestLayer&&(/layer|lineweight|line weight|weight|colour|color|linetype/.test(q)||q.trim()===bestLayer||bestLayer.indexOf(" ")>-1))
         return result("Layers",LAYERS[bestLayer]+"\n\nAll 25: [Layers](#layers).");
       /* deadline dynamic */
       if(/deadline|days left|due date|when.*submit/.test(q)){
@@ -6363,6 +6385,15 @@ html[data-page="chat"] #super-tools,html[data-page="ai"] #super-tools{display:no
 .pv-dot.cal{background:#f5c86b}.pv-dot.meas{background:#2ee66b}
 @media(max-width:560px){.super-fbar{grid-template-columns:minmax(76px,1fr) 1.4fr 40px}
   .pv-stage{height:calc(100dvh - 230px)}}
+.layer-specs{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;margin-top:12px}
+.lspec{display:block;background:rgba(4,18,12,.65);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.lspec small{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lspec b{display:block;margin-top:2px;font-size:1rem;color:#fff;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.lspec.lw{border-color:rgba(46,230,107,.75);background:rgba(13,92,50,.35)}
+.lspec.lw small{color:#baffd2}
+.lspec.lw b{color:#2ee66b;font-size:1.25rem;line-height:1.2}
+.super-result .spec-line{display:block;margin:4px 0}
+.super-result .spec-line b{color:#2ee66b}
 @media print{.cmd-palette,.pv-tools,.agent-quick{display:none!important}}
 
 </style>
@@ -6377,6 +6408,23 @@ html[data-page="chat"] #super-tools,html[data-page="ai"] #super-tools{display:no
 "use strict";
 /*SUPER_PURE_START*/
 var LAYER_NAMES=["0","WALL","DIMENSION","WINDOW","DOOR ALUMINIUM","COLUMN","HATCH FLOOR","HATCH VERRENDAH","HATCH TOILET","TEXT","FURNITURE","GRID","HIDDEN","STAIR","WALL WOOD","WALL STEEL","GLASS FROSTED","WALL ACOUSTIC","GLASS SCREEN","DOOR STEEL","WALL PARAPET","HATCH GRASS","DOOR WOOD","DOOR GLASS","HATCH WALL"];
+var LAYER_SPECS={
+"0":["Default","Continuous","Default"],"WALL":["white","Continuous","0.40 mm"],
+"DIMENSION":["Default","Continuous","0.18 mm"],"WINDOW":["cyan (5)","Continuous","0.25 mm"],
+"DOOR ALUMINIUM":["Default","Continuous","0.25 mm"],"COLUMN":["50","Continuous","0.53 mm"],
+"HATCH FLOOR":["253","Continuous","0.13 mm"],"HATCH VERRENDAH":["23","Continuous","0.13 mm"],
+"HATCH TOILET":["Default","Continuous","0.13 mm"],"TEXT":["204","Continuous","0.18 mm"],
+"FURNITURE":["72","Continuous","0.18 mm"],"GRID":["41","CENTER2","0.13 mm"],
+"HIDDEN":["254","HIDDEN2","0.13 mm"],"STAIR":["221","Continuous","0.25 mm"],
+"WALL WOOD":["17","Continuous","0.30 mm"],"WALL STEEL":["8","Continuous","0.30 mm"],
+"GLASS FROSTED":["141","Continuous","0.25 mm"],"WALL ACOUSTIC":["6 (magenta)","Continuous","0.40 mm"],
+"GLASS SCREEN":["Default","Continuous","0.25 mm"],"DOOR STEEL":["20","Continuous","0.25 mm"],
+"WALL PARAPET":["253","Continuous","0.40 mm"],"HATCH GRASS":["Default","Continuous","0.13 mm"],
+"DOOR WOOD":["17","Continuous","0.25 mm"],"DOOR GLASS":["4 (cyan)","Continuous","0.25 mm"],
+"HATCH WALL":["254","Continuous","0.13 mm"]};
+function layerSpec(name){var v=LAYER_SPECS[name];if(!v)return "";
+  return "Colour "+v[0]+" · Linetype "+v[1]+" · Lineweight "+v[2];}
+function layerSpecLine(name){return name+" — "+layerSpec(name);}
 function normLayer(s){return String(s||"").trim().replace(/\s+/g," ").toUpperCase();}
 function lev(a,b){var m=a.length,n=b.length,d=[],i,j;
   for(i=0;i<=m;i++)d[i]=[i];for(j=0;j<=n;j++)d[0][j]=j;
@@ -6520,7 +6568,7 @@ try{
     '<textarea id="layerCheckIn" rows="6" placeholder="WALL&#10;COLUMN&#10;HATCH VERRENDAH&#10;…" aria-label="Paste layer names"></textarea>'+
     '<div class="super-row"><button type="button" class="btn primary" id="layerCheckBtn">Check layers</button>'+
     '<button type="button" class="btn" id="layerCopyMissing">Copy missing</button>'+
-    '<button type="button" class="btn" id="layerCopyAll">Copy all 25</button></div>'+
+    '<button type="button" class="btn" id="layerCopyAll">Copy all 25 + lineweights</button></div>'+
     '<div class="super-result" id="layerCheckOut" aria-live="polite"></div></div>'+
     '<div class="card super-card"><h3>⬇ Export / backup</h3>'+
     '<p>Backup progress, checklist, assignments, meeting, tasks and quiz scores. No passwords, no keys inside.</p>'+
@@ -6744,7 +6792,10 @@ try{
       (r.count===r.total?" 🎉 Perfect — exact group standard.":"")+"</p>";
     if(r.fixes.length)html+="<p>✏️ Fix spelling: "+r.fixes.map(function(f){
       return "<b>"+esc(f.from)+"</b> → <b>"+esc(f.to)+"</b>";}).join(" · ")+"</p>";
-    if(r.missing.length)html+="<p>Missing ("+r.missing.length+"): "+esc(r.missing.join(", "))+"</p>";
+    if(r.correct.length)html+="<p>Correct layers with lineweight:</p>"+r.correct.map(function(n){
+      return '<span class="spec-line"><b>'+esc(n)+'</b> — '+esc(layerSpec(n))+"</span>";}).join("");
+    if(r.missing.length)html+="<p>Missing ("+r.missing.length+") — add these:</p>"+r.missing.map(function(n){
+      return '<span class="spec-line"><b>'+esc(n)+'</b> — '+esc(layerSpec(n))+"</span>";}).join("");
     if(r.extra.length)html+="<p>Extra / not in standard ("+r.extra.length+"): "+esc(r.extra.join(", "))+"</p>";
     if(!r.correct.length&&!r.extra.length)html="<p>Paste layer names first.</p>";
     out.innerHTML=html;
@@ -6756,7 +6807,7 @@ try{
       r.missing.length?"Missing layers copied ✓":"Nothing missing ✓");});
   var lca=$("layerCopyAll");
   if(lca)lca.addEventListener("click",function(){
-    copyText(LAYER_NAMES.join("\n"),$("superExportMsg"),"All 25 layer names copied ✓");});
+    copyText(LAYER_NAMES.map(layerSpecLine).join("\n"),$("superExportMsg"),"All 25 layers with lineweights copied ✓");});
 }catch(e){}
 
 /* ---------- export / import / calendar / report ---------- */
@@ -6869,7 +6920,7 @@ function paletteItems(){
         var links=document.querySelectorAll(".plan-open");
         if(links[i])links[i].click();},250);}});});
   LAYER_NAMES.forEach(function(l){
-    items.push({title:"Layer: "+l,sub:"Exact 25 layers",keywords:"layer autocad "+l,
+    items.push({title:"Layer: "+l,sub:layerSpec(l),keywords:"layer autocad lineweight "+l+" "+layerSpec(l),
       run:function(){goHash("#layers");setTimeout(function(){
         var s=$("layerSearch");if(s){s.value=l;
           s.dispatchEvent(new Event("input",{bubbles:true}));}},250);}});});
@@ -7477,7 +7528,7 @@ try{
   window.addEventListener("hashchange",function(){loadShared(false);});
   setInterval(refreshDashboard,60000);
 }catch(e){}
-window.__superTest={checkLayers:checkLayers,measureCm:measureCm,
+window.__superTest={checkLayers:checkLayers,layerSpec:layerSpec,layerSpecLine:layerSpecLine,measureCm:measureCm,
   visionPayload:visionPayload,paletteFilter:paletteFilter,
   sharedStatusText:sharedStatusText,collectState:collectState,
   loadShared:loadShared,LAYER_NAMES:LAYER_NAMES};
