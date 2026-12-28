@@ -7612,5 +7612,44 @@ window.__superTest={checkLayers:checkLayers,layerSpec:layerSpec,layerSpecLine:la
 })();
 
 </script>
+<style>
+/* keyboard-nav-fix: bottom nav must not float above the phone keyboard */
+nav.toc{transition:transform .22s ease,opacity .22s ease,visibility .22s}
+html.keyboard-open nav.toc{animation:none!important;transform:translateY(115%)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+</style>
+<script>
+/* keyboard-nav-fix: hide bottom nav while keyboard is open, restore after */
+(function(){
+  var root=document.documentElement, maxH=window.innerHeight||0;
+  function editable(el){
+    if(!el) return false;
+    if(el.isContentEditable) return true;
+    var t=(el.tagName||'').toLowerCase();
+    if(t==='textarea'||t==='select') return true;
+    if(t!=='input') return false;
+    var type=(el.type||'text').toLowerCase();
+    return ['button','checkbox','radio','file','submit','reset','hidden','range','color'].indexOf(type)<0;
+  }
+  function setOpen(open){ root.classList.toggle('keyboard-open',!!open); }
+  document.addEventListener('focusin',function(e){ if(editable(e.target)) setOpen(true); });
+  document.addEventListener('focusout',function(){
+    setTimeout(function(){ if(!editable(document.activeElement)) setOpen(false); },80);
+  });
+  function viewportCheck(){
+    var vv=window.visualViewport;
+    var h=vv?vv.height:(window.innerHeight||0);
+    if(h>maxH) maxH=h;
+    var shrunk=maxH-h>150 || (maxH&&h<maxH*0.78);
+    if(shrunk) setOpen(true);
+    else if(!editable(document.activeElement)) setOpen(false);
+  }
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',viewportCheck);
+    window.visualViewport.addEventListener('scroll',viewportCheck);
+  }
+  window.addEventListener('resize',viewportCheck);
+  window.addEventListener('orientationchange',function(){ maxH=window.innerHeight||0; setTimeout(viewportCheck,300); });
+})();
+</script>
 </body>
 </html>
