@@ -7613,14 +7613,20 @@ window.__superTest={checkLayers:checkLayers,layerSpec:layerSpec,layerSpecLine:la
 
 </script>
 <style>
-/* keyboard-nav-fix: bottom nav must not float above the phone keyboard */
+/* keyboard-nav-fix-v2: bottom nav must not float above keyboard, and must always come back */
 nav.toc{transition:transform .22s ease,opacity .22s ease,visibility .22s}
 html.keyboard-open nav.toc{animation:none!important;transform:translateY(115%)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+html:not(.keyboard-open) nav.toc{transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 </style>
 <script>
-/* keyboard-nav-fix: hide bottom nav while keyboard is open, restore after */
+/* keyboard-nav-fix-v2: hide bottom nav while keyboard open, reliably restore after.
+   Key case: Android back button closes keyboard but input KEEPS focus, so focusout
+   never fires. Restore is therefore driven by viewport size returning to full,
+   checked on every resize and on a safety interval, regardless of focus. */
 (function(){
-  var root=document.documentElement, maxH=window.innerHeight||0;
+  var root=document.documentElement;
+  var maxH=Math.max(window.innerHeight||0,(window.visualViewport&&window.visualViewport.height)||0);
+  var focusAt=0,lastShrunkAt=0;
   function editable(el){
     if(!el) return false;
     if(el.isContentEditable) return true;
@@ -7631,24 +7637,42 @@ html.keyboard-open nav.toc{animation:none!important;transform:translateY(115%)!i
     return ['button','checkbox','radio','file','submit','reset','hidden','range','color'].indexOf(type)<0;
   }
   function setOpen(open){ root.classList.toggle('keyboard-open',!!open); }
-  document.addEventListener('focusin',function(e){ if(editable(e.target)) setOpen(true); });
-  document.addEventListener('focusout',function(){
-    setTimeout(function(){ if(!editable(document.activeElement)) setOpen(false); },80);
-  });
-  function viewportCheck(){
+  function height(){
     var vv=window.visualViewport;
-    var h=vv?vv.height:(window.innerHeight||0);
+    return vv?vv.height:(window.innerHeight||0);
+  }
+  function check(){
+    var h=height(),now=Date.now();
     if(h>maxH) maxH=h;
-    var shrunk=maxH-h>150 || (maxH&&h<maxH*0.78);
-    if(shrunk) setOpen(true);
-    else if(!editable(document.activeElement)) setOpen(false);
+    var shrunk=maxH-h>150||(maxH>0&&h<maxH*0.78);
+    if(shrunk){ lastShrunkAt=now; setOpen(true); return; }
+    /* Viewport is full height again: keyboard is closed (or never opened).
+       Restore even if the input still has focus. Small grace period after
+       focus so the keyboard has time to open and shrink the viewport. */
+    if(!editable(document.activeElement)){ setOpen(false); return; }
+    if(now-focusAt>900&&now-lastShrunkAt>900) setOpen(false);
   }
+  document.addEventListener('focusin',function(e){
+    if(editable(e.target)){ focusAt=Date.now(); setOpen(true); setTimeout(check,350); setTimeout(check,950); }
+  });
+  document.addEventListener('focusout',function(){
+    setTimeout(check,60); setTimeout(check,350);
+  });
   if(window.visualViewport){
-    window.visualViewport.addEventListener('resize',viewportCheck);
-    window.visualViewport.addEventListener('scroll',viewportCheck);
+    window.visualViewport.addEventListener('resize',check);
+    window.visualViewport.addEventListener('scroll',check);
   }
-  window.addEventListener('resize',viewportCheck);
-  window.addEventListener('orientationchange',function(){ maxH=window.innerHeight||0; setTimeout(viewportCheck,300); });
+  window.addEventListener('resize',check);
+  window.addEventListener('blur',function(){ setTimeout(check,100); });
+  window.addEventListener('pageshow',check);
+  window.addEventListener('hashchange',check);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) check(); });
+  window.addEventListener('orientationchange',function(){
+    setTimeout(function(){ maxH=height(); check(); },350);
+  });
+  /* Safety net: never leave the nav hidden with a full-height viewport. */
+  setInterval(check,500);
+  check();
 })();
 </script>
 </body>
