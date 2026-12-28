@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#050914">
+<meta name="theme-color" content="#03130c">
 <meta name="description" content="Group 1 — 4-floor building AutoCAD group assignment hub: axis grid, layers, floors, decisions and calculators.">
 <link rel="icon" href="data:,">
 <title>Group 1 — Assignment Hub</title>
@@ -1668,9 +1668,9 @@
   .mc-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;
     width:40px;height:40px;border-radius:9999px;color:#fff;font-size:1.1rem;
     box-shadow:0 0 16px var(--glow-cyan);animation:none}
-  .page-menu .menu-card:nth-child(1) .mc-icon{background:linear-gradient(135deg,#6d28d9,#a78bfa)}
-  .page-menu .menu-card:nth-child(2) .mc-icon{background:linear-gradient(135deg,#b45309,#f59e0b)}
-  .page-menu .menu-card:nth-child(3) .mc-icon{background:linear-gradient(135deg,#0e7490,#22d3ee)}
+  .page-menu .menu-card:nth-child(1) .mc-icon{background:linear-gradient(135deg,#0a4a2a,#25c95e)}
+  .page-menu .menu-card:nth-child(2) .mc-icon{background:linear-gradient(135deg,#0a4a2a,#25c95e)}
+  .page-menu .menu-card:nth-child(3) .mc-icon{background:linear-gradient(135deg,#0d5c32,#2ee66b)}
   .mc-title{font-size:1.125rem;font-weight:700;line-height:1.2;margin:0}
   .mc-text{font-size:.875rem;color:var(--ink2)}
   .mc-go{display:none}
@@ -1978,7 +1978,7 @@
   html[data-page="chat"] .hero-home{display:none}
   html[data-page="chat"] .hero-chat{display:block;order:3}
   html[data-page="chat"] .search-bar{order:4}
-  .page-menu .menu-card:nth-child(4) .mc-icon{background:linear-gradient(135deg,#0f766e,#34d399)}
+  .page-menu .menu-card:nth-child(4) .mc-icon{background:linear-gradient(135deg,#0d5c32,#2ee66b)}
   /* 4 bottom-nav buttons still fit a phone */
   .toc a.page-link{font-size:.95rem;padding:8px 2px}
   .toc a.page-link .nav-icon{padding:4px 13px}
@@ -2274,6 +2274,219 @@
     html[data-page="chat"] .gc-msg{max-width:92%}
     html[data-page="chat"] .gc-card{padding:8px}
   }
+
+  /* ============================================================
+     SOLARIS STRUCTURE — ALL PAGES (Home / Plans / Chat / Tools)
+     Dark green/black, top status, big headline, CTA pills,
+     stats strip, outlined cards. Compact chat sizes kept.
+     No constant animation: fast on phones.
+     ============================================================ */
+  html[data-page]{color-scheme:dark}
+  html[data-page] body{
+    --ink:#f4fff8;--ink2:#c7d8cd;--muted:#93aa9b;
+    --blue:#2ee66b;--blue-d:#8ff5ae;--navy:#03130c;--navy2:#062116;
+    --sky:#0b2b1c;--sky2:#082016;--paper:#020b07;--sheet:#071a12;
+    --accent:#2ee66b;--accent-d:#17b653;--green:#2ee66b;--amber:#f5c86b;--red:#ff8a7a;
+    --line:rgba(120,255,170,.22);--line2:rgba(120,255,170,.13);
+    --shadow:none;--glow-cyan:rgba(46,230,107,.28);--glow-violet:rgba(46,230,107,.16);
+    color:var(--ink);background-color:#020b07;
+    background-image:
+      radial-gradient(720px 460px at 88% -6%,rgba(24,220,105,.20),transparent 62%),
+      radial-gradient(560px 420px at -12% 22%,rgba(20,160,90,.10),transparent 60%),
+      linear-gradient(rgba(120,255,170,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(120,255,170,.045) 1px,transparent 1px);
+    background-size:auto,auto,34px 34px,34px 34px}
+  html[data-page] header.hero{background:transparent;color:var(--ink)}
+  html[data-page] .hero-in{max-width:768px;padding:10px 16px 0}
+  @media(min-width:640px){html[data-page] .hero-in{padding-left:24px;padding-right:24px}}
+  /* top status strip */
+  .solaris-status{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:7px 2px 9px;border-bottom:1px solid var(--line2);
+    font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted)}
+  .solaris-status .live{display:inline-flex;align-items:center;gap:7px;color:#baffd2;
+    border:1px solid rgba(46,230,107,.45);border-radius:6px;padding:3px 8px;background:rgba(46,230,107,.08)}
+  .solaris-status .dot{width:7px;height:7px;border-radius:50%;background:#2ee66b;
+    box-shadow:0 0 10px rgba(46,230,107,.9)}
+  .solaris-status .right{white-space:nowrap}
+  @media(max-width:430px){.solaris-status .right{display:none}}
+  /* brand row */
+  html[data-page] .topbar{padding:12px 0 4px}
+  html[data-page] .topbar-name{color:#fff;font-size:1rem;font-weight:800;
+    letter-spacing:.14em;text-transform:uppercase}
+  html[data-page] .topbar-name::after{content:"";display:block;width:34px;height:3px;
+    margin-top:4px;border-radius:99px;background:#2ee66b}
+  html[data-page] .top-btn,html[data-page] .toc-theme{
+    background:rgba(7,26,18,.88);color:var(--ink);border:1px solid var(--line);
+    box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  html[data-page] #themeToggle{display:none}
+  html[data-page] .auth-btn .auth-av{background:#0d5c32;color:#d9ffe6}
+  /* kicker + big headline */
+  .solaris-kicker{margin:20px 0 8px;font-family:var(--mono);font-size:.78rem;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;color:#9fd8b2}
+  .solaris-kicker b{color:#2ee66b}
+  html[data-page] .title-row{margin-top:0;align-items:flex-start}
+  html[data-page="home"] h1,html[data-page="plans"] .plans-title,
+  html[data-page="tools"] .tools-title{
+    font-size:clamp(2.7rem,12vw,4.6rem);font-weight:800;line-height:.98;
+    letter-spacing:-.015em;text-transform:uppercase;margin:0}
+  html[data-page] h1 .cyber-title-text,html[data-page] .page-title .cyber-title-text{
+    background:linear-gradient(92deg,#ffffff 18%,#2ee66b 82%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:none;filter:none}
+  html[data-page] .cyber-cursor{display:none}
+  html[data-page] .ask-ai-btn{background:#0a2c1b;color:#baffd2;border:1px solid rgba(46,230,107,.55);
+    box-shadow:none;animation:none;margin-top:8px}
+  .solaris-sub{margin:12px 0 0;max-width:34rem;color:var(--ink2);font-size:1rem;line-height:1.55}
+  .solaris-sub span{display:none}
+  html[data-page="home"] .solaris-sub .sub-home,
+  html[data-page="plans"] .solaris-sub .sub-plans,
+  html[data-page="tools"] .solaris-sub .sub-tools,
+  html[data-page="chat"] .solaris-sub .sub-chat{display:inline}
+  /* CTA pills */
+  .solaris-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .solaris-cta a{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;padding:10px 20px;border-radius:999px;text-decoration:none;
+    font-weight:800;font-size:1rem}
+  .solaris-cta .cta-main{background:#2ee66b;color:#03130c;
+    box-shadow:0 0 24px rgba(46,230,107,.35)}
+  .solaris-cta .cta-ghost{background:rgba(7,26,18,.9);color:#fff;border:1px solid var(--line)}
+  .solaris-cta a:active{transform:scale(.98)}
+  html[data-page] .search-bar{margin-top:16px;min-height:50px;border-radius:999px;
+    background:rgba(7,26,18,.92);color:var(--ink2);border:1px solid var(--line);
+    box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  html[data-page] .search-bar svg{color:#2ee66b}
+  html[data-page] .hero-sub{color:var(--ink2)}
+  html[data-page] .hero-page{display:none!important}
+  /* cards everywhere: dark panels, thin green outline, no blur */
+  html[data-page] .card,html[data-page] .member,html[data-page] .layer,
+  html[data-page] .note-card,html[data-page] .floor,html[data-page] .link-card,
+  html[data-page] .plan,html[data-page] .stat,html[data-page] .adv-card,
+  html[data-page] .menu-card,html[data-page] .dash-stat,html[data-page] .deadline-card,
+  html[data-page] .howfar,html[data-page] ul.check label,html[data-page] .calc,
+  html[data-page] .gc-card{
+    background:linear-gradient(160deg,rgba(13,43,28,.92),rgba(4,18,12,.96));
+    color:var(--ink);border:1px solid var(--line);box-shadow:none;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  html[data-page] .card::before,html[data-page] .adv-card::before,
+  html[data-page] .menu-card::before,html[data-page] .dash-stat::before,
+  html[data-page] .howfar::before,html[data-page] .note-card::before,
+  html[data-page] .floor::before,html[data-page] .link-card::before,
+  html[data-page] .layer::before,html[data-page] .member::before{display:none}
+  html[data-page] .menu-card{border-radius:16px}
+  html[data-page] .page-menu .menu-card:first-child{border-color:rgba(46,230,107,.75);
+    box-shadow:0 0 22px rgba(46,230,107,.16)}
+  html[data-page] .mc-icon{background:#0d5c32!important;color:#d9ffe6;box-shadow:none;animation:none}
+  html[data-page] .mc-title{color:#fff}
+  html[data-page] .mc-text{color:var(--ink2)}
+  html[data-page] .sec-head::before{background:#2ee66b;animation:none;box-shadow:0 0 12px rgba(46,230,107,.5)}
+  html[data-page] h2{color:#fff;text-transform:uppercase;letter-spacing:.01em}
+  html[data-page] .lede{color:var(--ink2)}
+  html[data-page] .sec-no{background:#0d5c32;color:#d9ffe6;box-shadow:none}
+  /* home: deadline + progress + stats strip */
+  html[data-page] .deadline-strip{margin-top:18px;border-radius:18px;
+    background:linear-gradient(150deg,rgba(16,64,40,.95),rgba(4,18,12,.97));
+    border:1px solid rgba(46,230,107,.45);color:var(--ink);box-shadow:none;animation:none;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  html[data-page] .ds-label{color:#2ee66b}
+  html[data-page] .ds-days{color:#fff}
+  html[data-page] .ds-date{color:var(--ink2)}
+  html[data-page] .ds-change{border-color:var(--line);color:#baffd2}
+  html[data-page] .ring-days b{color:#fff}
+  html[data-page] .ring-days small{color:var(--ink2)}
+  html[data-page] .dash-title{color:#fff;text-transform:uppercase;font-size:1.05rem;letter-spacing:.06em}
+  html[data-page] .dash-title::before{background:#2ee66b;animation:none}
+  html[data-page] .dash-head span{color:var(--muted)}
+  html[data-page] .howfar-top output{color:#2ee66b}
+  html[data-page] .howfar-bar,html[data-page] .progress,html[data-page] .big-progress{background:#0b2b1c}
+  html[data-page] .howfar-bar i,html[data-page] .progress i,html[data-page] .big-progress i{
+    background:#2ee66b;box-shadow:0 0 14px rgba(46,230,107,.55);animation:none}
+  html[data-page] .howfar-bar i::after,html[data-page] .progress i::after,
+  html[data-page] .big-progress i::after{display:none}
+  html[data-page] .dash-stats{grid-template-columns:repeat(4,1fr);gap:0;margin-top:14px;
+    border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+  html[data-page] .dash-stat{border:none;border-right:1px solid var(--line2);border-radius:0;
+    background:transparent;padding:14px 8px;text-align:center}
+  html[data-page] .dash-stat:last-child{border-right:none}
+  html[data-page] .dash-stat .stat-icon{display:none}
+  html[data-page] .dash-stat b{margin-top:0;font-size:1.55rem;color:#2ee66b;text-shadow:none}
+  html[data-page] .dash-stat .ds-name{font-size:.86rem;color:#fff}
+  html[data-page] .dash-stat .ds-sub{font-size:.78rem;color:var(--muted);white-space:normal}
+  @media(max-width:560px){html[data-page] .dash-stat .ds-sub{display:none}
+    html[data-page] .dash-stat b{font-size:1.35rem}}
+  html[data-page] .dash-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  html[data-page] .btn,html[data-page] .btn.primary{
+    background:#0a2c1b;color:#baffd2;border:1px solid rgba(46,230,107,.5);
+    box-shadow:none;animation:none;border-radius:999px}
+  /* inputs / tables / notes on Plans + Tools */
+  html[data-page] .search,html[data-page] .field input,html[data-page] .field select,
+  html[data-page] .assign-row select,html[data-page] .meet-grid select,
+  html[data-page] .meet-grid input,html[data-page] .deadline-row input,
+  html[data-page] .search-big,html[data-page] .seg{
+    background:#071a12;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+  html[data-page] .seg button{color:var(--ink2)}
+  html[data-page] .seg button[aria-pressed="true"]{background:#0d5c32;color:#eafff1}
+  html[data-page] th{color:var(--muted);border-bottom-color:var(--line)}
+  html[data-page] td{border-bottom-color:var(--line2)}
+  html[data-page] .total-row td{background:#0b2b1c}
+  html[data-page] .note{background:rgba(46,230,107,.08);border-color:rgba(46,230,107,.4);color:var(--ink2)}
+  html[data-page] .warn,html[data-page] .next-step{background:rgba(245,200,107,.10);
+    border-color:rgba(245,200,107,.45);color:#f7e3b3}
+  html[data-page] .count-box{background:#071a12;border:1px solid var(--line)}
+  html[data-page] .count-box b{color:#2ee66b;animation:none}
+  html[data-page] .count-box span{color:var(--muted)}
+  html[data-page] .deadline-status{color:#baffd2!important}
+  html[data-page] .subnav a{background:#071a12;color:var(--ink);border:1px solid var(--line);
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  html[data-page] .subnav a.active{background:#0d5c32;color:#eafff1;border-color:rgba(46,230,107,.6)}
+  html[data-page] .avatar{background:#0d5c32!important;border-color:rgba(46,230,107,.4)}
+  html[data-page] .leader-tag{background:#2ee66b;color:#03130c}
+  html[data-page] footer{color:var(--muted);border-top:1px solid var(--line2)}
+  /* bottom nav */
+  html[data-page] nav.toc{background:rgba(3,16,11,.96);border-top:1px solid var(--line);
+    backdrop-filter:none;-webkit-backdrop-filter:none;animation:none}
+  html[data-page] .toc a.page-link{color:var(--muted);background:transparent;box-shadow:none}
+  html[data-page] .toc a.page-link:hover{background:transparent;color:#fff}
+  html[data-page] .toc a.page-link.active{background:transparent;color:#2ee66b;box-shadow:none;animation:none}
+  html[data-page] .toc a.page-link.active .nav-icon{background:#0d5c32;color:#d9ffe6;
+    box-shadow:0 0 16px rgba(46,230,107,.35)}
+  /* login gate matches */
+  html[data-auth="locked"] #authOverlay{background:
+      radial-gradient(820px 520px at 88% -8%,rgba(24,220,105,.22),transparent 62%),
+      linear-gradient(rgba(120,255,170,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(120,255,170,.05) 1px,transparent 1px),#020b07;
+    background-size:auto,36px 36px,36px 36px,auto}
+  html[data-auth="locked"] .auth-card{background:rgba(5,22,15,.97);color:#f4fff8;
+    border-color:rgba(46,230,107,.4)}
+  html[data-auth="locked"] .auth-card h2{background:linear-gradient(92deg,#fff 15%,#2ee66b 85%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  html[data-auth="locked"] .auth-sub{color:#c7d8cd}
+  html[data-auth="locked"] .auth-field input{background:rgba(2,11,7,.75);color:#fff;
+    border-color:rgba(120,255,170,.35)}
+  html[data-auth="locked"] .auth-field input::placeholder{color:#7d9a89}
+  html[data-auth="locked"] .auth-msg{background:rgba(46,230,107,.10);color:#eafff1;
+    border-color:rgba(46,230,107,.35)}
+  html[data-auth="locked"] .auth-forgot-note{color:#93aa9b}
+  html[data-page] .auth-submit{background:#2ee66b;color:#03130c;animation:none;
+    box-shadow:0 0 22px rgba(46,230,107,.35)}
+  /* COMPACT CHAT stays compact — only colours change */
+  html[data-page="chat"] .solaris-status{padding:5px 2px 7px}
+  html[data-page="chat"] .topbar{padding:8px 0 2px}
+  html[data-page="chat"] .solaris-kicker{display:none}
+  html[data-page="chat"] .solaris-sub{display:none}
+  html[data-page="chat"] .solaris-cta{display:none}
+  html[data-page="chat"] .chat-title{font-size:1.3rem;text-transform:none}
+  html[data-page="chat"] .search-bar{margin-top:8px;min-height:40px}
+  html[data-page="chat"] .gc-bubble{background:#0b2b1c;border:1px solid var(--line2);color:var(--ink)}
+  html[data-page="chat"] .gc-msg.mine .gc-bubble{background:#0d5c32;color:#eafff1;border-color:transparent}
+  html[data-page="chat"] .gc-av{background:#0d5c32;color:#d9ffe6}
+  html[data-page="chat"] .gc-composer{background:#05170f;border:1px solid var(--line)}
+  html[data-page="chat"] .gc-form textarea{background:#020b07;color:#fff;border:1px solid var(--line)}
+  html[data-page="chat"] .gc-send{background:#2ee66b;color:#03130c;animation:none;box-shadow:none}
+  html[data-page="chat"] .gc-chip{background:#0b2b1c;color:var(--ink);border:1px solid var(--line2)}
+  @media print{
+    html[data-page] body{background:#fff!important;color:#111!important}
+    .solaris-status,.solaris-cta{display:none!important}
+  }
 </style>
 <script>
 /* Pick the starting page before first paint: #home / #plans / #tools,
@@ -2290,14 +2503,16 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
 
 <header class="hero">
   <div class="hero-in">
+    <div class="solaris-status" aria-label="Hub status"><span class="live"><span class="dot" aria-hidden="true"></span>Live · Group 1 hub</span><span class="right">Members only · Deadline 2 Jan 2027</span></div>
     <div class="topbar">
-      <span class="topbar-name">Architectural drafting</span>
+      <span class="topbar-name">Nexus Void Lab</span>
       <span class="top-actions">
         <button type="button" class="top-btn auth-btn" id="authBtn" aria-haspopup="dialog" aria-controls="authOverlay"><span class="auth-btn-name" id="authBtnText">Log in</span></button>
         <button type="button" class="top-btn" id="langToggle" aria-pressed="false" title="Amharic / English">አማርኛ</button>
         <button type="button" class="toc-theme" id="themeToggle" aria-pressed="false" aria-label="Switch dark or light mode" title="Dark / light mode">☾ Dark</button>
       </span>
     </div>
+    <p class="solaris-kicker">[ <b>Architectural drafting</b> · 4 floors · scale 1:50 ]</p>
     <div class="title-row">
       <h1><span class="cyber-title-text">Group 1</span><span class="cyber-cursor" aria-hidden="true">_</span></h1>
       <p class="page-title plans-title"><span class="cyber-title-text plans-title-text">Plans</span></p>
@@ -2305,13 +2520,15 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
       <p class="page-title chat-title"><span class="cyber-title-text chat-title-text">Group Chat</span></p>
       <button type="button" class="ask-ai-btn" id="askAiTop" aria-haspopup="dialog" aria-controls="chatPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Ask AI</button>
     </div>
+    <p class="solaris-sub"><span class="sub-home">Our 4-floor building assignment in one place — plans, layers, tasks and group chat.</span><span class="sub-plans">Your floor plans first, then building size and the exact 25 layers.</span><span class="sub-tools">Summary, print check, calculators, decisions and links.</span><span class="sub-chat">Group chat for logged-in members.</span></p>
+    <div class="solaris-cta"><a class="cta-main" href="#plans">Open Plans →</a><a class="cta-ghost" href="#chat">Open Chat</a></div>
     <button type="button" class="search-bar" id="searchOpen" aria-haspopup="dialog" aria-controls="searchSheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-am="ሁሉንም ፈልግ… አባል፣ ንብርብር፣ ሥራ፣ ክፍል">Search everything… member, layer, task, room</span></button>
     <div class="hero-home">
       <a class="deadline-strip" href="#deadline" aria-label="Deadline — tap for countdown and progress">
         <span class="deadline-ring-wrap" aria-hidden="true">
           <svg viewBox="0 0 88 88">
             <defs><linearGradient id="deadlineRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#a78bfa"/>
+              <stop offset="0%" stop-color="#2ee66b"/><stop offset="100%" stop-color="#17b653"/>
             </linearGradient></defs>
             <circle cx="44" cy="44" r="34" fill="none" stroke="var(--sky)" stroke-width="7"/>
             <circle class="ring-arc" id="heroRingArc" cx="44" cy="44" r="34" fill="none"
@@ -2340,10 +2557,10 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
         <span class="howfar-sub" id="heroOverallSub">Floors 0% drawn · Tasks 0 of 8 done</span>
       </a>
       <div class="dash-stats" aria-label="Project at a glance">
-        <a class="dash-stat" href="#members"><span class="stat-icon" style="background:linear-gradient(135deg,#0e7490,#22d3ee)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b>7</b><span class="ds-name">Members</span><span class="ds-sub">Edl · leader</span></a>
-        <a class="dash-stat" href="#floors"><span class="stat-icon" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg></span><b>4</b><span class="ds-name">Floor plans</span><span class="ds-sub" id="heroFloorsSub">0% drawn · scale 1:50</span></a>
-        <a class="dash-stat" href="#layers"><span class="stat-icon" style="background:linear-gradient(135deg,#0f766e,#34d399)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><b>25</b><span class="ds-name">CAD layers</span><span class="ds-sub">Exact group standard</span></a>
-        <a class="dash-stat" href="#tasks"><span class="stat-icon" style="background:linear-gradient(135deg,#b45309,#f59e0b)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg></span><b id="heroTasks">0/8</b><span class="ds-name">Tasks done</span><span class="ds-sub" id="heroTasksSub">8 still open</span></a>
+        <a class="dash-stat" href="#members"><span class="stat-icon" style="background:linear-gradient(135deg,#0d5c32,#2ee66b)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><b>7</b><span class="ds-name">Members</span><span class="ds-sub">Edl · leader</span></a>
+        <a class="dash-stat" href="#floors"><span class="stat-icon" style="background:linear-gradient(135deg,#0a4a2a,#25c95e)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg></span><b>4</b><span class="ds-name">Floor plans</span><span class="ds-sub" id="heroFloorsSub">0% drawn · scale 1:50</span></a>
+        <a class="dash-stat" href="#layers"><span class="stat-icon" style="background:linear-gradient(135deg,#0d5c32,#2ee66b)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span><b>25</b><span class="ds-name">CAD layers</span><span class="ds-sub">Exact group standard</span></a>
+        <a class="dash-stat" href="#tasks"><span class="stat-icon" style="background:linear-gradient(135deg,#0a4a2a,#25c95e)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg></span><b id="heroTasks">0/8</b><span class="ds-name">Tasks done</span><span class="ds-sub" id="heroTasksSub">8 still open</span></a>
       </div>
       <div class="dash-actions">
         <a class="btn primary" href="#floors">See the floor plans</a>
