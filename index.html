@@ -2870,13 +2870,18 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
   <!-- Layers -->
   <section id="layers">
     <div class="sec-head"><span class="sec-no">03</span><h2>Layers — all 25</h2></div>
-    <p class="lede">The same layers for everyone, so the drawings match when the group puts them together. This is now the <b>exact list of 25 layers from the group’s <span class="mono">GROUND_FLOOR_PLAN.dwg</span></b> (received 27 Dec 2026), with the colour and lineweight set in that file — guessed names have been replaced. <b>Shared</b> = every member uses it. <b>Personal</b> = only one member’s drawing needs it. Colour “Default” = no special colour set in the file. <b>Lineweight quantity is the big green number on every card</b> (in mm; “Default” = no quantity set in the file).</p>
+    <p class="lede">The same layers for everyone, so the drawings match when the group puts them together. This is now the <b>exact list of 25 layers from the group’s <span class="mono">GROUND_FLOOR_PLAN.dwg</span></b> (received 27 Dec 2026), with the colour and lineweight set in that file — guessed names have been replaced. <b>Shared</b> = every member uses it. <b>Personal</b> = only one member’s drawing needs it. <b>Drawing order is step by step: 1 GRID, 2 COLUMN, 3 WALL … 24 DIMENSION. Layer 0 is not a step — do not draw on 0.</b> Colour “Default” = no special colour set in the file. <b>Lineweight quantity is the big green number on every card</b> (in mm; “Default” = no quantity set in the file).</p>
     <div class="controls">
       <input class="search" id="layerSearch" type="search" placeholder="Search layers — try “column”, “0.53”, “door”…" aria-label="Search layers">
       <button class="btn" type="button" id="layerClear">Clear search</button>
       <button class="btn primary" type="button" id="copyLayers">Copy 25 layer names</button>
       <button class="btn" type="button" id="copyLayerSpecs">Copy layers + lineweights</button>
+      <button class="btn" type="button" id="copyDrawingOrder">Copy drawing order</button>
       <span class="copy-msg" id="copyLayersMsg" role="status"></span>
+      <div class="seg order-seg" role="group" aria-label="Layer order">
+        <button type="button" data-order="drawing" aria-pressed="true">Drawing order</button>
+        <button type="button" data-order="dwg" aria-pressed="false">DWG order</button>
+      </div>
       <div class="seg" role="group" aria-label="Filter layers">
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="shared" aria-pressed="false">Shared</button>
@@ -3399,22 +3404,32 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     {name:"DOOR GLASS",color:"4 (cyan)",sw:"#19c8c8",type:"Continuous",weight:"0.25",tag:"shared",use:"Glass doors — one of the four door materials."},
     {name:"HATCH WALL",color:"254",sw:"#e6e6e6",type:"Continuous",weight:"0.13",tag:"shared",use:"Walls are hatched too. This is the current layer set in the DWG file."}
   ];
-  var filter="all";
+  var DRAW_ORDER=["GRID","COLUMN","WALL","WALL WOOD","WALL STEEL","WALL ACOUSTIC","WALL PARAPET","STAIR","WINDOW","DOOR WOOD","DOOR ALUMINIUM","DOOR STEEL","DOOR GLASS","GLASS FROSTED","GLASS SCREEN","HIDDEN","HATCH WALL","HATCH FLOOR","HATCH VERRENDAH","HATCH TOILET","HATCH GRASS","FURNITURE","TEXT","DIMENSION"];
+  var STEP_OF={};DRAW_ORDER.forEach(function(n,i){STEP_OF[n]=i+1;});
+  var filter="all",orderMode="drawing";
   function renderLayers(){
     var q=$("layerSearch").value.trim().toLowerCase();
-    var shown=layers.filter(function(l){
+    var base=orderMode==="drawing"?layers.slice().sort(function(a,b){
+      return (STEP_OF[a.name]||99)-(STEP_OF[b.name]||99);}):layers;
+    var shown=base.filter(function(l){
       if(filter!=="all"&&l.tag!==filter)return false;
-      if(q&&(l.name+" "+l.use+" "+l.color+" "+l.type+" "+l.weight+" lineweight").toLowerCase().indexOf(q)===-1)return false;
+      var step=STEP_OF[l.name]?"step "+STEP_OF[l.name]:"do not draw";
+      if(q&&(l.name+" "+l.use+" "+l.color+" "+l.type+" "+l.weight+" lineweight "+step).toLowerCase().indexOf(q)===-1)return false;
       return true;
     });
-    $("layerCount").textContent="Showing "+shown.length+" of "+layers.length+" layers — the exact 25 from GROUND_FLOOR_PLAN.dwg.";
+    $("layerCount").textContent="Showing "+shown.length+" of "+layers.length+" layers — "+
+      (orderMode==="drawing"?"drawing order, steps 1–24 + layer 0 (do not draw on 0).":"DWG order, the exact 25 from GROUND_FLOOR_PLAN.dwg.");
     if(!shown.length){$("layerList").innerHTML='<div class="empty">No layer matches. Try another word.</div>';return;}
     $("layerList").innerHTML=shown.map(function(l){
       var tagLabel=l.tag==="shared"?"Shared":(l.maybe?"Maybe personal":"Personal");
-      return '<article class="layer"><div class="layer-top">'+
+      var isZero=l.name==="0",step=STEP_OF[l.name];
+      var badge=orderMode==="drawing"?(isZero
+        ?'<span class="step-badge" aria-hidden="true">✕</span><span class="step-word">Do not draw on 0</span>'
+        :'<span class="step-badge" aria-label="Step '+step+'">'+step+'</span><span class="step-word">Step '+step+'</span>'):"";
+      return '<article class="layer'+(isZero&&orderMode==="drawing"?" layer-zero":"")+'"><div class="layer-top">'+badge+
         '<span class="swatch" style="background:'+l.sw+'" aria-hidden="true"></span>'+
         '<span class="layer-name">'+l.name+'</span>'+
-        '<span class="tag '+l.tag+'">'+tagLabel+'</span></div>'+
+        (isZero&&orderMode==="drawing"?'<span class="tag zero-tag">Do not draw</span>':'<span class="tag '+l.tag+'">'+tagLabel+'</span>')+'</div>'+
         '<div class="layer-specs">'+
         '<span class="lspec"><small>Colour</small><b>'+(l.color==="default"?"Default":l.color)+'</b></span>'+
         '<span class="lspec"><small>Linetype</small><b>'+l.type+'</b></span>'+
@@ -3423,14 +3438,39 @@ if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)
     }).join("");
   }
   $("layerSearch").addEventListener("input",renderLayers);
-  Array.prototype.forEach.call(document.querySelectorAll(".seg button"),function(btn){
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button[data-filter]"),function(btn){
     btn.addEventListener("click",function(){
       filter=btn.getAttribute("data-filter");
-      Array.prototype.forEach.call(document.querySelectorAll(".seg button"),function(b){
+      Array.prototype.forEach.call(document.querySelectorAll(".seg button[data-filter]"),function(b){
         b.setAttribute("aria-pressed",b===btn?"true":"false");
       });
       renderLayers();
     });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".order-seg button[data-order]"),function(btn){
+    btn.addEventListener("click",function(){
+      orderMode=btn.getAttribute("data-order");
+      Array.prototype.forEach.call(document.querySelectorAll(".order-seg button[data-order]"),function(b){
+        b.setAttribute("aria-pressed",b===btn?"true":"false");
+      });
+      renderLayers();
+    });
+  });
+  var orderBtn=$("copyDrawingOrder");
+  if(orderBtn)orderBtn.addEventListener("click",function(){
+    var byName={};layers.forEach(function(l){byName[l.name]=l;});
+    var text="GROUP 1 — LAYERS IN DRAWING ORDER (step by step)\n"+
+      DRAW_ORDER.map(function(n,i){var l=byName[n];
+        return (i+1)+". "+n+" — Lineweight "+(l.weight==="default"?"Default":l.weight+" mm")+
+          " · Colour "+(l.color==="default"?"Default":l.color)+" · Linetype "+l.type;}).join("\n")+
+      "\nLayer 0 — do not draw on 0";
+    function done(){var m=$("copyLayersMsg");if(m)m.textContent="Copied drawing order 1–24 ✓";}
+    function fb(){var ta=document.createElement("textarea");ta.value=text;
+      ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+      ta.select();try{document.execCommand("copy");done();}catch(e){}
+      document.body.removeChild(ta);}
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(done,fb);else fb();
   });
   renderLayers();
   var specBtn=$("copyLayerSpecs");
@@ -3674,6 +3714,7 @@ var Group1AgentCore=(function(){
     {k:["who are you","your name","kebe","are you ai","real ai","chatgpt"],a:"I am **Kebe**, Group 1's AI support in this hub — your AI support. I answer from Group 1's own assignment information and tools, and with the shared Group brain for normal questions. For new decisions, the group and **Edl, the leader**, decide together."},
     {k:["help","what can you do","menu","options"],a:"I am **Kebe**. I can help with:\n• **Layers** — “which layer for doors?”\n• **Floors & rooms** — “third floor rooms”\n• **Stair** — “UP or DN?”\n• **Sizes** — axis, column, wall, scale\n• **Tasks & decisions** — what to do next\n• **AutoCAD tips** and quick calculations — “2302 cm at 1:50”\n\nPages: **Home** (deadline, members, tasks) · **Plans** (axis, floors) · **Layers** (all 25 + lineweights) · **Chat** (message + reply) · **Kebe** (AI support) · **Tools** (calculators, print, links) — tap the buttons at the bottom."}
   ];
+  var DRAW_ORDER=[["GRID","0.13"],["COLUMN","0.53"],["WALL","0.40"],["WALL WOOD","0.30"],["WALL STEEL","0.30"],["WALL ACOUSTIC","0.40"],["WALL PARAPET","0.40"],["STAIR","0.25"],["WINDOW","0.25"],["DOOR WOOD","0.25"],["DOOR ALUMINIUM","0.25"],["DOOR STEEL","0.25"],["DOOR GLASS","0.25"],["GLASS FROSTED","0.25"],["GLASS SCREEN","0.25"],["HIDDEN","0.13"],["HATCH WALL","0.13"],["HATCH FLOOR","0.13"],["HATCH VERRENDAH","0.13"],["HATCH TOILET","0.13"],["HATCH GRASS","0.13"],["FURNITURE","0.18"],["TEXT","0.18"],["DIMENSION","0.18"]];
   var LAYER_NAMES=["0","WALL","DIMENSION","WINDOW","DOOR ALUMINIUM","COLUMN","HATCH FLOOR","HATCH VERRENDAH","HATCH TOILET","TEXT","FURNITURE","GRID","HIDDEN","STAIR","WALL WOOD","WALL STEEL","GLASS FROSTED","WALL ACOUSTIC","GLASS SCREEN","DOOR STEEL","WALL PARAPET","HATCH GRASS","DOOR WOOD","DOOR GLASS","HATCH WALL"];
   var FLOORS={ground:{who:"Edl",rooms:"A–B: Toilet + Store (4–5), Secretary (3–4), Conference (1–3). E–F: Staff Office (4–5), Dean Office (2–4), Studio (1–2). Middle: courtyard/garden, entrance at axis 1. Stair UP, door/room at stair on this floor only."},
     first:{who:"Last void | K",rooms:"A–B: Toilet + Store (4–5), Secretary (3–4), Industry Extension Dean (1–3). E–F: Toilet + Store (4–5), Classroom 1 (3–4), Classroom 2 (1–3). Middle: open to below. Stair UP, no door/room at stair."},
@@ -3766,6 +3807,10 @@ var Group1AgentCore=(function(){
         return result("Stair helper","Stair basics: riser about 15–18 cm, tread about 25–30 cm.\nOur plan: **UP all floors**, landing **582 cm**, tread assumed **30 cm**.\nFloor height is not confirmed yet. Example: stair riser for 340 cm");
       }
       /* layers */
+      if(/drawing order|step by step|layer order|order of layers|layers in order|which layer first|first layer/.test(q))
+        return result("Layers","**Layers in drawing order — step by step:**\n"+
+          DRAW_ORDER.map(function(x,i){return (i+1)+". **"+x[0]+"** — lineweight "+x[1]+" mm";}).join("\n")+
+          "\n\n**Layer 0 — do not draw on 0.**\nSee them numbered on [Layers](#layers). Tap Copy under this answer to copy the list.");
       if(/copy.*layer|all layer names|layer names/.test(q))
         return result("Layers","**25 layer names** — tap Copy under this answer:\n"+LAYER_NAMES.join("\n"));
       if(/(^|\s)0\s+layer|layer\s+0(\s|$)/.test(q))
@@ -6402,6 +6447,11 @@ html[data-page="ai"] #super-tools{display:none}
 .pv-dot.cal{background:#f5c86b}.pv-dot.meas{background:#2ee66b}
 @media(max-width:560px){.super-fbar{grid-template-columns:minmax(76px,1fr) 1.4fr 40px}
   .pv-stage{height:calc(100dvh - 230px)}}
+.order-seg button{flex:1}
+.step-badge{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;padding:0 8px;border-radius:12px;background:#0d5c32;border:1.5px solid #2ee66b;color:#eafff1;font-size:1.35rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.step-word{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#2ee66b}
+.layer-zero{border-color:rgba(245,200,107,.8)!important}
+.zero-tag{background:rgba(245,200,107,.18)!important;color:#f5c86b!important;border:1px solid rgba(245,200,107,.7)}
 .layer-specs{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;margin-top:12px}
 .lspec{display:block;background:rgba(4,18,12,.65);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
 .lspec small{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
