@@ -4826,8 +4826,8 @@ three/build/three.module.js:
   var FLOORS = [
     { name: "Ground floor", by: "Edl", mid: "garden",
       rooms: ["Toilet + Store", "Secretary", "Staff Office", "Studio", "Conference Room", "Dean Office"],
-      spots: [[3, 16.2], [3, 12.57], [20.02, 17.6], [20.02, 2.5], [3, 5.03], [20.02, 10.06]],
-      note: "Garden courtyard with three green areas and six block rails. Toilet and store at the back-left. Stair up from the back verandah, with the STAIRS door beside it." },
+      spots: [[20.02, 16.2], [3, 12.57], [3, 17.6], [20.02, 2.5], [3, 5.03], [20.02, 10.06]],
+      note: "Garden courtyard with three green areas and six block rails. Toilet and store at the back-right, staff office at the back-left. Stair up from the back verandah, with the STAIRS door beside it." },
     { name: "First floor", by: "Last void | K", mid: "open",
       rooms: ["Toilet + Store", "Secretary", "Industry Extension Dean", "Classroom 1", "Store Room", "Classroom 2"],
       spots: [[3, 16.2], [3, 12.57], [3, 5.03], [20.02, 12.57], [20.02, 16.2], [20.02, 5.03]],
@@ -5117,7 +5117,7 @@ three/build/three.module.js:
       // First-floor Store Room (right): plan shows the cubicles open
       // to the store room — no partition, no shelves, no extra door.
     } else {
-    rect(parent, x1 + 0.08, x1 + 4.7, 17.6, 17.72, 0, 2.7, M.partition);
+    rect(parent, x1 + 0.08, Math.min(x1 + 4.7, W - 0.08), 17.6, 17.72, 0, 2.7, M.partition);
     }
     var tl = makeLabel("TOILET", 0.5, { bg: "rgba(6,46,32,0.85)", border: "#7dd3fc", depthTest: true });
     tl.position.set(X(x1 + 2.2), 2.5, Z(19.35));
@@ -5287,9 +5287,6 @@ three/build/three.module.js:
     if (fi === 0) rect(g, L1, R2, S0, STAIR_END - 0.1, 0.001, 0.03, M.verandah);
     if (fi === 3) {   // top floor: guard beside the arriving flight
       rect(g, L2, R2, S0 - 0.09, S0 + 0.09, 0, 1.05, SM.grey);
-      rect(g, 8.39, L1, S0, STAIR_END, 0, 1.1, parapetMat);
-      rect(g, R2, R2 + 0.19, S0, STAIR_END, 0, 1.1, parapetMat);
-      rect(g, 8.39, R2 + 0.19, STAIR_END, STAIR_END + 0.2, 0, 1.1, parapetMat);
       return g;
     }
     for (i = 0; i < N; i++) {
@@ -5315,6 +5312,7 @@ three/build/three.module.js:
     }
     rail1(R1, R1 + 0.16, SM.grey); rail1(R2 - 0.16, R2, SM.grey);
     rail2(L2 - 0.16, L2, SM.cream); rail2(L1, L1 + 0.16, SM.cream);
+    if (fi === 0) {
     // ribbed white sheet enclosure under flight 2, with its glazed door
     [L1, L2 - 0.06].forEach(function (x) {
       prism(g, x, x + 0.06, [[S0, 0], [S1, 0], [S1, H2 - 0.22], [S0, FH - 0.3]], SM.cream);
@@ -5331,12 +5329,63 @@ three/build/three.module.js:
       rect(g, x, x + 0.035, S0 - 0.015, S0, over ? 2.15 : 0, FH - 0.3 - (over ? 2.15 : 0), SM.rib);
     }
     door(g, 9.45, S0, [1, 0], [0, -1], 1.1, { material: SM.cream, inset: SM.pane });
+    }
     // half landing with grey block rail, open above
     rect(g, L1, R2, S1, STAIR_END, H2 - 0.22, 0.22, SM.terrazzo);
     [[8.51, 8.69, S1, STAIR_END], [14.33, 14.51, S1, STAIR_END], [L1, R2, STAIR_END - 0.18, STAIR_END]].forEach(function (r) {
       rect(g, r[0], r[1], r[2], r[3], H2, 1.05, SM.grey);
     });
     return g;
+  }
+
+  /* ---------- Side elevations, from the outside photo ---------- */
+  var EX = { mint: mat(0x9fdcbb, 0.95), frame: mat(0xe4dcc4, 0.7), blind: mat(0xaeb6b4, 0.55, 0.1),
+             panel: mat(0xe8e7df, 0.8), soffit: mat(0xf0efe4, 0.9) };
+  var OUT = 1.0;   // how far the Third floor projects (estimated from the photo)
+  function sideFacade(g, x, side, fi) {
+    var top = fi === 3, face = top ? x + side * OUT : x;
+    function skin(a1, a2, y0, h, material, off, t) {   // off = distance outward from the face
+      return rect(g, face + side * off - t / 2, face + side * off + t / 2, a1, a2, y0, h, material);
+    }
+    function grid(a1, a2, y0, y1, n) {                 // cream frames: n uprights
+      for (var i = 0; i <= n; i++) { var a = a1 + (a2 - a1 - 0.06) * i / n; skin(a, a + 0.06, y0, y1 - y0, EX.frame, 0.03, 0.12); }
+      skin(a1, a2, y0, 0.06, EX.frame, 0.03, 0.12); skin(a1, a2, y1 - 0.06, 0.06, EX.frame, 0.03, 0.12);
+    }
+    if (top) {
+      var xa = Math.min(x, face), xb = Math.max(x, face);
+      rect(g, xa, xb, -0.15, D + 0.15, -0.22, 0.22, EX.soffit);
+      rect(g, xa, xb, 0, D, 0.001, 0.03, M.library);
+      [0, D].forEach(function (a) { rect(g, xa, xb, a - 0.1, a + 0.1, 0, FH, EX.mint); });
+      skin(0, D, -0.45, 0.45, EX.mint, 0, 0.24);       // deep fascia under the projecting floor
+    }
+    for (var b = 0; b < 4; b++) {
+      var a1 = AZ[b] + 0.2, a2 = AZ[b + 1] - 0.2;
+      if (top) {                                       // one strip window per bay, set in a solid band
+        skin(AZ[b], AZ[b + 1], 0, 1.3, EX.mint, 0, 0.2);
+        skin(AZ[b], AZ[b + 1], 2.45, FH - 2.45, EX.mint, 0, 0.2);
+        skin(AZ[b], a1 + 0.15, 1.3, 1.15, EX.mint, 0, 0.2);
+        skin(a2 - 0.15, AZ[b + 1], 1.3, 1.15, EX.mint, 0, 0.2);
+        skin(a1 + 0.15, a2 - 0.15, 1.3, 1.15, EX.blind, -0.04, 0.05);
+        grid(a1 + 0.15, a2 - 0.15, 1.3, 2.45, 6);
+        skin(a1 + 0.15, a2 - 0.15, 1.7, 0.05, EX.frame, 0.03, 0.12);
+        rect(g, Math.min(x, face), Math.max(x, face), AZ[b] - 0.14, AZ[b] + 0.14, -0.5, 0.3, EX.mint);
+      } else {
+        skin(AZ[b], AZ[b + 1], -0.22, 1.12, EX.mint, 0.06, 0.24);   // spandrel band
+        skin(AZ[b], AZ[b + 1], 2.88, FH - 2.88 - 0.22, EX.mint, 0, 0.2);
+        skin(a1, a2, 0.9, 0.45, EX.panel, -0.03, 0.06);             // white bottom panels
+        skin(a1, a2, 1.35, 1.53, EX.blind, -0.04, 0.05);            // glass with blinds
+        for (var y = 1.45; y < 2.85; y += 0.11) skin(a1, a2, y, 0.012, EX.frame, -0.01, 0.01);
+        grid(a1, a2, 0.9, 2.88, 6);
+        skin(a1, a2, 1.33, 0.06, EX.frame, 0.03, 0.12);
+        skin(a1, a2, 2.35, 0.06, EX.frame, 0.03, 0.12);
+      }
+    }
+    if (top) rect(g, Math.min(x, face), Math.max(x, face), D - 0.14, D + 0.14, -0.5, 0.3, EX.mint);
+    else AZ.forEach(function (a) {                      // projecting columns
+      rect(g, x + side * 0.05, x + side * 0.42, a - 0.18, a + 0.18, -0.22, FH, EX.mint);
+    });
+    var pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, FH, 10), EX.mint);
+    if (!top) { pipe.position.set(X(x + side * 0.5), FH / 2, Z(0.3)); g.add(pipe); }
   }
 
   /* ---------- One floor ---------- */
@@ -5404,19 +5453,19 @@ three/build/three.module.js:
     });
 
     /* exterior walls (20 cm) with windows */
-    wall(g, 0, 0, 0, D, 0, { win: 10, sill: 0.22, head: 2.88 });  // side A: all windows
-    wall(g, W, 0, W, D, 0, { win: 10, sill: 0.22, head: 2.88 });  // side F: all windows
+    sideFacade(g, 0, -1, fi);     // side A, from the street photo
+    sideFacade(g, W, 1, fi);      // side F
     // Marked 1 (front elevation): the front wing walls A-B and E-F have
     // NO windows on Ground / First / Second — windows only on Third.
     // (The left/right SIDE walls above stay all windows on every floor.)
-    wall(g, 0, 0, B, 0, 0, {});                                   // front wings: solid, as on all plans
-    wall(g, E, 0, W, 0, 0, {});
-    if (fi === 3) wall(g, C, 0, Dd, 0, 0, { win: 4 });              // Third plan: glazed library front
+    wall(g, 0, 0, B, 0, 0, { material: EX.mint });                                   // front wings: solid, as on all plans
+    wall(g, E, 0, W, 0, 0, { material: EX.mint });
+    if (fi === 3) wall(g, C, 0, Dd, 0, 0, { win: 4, material: EX.mint });              // Third plan: glazed library front
     // Rear (axis 5) wing walls A-B and E-F: solid wall only,
     // NO windows on any floor (Abdu, rear view). Side walls stay
     // all windows; front wing windows Third floor only (above).
-    wall(g, 0, D, B, D, 0, {});                                   // back left wing: solid
-    wall(g, E, D, W, D, 0, {});                                   // back right wing: solid
+    wall(g, 0, D, B, D, 0, { material: EX.mint });                                   // back left wing: solid
+    wall(g, E, D, W, D, 0, { material: EX.mint });                                   // back right wing: solid
     // Marked 2 (plan, red marks at both ends of both strips): the B-C and
     // D-E 200 cm verandah corridors run axis 1 to axis 5 and are OPEN at
     // both ends on Ground / First / Second — no wall, no windows, only the
@@ -5426,7 +5475,7 @@ three/build/three.module.js:
     // open — the library floor is enclosed with wall + window at both ends.
     [[B, C], [Dd, E]].forEach(function (strip) {
       [0, D].forEach(function (aEnd) {
-        if (fi === 3) { wall(g, strip[0], aEnd, strip[1], aEnd, 0, aEnd === 0 ? { win: 1 } : {}); return; }
+        if (fi === 3) { wall(g, strip[0], aEnd, strip[1], aEnd, 0, aEnd === 0 ? { win: 1, material: EX.mint } : { material: EX.mint }); return; }
         var out = aEnd === 0 ? -0.8 : D + 0.8, x1 = strip[0] + 0.4, x2 = strip[1] - 0.4;
         var aLo = Math.min(aEnd, out), aHi = Math.max(aEnd, out);
         [[strip[0] + 0.2, x1], [x2, strip[1] - 0.2]].forEach(function (gap) {
@@ -5565,7 +5614,7 @@ three/build/three.module.js:
 
     /* toilets + remaining doors */
     if (fi === 0) {
-      toiletStoreBay(g, fi, 0);
+      toiletStoreBay(g, fi, E + 1.45, false, E + 0.6);
     } else if (fi === 1) {
       toiletStoreBay(g, fi, 0);
       toiletStoreBay(g, fi, E + 1.45, true, E + 0.6);
@@ -5663,6 +5712,16 @@ three/build/three.module.js:
     var sc = fi === 0 ? [251, 1398, 54.56] : [241.5, 1342, 52.58];
     function PX(x) { return (x - sc[0]) / sc[2]; }
     function PA(y) { return (sc[1] - y) / sc[2]; }
+    if (fi === 0) {   // back bay furniture changes sides with the rooms
+      var shift = AX[4] * sc[2];
+      var swap = function (r) {
+        var back = r[r.length - 1] < 600;
+        if (!back) return r;
+        var d = r[0] < 700 ? shift : -shift;
+        return r.length === 2 ? [r[0] + d, r[1]] : [r[0] + d, r[1], r[2] + d, r[3]];
+      };
+      FUR.t = FUR.t.map(swap); FUR.s = FUR.s.map(swap); FUR.c = FUR.c.map(swap);
+    }
     FUR.t.forEach(function (r) { table(g, PX((r[0] + r[2]) / 2), PA((r[1] + r[3]) / 2), 0, (r[2] - r[0]) / sc[2], (r[3] - r[1]) / sc[2]); });
     FUR.s.forEach(function (r) { rect(g, PX(r[0]), PX(r[2]), PA(r[3]), PA(r[1]), 0, 0.9, M.desk); });
     FUR.c.forEach(function (c) {
@@ -5734,15 +5793,15 @@ three/build/three.module.js:
       var shape = new THREE.Shape();
       shape.moveTo(X(x1), eaveY); shape.lineTo(X(x2), eaveY); shape.lineTo(X(midX), eaveY + rise);
       shape.closePath();
-      var tri = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.16, bevelEnabled: false }), M.wall);
+      var tri = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.16, bevelEnabled: false }), EX.mint);
       tri.position.z = Z(a) - 0.08;
       tri.castShadow = true; tri.receiveShadow = true;
       roof.add(tri);
     });
     rect(roof, x1, x2, -0.3, D + 0.3, 0, 0.2, M.slab); // ceiling slab under pitched roof
   }
-  pitchedRoof(-0.4, AX[2] + 0.3);
-  pitchedRoof(AX[3] - 0.3, W + 0.4);
+  pitchedRoof(-OUT - 0.4, AX[2] + 0.3);
+  pitchedRoof(AX[3] - 0.3, W + OUT + 0.4);
   roof.position.y = 4 * FH;
   scene.add(roof);
 
