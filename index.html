@@ -37,7 +37,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}.bottomn
 </style></head><body>
 <aside class="sidebar"><div class="brand"><span class="brand-mark">✦</span><span>CLASS HUB</span></div>
 <div class="nav-label">SHOWCASE</div><nav class="nav">
-<a href="#dashboard">⌂&nbsp; Dashboard</a><a href="#projects">▤&nbsp; Projects</a><a href="#model">🏢&nbsp; Building 3D</a><a href="#plans">📐&nbsp; Floor Plans</a><a href="#building">▣&nbsp; Building Info</a><a href="#house">🏠&nbsp; House Design</a>
+<a href="#dashboard">⌂&nbsp; Dashboard</a><a href="#projects">▤&nbsp; Projects</a><a href="#model">🏢&nbsp; Building 3D</a><a href="#plans">📐&nbsp; Floor Plans</a><a href="#building">▣&nbsp; Building Info</a><a href="#house">🏠&nbsp; House Design</a><a href="#resources">📚&nbsp; Resources</a><a href="#announcements">📣&nbsp; Announcements</a>
 </nav><div class="side-bottom">A shared space to learn,<br>create and move forward.<br><br>Addis Ababa Tegbareid<br>Polytechnic College</div></aside>
 
 <main class="main"><header class="topbar"><div class="crumb">✦ CLASS HUB</div><div class="schooltop">Addis Ababa Tegbareid Polytechnic College<br>Public class showcase</div></header>
@@ -62,7 +62,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}.bottomn
 <article class="tile" data-cat="info" data-text="building information footprint grid columns verandah stair offices"><span class="tag">Information</span><h3>Building Information</h3><p>Footprint, grid, columns, verandahs, stair and room guide.</p><a href="#building">Open →</a></article>
 <article class="tile" data-cat="3d" data-text="house 3d model garage terrace balcony"><span class="tag">3D model</span><h3>House 3D Model</h3><p>Explore the two-floor house, porch, terrace, garage and balconies.</p><a href="#house">Open →</a></article>
 <article class="tile" data-cat="plans" data-text="house plans elevations front rear ground first bedroom library prayer"><span class="tag">Plans</span><h3>House Plans &amp; Elevations</h3><p>Ground and first floor plans with front and rear elevations.</p><a href="#house">Open →</a></article>
-</div><div class="empty" id="empty">No project matches your search.</div></section>
+<article class="tile" data-cat="info" data-text="resources shared class materials links"><span class="tag">Resources</span><h3>Class Resources</h3><p>Shared class materials and quick links in one place.</p><a href="#resources">Open →</a></article><article class="tile" data-cat="info" data-text="announcements noticeboard class news"><span class="tag">Noticeboard</span><h3>Announcements</h3><p>Class news and notices for everyone.</p><a href="#announcements">Open →</a></article></div><div class="empty" id="empty">No project matches your search.</div></section>
 
 <section class="panel" id="model"><h2>Interactive 3D Model</h2><p class="muted">Drag to rotate, pinch or scroll to zoom. Switch floors and views inside the model.</p>
 <iframe class="model" src="3d.html" title="Dean's Office Building 3D model" loading="lazy"></iframe>
@@ -102,10 +102,25 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}.bottomn
 <div class="info"><h3>Front</h3><p>Tall glass with vertical wood bands, entrance porch and closed garage.</p></div>
 <div class="info"><h3>Rear</h3><p>Terrace and balcony with glass panels and wood bands at both ends.</p></div></div></section>
 
+<section class="panel" id="resources"><h2>📚 Resources</h2><p class="muted">Shared class materials — open anything below.</p>
+<div class="cards">
+<article class="tile"><span class="tag">3D</span><h3>Building 3D Model</h3><p>Interactive Dean's Office Building.</p><a href="3d.html">Open →</a></article>
+<article class="tile"><span class="tag">3D</span><h3>House 3D Model</h3><p>Interactive two-floor house.</p><a href="house-3d.html">Open →</a></article>
+<article class="tile"><span class="tag">Plans</span><h3>Building Floor Plans</h3><p>Ground to Third Library, 1:50.</p><a href="#plans">Open →</a></article>
+<article class="tile"><span class="tag">Plans</span><h3>House Plans &amp; Elevations</h3><p>Plans, front and rear elevations.</p><a href="#house">Open →</a></article>
+</div><h3 style="margin:20px 0 8px">Quick links</h3><p class="hint"><a href="#dashboard">Dashboard</a> · <a href="#projects">Projects</a> · <a href="#building">Building info</a> · <a href="#announcements">Announcements</a></p></section>
+
+<section class="panel" id="announcements"><h2>📣 Announcements</h2><p class="muted">Class noticeboard.</p>
+<div class="grid">
+<div class="info"><h3>Welcome to CLASS HUB ✦</h3><p>Our building and house projects are now in one public place for the whole class.</p></div>
+<div class="info"><h3>Explore in 3D 🏢</h3><p>Open the building and house 3D models — drag to rotate, pinch to zoom.</p></div>
+<div class="info"><h3>Share with classmates 📐</h3><p>Send this page link to classmates and teachers. No sign-in needed.</p></div>
+</div></section>
+
 <section class="panel"><h2>About CLASS HUB</h2><p class="muted">Our class building project for everyone to see — building 3D, floor plans, house design and building facts in one place.</p></section>
 <footer>CLASS HUB<br>Addis Ababa Tegbareid Polytechnic College</footer>
 </div></main>
-<nav class="bottomnav"><a href="#dashboard">⌂ Home</a><a href="#projects">▤ Projects</a><a href="#model">🏢 3D</a><a href="#plans">📐 Plans</a><a href="#house">🏠 House</a></nav>
+<nav class="bottomnav"><a href="#dashboard">⌂ Home</a><a href="#projects">▤ Projects</a><a href="#model">🏢 3D</a><a href="#plans">📐 Plans</a><a href="#house">🏠 House</a><a href="#resources">📚 More</a></nav>
 <script>
 var q=document.getElementById('q'),cat=document.getElementById('cat');
 function filter(){var s=q.value.toLowerCase(),c=cat.value,n=0;document.querySelectorAll('#cards .tile').forEach(function(t){var ok=(!c||t.dataset.cat===c)&&(!s||t.dataset.text.indexOf(s)>-1||t.textContent.toLowerCase().indexOf(s)>-1);t.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'}
