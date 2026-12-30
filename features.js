@@ -4,7 +4,7 @@ var DICT={
 "Home":"መነሻ","Projects":"ፕሮጀክቶች","Resources":"መርጃዎች","Announcements":"ማስታወቂያዎች","Workspace":"የተማሪ ክፍል",
 "Dashboard":"ዳሽቦርድ","Assignments":"ምደባዎች","Discussion":"ውይይት","Messages":"መልዕክቶች","Calendar":"ቀን መቁጠሪያ",
 "Groups":"ቡድኖች","Admin":"አስተዳዳሪ","Setup":"ማዋቀር","Menu":"ምናሌ","Dark / Light":"ጨለማ / ብርሃን",
-"File Library":"የፋይል ቤተ-መጽሐፍት","Library":"ቤተ-መጽሐፍት","Polls & Notes":"ድምጽ እና ማስታወሻ","Polls":"ድምጾች","Study Notes":"የጥናት ማስታወሻ",
+"File Library":"የፋይል ቤተ-መጽሐፍት","Library":"ቤተ-መጽሐፍት","Polls & Notes":"ድምጽ እና ማስታወሻ","Games":"ጨዋታዎች","Tower Builder Game":"የግንብ ግንባታ ጨዋታ","Polls":"ድምጾች","Study Notes":"የጥናት ማስታወሻ",
 "About CLASS HUB":"ስለ CLASS HUB","Explore CLASS HUB":"CLASS HUBን ይመልከቱ","Recent updates":"የቅርብ ጊዜ ዝማኔዎች",
 "Open Projects":"ፕሮጀክቶችን ክፈት","Workspace Sign In":"ወደ ተማሪ ክፍል ግባ","Upload Assignment":"ምደባ ስቀል",
 "Calendar Deadlines":"የመጨረሻ ቀናት","Resources Search":"መርጃ ፈልግ","Search projects":"ፕሮጀክት ፈልግ",
