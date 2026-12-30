@@ -1,0 +1,24 @@
+/* CLASS HUB: notifications, Amharic, library, polls, notes */
+.langbtn,.bellbtn{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:9px 14px;font:inherit;font-weight:800;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.langbtn:hover,.bellbtn:hover{border-color:var(--blue);color:var(--blue)}
+.bellbtn svg{width:17px;height:17px}.bellbtn.on{background:#16233a;color:#8fbcff;border-color:#33507e}
+html[data-theme=dark] .langbtn,html[data-theme=dark] .bellbtn{border-color:var(--line);color:#dbe6f5;background:#121922}
+.libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.filecard{padding:18px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.filecard h3{margin:8px 0 5px;font-size:16px;word-break:break-word}.filecard p{color:var(--muted);font-size:13px;margin:0 0 10px}
+.filecard .fic{height:46px;width:46px;border-radius:14px;background:#eef2ff;display:grid;place-items:center;color:#4778ed}
+.filecard .fic svg{width:22px;height:22px}
+html[data-theme=dark] .filecard{background:linear-gradient(180deg,#151c26,#11161f);border-color:var(--line)}
+html[data-theme=dark] .filecard .fic{background:#16233a;color:#8fbcff}
+.pollbar{height:12px;border-radius:99px;background:#e7ebf2;overflow:hidden;margin:6px 0 4px}
+.pollbar i{display:block;height:100%;background:linear-gradient(90deg,#2f6fe4,#5ea2ff);border-radius:99px;transition:width .4s}
+html[data-theme=dark] .pollbar{background:#1c2635}
+.polopt{width:100%;text-align:left;border:1px solid var(--line);background:transparent;color:inherit;border-radius:12px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer;margin:6px 0}
+.polopt:hover{border-color:var(--blue)}.polopt.voted{border-color:var(--blue);background:#16233a;color:#cfe1ff}
+html:not([data-theme=dark]) .polopt.voted{background:#eef2ff;color:#345fc8}
+.note{white-space:pre-wrap;line-height:1.6}
+textarea.field{min-height:110px;resize:vertical;width:100%}
+.formgrid{display:grid;gap:10px;margin-top:12px}.formgrid .field{width:100%}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#10213d;color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;z-index:99;transition:.35s;box-shadow:0 16px 40px rgba(0,0,0,.4);max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+@media(max-width:640px){.langbtn,.bellbtn{padding:8px 10px;font-size:13px}.schooltop{display:none}}

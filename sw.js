@@ -1,5 +1,5 @@
-const C='classhub-v13';
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./projects.html','./plans.html','./house.html','./resources.html','./announcements.html','./workspace.html','./SETUP.html','./platform.css','./premium.css','./premium.js','./workspace.css','./theme.js','./platform.js','./manifest.json','./icon.svg'])).then(()=>self.skipWaiting())));
+const C='classhub-v14';
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./projects.html','./plans.html','./house.html','./resources.html','./announcements.html','./workspace.html','./SETUP.html','./platform.css','./premium.css','./premium.js','./features.css','./features.js','./library.html','./library.js','./polls.html','./polls.js','./workspace.css','./theme.js','./platform.js','./manifest.json','./icon.svg'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
@@ -13,3 +13,6 @@ self.addEventListener('fetch',e=>{
   }
   e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{const x=n.clone();caches.open(C).then(c=>c.put(e.request,x));return n;})));
 });
+
+self.addEventListener('push',e=>{let d={title:'CLASS HUB',body:'New update in CLASS HUB',url:'index.html'};try{if(e.data)d=Object.assign(d,e.data.json())}catch(x){if(e.data)d.body=e.data.text()}e.waitUntil(self.registration.showNotification(d.title,{body:d.body,icon:'icon.svg',badge:'icon.svg',data:{url:d.url}}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const url=(e.notification.data&&e.notification.data.url)||'index.html';e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{for(const c of cs){if('focus'in c){c.navigate(url);return c.focus()}}return clients.openWindow(url)}))});

@@ -214,3 +214,14 @@ insert into storage.buckets(id,name,public) values('class-files','class-files',f
 drop policy if exists class_files_read on storage.objects; create policy class_files_read on storage.objects for select to authenticated using(bucket_id='class-files');
 drop policy if exists class_files_write on storage.objects; create policy class_files_write on storage.objects for insert to authenticated with check(bucket_id='class-files');
 -- PROMOTE ADMIN after sign-up: update public.profiles set role='admin' where email='YOUR_EMAIL';
+
+-- ===== File library, polls, study notes (2026-12-30) =====
+create table if not exists public.library_files(id uuid primary key default gen_random_uuid(),name text,kind text,file_size bigint,file_path text,uploaded_by text,created_at timestamptz default now());
+create table if not exists public.polls(id uuid primary key default gen_random_uuid(),question text,options text,created_by text,created_at timestamptz default now());
+create table if not exists public.poll_votes(id uuid primary key default gen_random_uuid(),poll_question text,choice text,voter_id uuid references auth.users(id),created_at timestamptz default now());
+create table if not exists public.study_notes(id uuid primary key default gen_random_uuid(),title text,body text,author text,created_at timestamptz default now());
+do $$ declare t text; begin foreach t in array array['library_files','polls','poll_votes','study_notes'] loop execute format('alter table public.%I enable row level security',t); end loop; end $$;
+drop policy if exists lib_all on public.library_files; create policy lib_all on public.library_files for all to authenticated using(true) with check(true);
+drop policy if exists polls_all on public.polls; create policy polls_all on public.polls for all to authenticated using(true) with check(true);
+drop policy if exists votes_all on public.poll_votes; create policy votes_all on public.poll_votes for all to authenticated using(true) with check(true);
+drop policy if exists notes_all on public.study_notes; create policy notes_all on public.study_notes for all to authenticated using(true) with check(true);
