@@ -1,1 +1,29 @@
-{"name": "CLASS HUB", "short_name": "CLASS HUB", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f5f7fb", "theme_color": "#10213d", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}], "shortcuts": [{"name": "Projects", "short_name": "Projects", "url": "./projects.html"}, {"name": "Floor Plans", "short_name": "Plans", "url": "./plans.html"}, {"name": "House Design", "short_name": "House", "url": "./house.html"}, {"name": "Workspace", "short_name": "Workspace", "url": "./workspace.html"}]}
+{
+ "name": "CLASS HUB",
+ "short_name": "CLASS HUB",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f5f7fb",
+ "theme_color": "#10213d",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Projects",
+   "short_name": "Projects",
+   "url": "./projects.html"
+  },
+  {
+   "name": "Workspace",
+   "short_name": "Workspace",
+   "url": "./workspace.html"
+  }
+ ]
+}
