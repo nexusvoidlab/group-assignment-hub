@@ -34,23 +34,23 @@ select.field{flex:0 1 200px}.cards{display:grid;grid-template-columns:repeat(2,m
 footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}.bottomnav{display:none}
 @media(max-width:820px){.sidebar{display:none}.main{margin:0}.topbar{padding:12px 18px}.content{padding:24px 16px 96px}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}
 .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#10213df5;backdrop-filter:blur(8px);justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom));z-index:6}.bottomnav a{color:#c7d3e8;text-decoration:none;font-size:12px;font-weight:700}}
-</style></head><body>
-<aside class="sidebar"><div class="brand"><span class="brand-mark">✦</span><span>CLASS HUB</span></div>
+.nav a,.btn,.bottomnav a{display:inline-flex;align-items:center;gap:8px}.nav svg,.btn svg,.bottomnav svg,.crumb svg{width:17px;height:17px;stroke-width:2.1;flex:none}.stat-icon svg{width:21px;height:21px;color:#4778ed}.brand-mark svg{width:21px;height:21px}.panel h2 svg{width:20px;height:20px;vertical-align:-3px;color:#4778ed}.btn{transition:transform .18s}.btn:hover{transform:translateY(-1px)}</style><script src="https://unpkg.com/lucide@latest"></script></head><body>
+<aside class="sidebar"><div class="brand"><span class="brand-mark"><i data-lucide="graduation-cap"></i></span><span>CLASS HUB</span></div>
 <div class="nav-label">SHOWCASE</div><nav class="nav">
-<a href="#dashboard">⌂&nbsp; Dashboard</a><a href="#projects">▤&nbsp; Projects</a><a href="#model">🏢&nbsp; Building 3D</a><a href="#plans">📐&nbsp; Floor Plans</a><a href="#building">▣&nbsp; Building Info</a><a href="#house">🏠&nbsp; House Design</a><a href="#resources">📚&nbsp; Resources</a><a href="#announcements">📣&nbsp; Announcements</a>
+<a href="#dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</a><a href="#projects"><i data-lucide="folder-check"></i> Projects</a><a href="#model"><i data-lucide="building-2"></i> Building 3D</a><a href="#plans"><i data-lucide="drafting-compass"></i> Floor Plans</a><a href="#building"><i data-lucide="info"></i> Building Info</a><a href="#house"><i data-lucide="house"></i> House Design</a><a href="#resources"><i data-lucide="library"></i> Resources</a><a href="#announcements"><i data-lucide="megaphone"></i> Announcements</a>
 </nav><div class="side-bottom">A shared space to learn,<br>create and move forward.<br><br>Addis Ababa Tegbareid<br>Polytechnic College</div></aside>
 
-<main class="main"><header class="topbar"><div class="crumb">✦ CLASS HUB</div><div class="schooltop">Addis Ababa Tegbareid Polytechnic College<br>Public class showcase</div></header>
+<main class="main"><header class="topbar"><div class="crumb"><i data-lucide="graduation-cap"></i> CLASS HUB</div><div class="schooltop">Addis Ababa Tegbareid Polytechnic College<br>Public class showcase</div></header>
 <div class="content">
 <section id="dashboard" class="welcome"><div class="eyebrow">Addis Ababa Tegbareid Polytechnic College</div>
 <h1>CLASS HUB</h1>
 <p>Welcome to our class showcase. Explore the building in interactive 3D, see every floor plan, and open the house design with its plans, elevations and 3D model. Share the link with classmates, teachers and friends.</p>
-<a class="btn" href="#model">🏢 Explore Building 3D</a><a class="btn secondary" href="#house">🏠 House Design</a><a class="btn secondary" href="#projects">Search projects</a>
+<a class="btn" href="#model"><i data-lucide="building-2"></i> Explore Building 3D</a><a class="btn secondary" href="#house"><i data-lucide="house"></i> House Design</a><a class="btn secondary" href="#projects">Search projects</a>
 <div class="stats">
-<div class="stat"><div class="stat-icon">🏢</div><div><strong>4 floors</strong><span>Ground to Library</span></div></div>
-<div class="stat"><div class="stat-icon">📐</div><div><strong>23.02 × 20.12 m</strong><span>463.16 m² per floor</span></div></div>
-<div class="stat"><div class="stat-icon">🏠</div><div><strong>18.0 × 15.0 m</strong><span>Two-floor house</span></div></div>
-<div class="stat"><div class="stat-icon">✏️</div><div><strong>1:50</strong><span>Drawing scale</span></div></div>
+<div class="stat"><div class="stat-icon"><i data-lucide="building-2"></i></div><div><strong>4 floors</strong><span>Ground to Library</span></div></div>
+<div class="stat"><div class="stat-icon"><i data-lucide="ruler"></i></div><div><strong>23.02 × 20.12 m</strong><span>463.16 m² per floor</span></div></div>
+<div class="stat"><div class="stat-icon"><i data-lucide="house"></i></div><div><strong>18.0 × 15.0 m</strong><span>Two-floor house</span></div></div>
+<div class="stat"><div class="stat-icon"><i data-lucide="pencil-ruler"></i></div><div><strong>1:50</strong><span>Drawing scale</span></div></div>
 </div></section>
 
 <section class="panel" id="projects"><h2>Projects</h2><p class="muted">Search and filter everything in the showcase.</p>
@@ -88,7 +88,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}.bottomn
 <div class="info"><h3>Verandahs &amp; Rails</h3><p>Open verandah corridors with block-rail parapets run along both sides.</p></div>
 <div class="info"><h3>Stair</h3><p>The main stair sits at the far end, connecting all four floors.</p></div></div></section>
 
-<section class="panel" id="house"><h2>🏠 House Design</h2>
+<section class="panel" id="house"><h2><i data-lucide="house"></i> House Design</h2>
 <p class="muted">A two-floor house at 1:50 — 18.0 × 15.0 m, with porch, terrace, garage, balconies, library and prayer room.</p>
 <h3>House 3D Model</h3><p class="muted">Drag to rotate, pinch or scroll to zoom.</p>
 <iframe class="model" src="house-3d.html" title="House 3D model" loading="lazy"></iframe>
@@ -102,7 +102,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}.bottomn
 <div class="info"><h3>Front</h3><p>Tall glass with vertical wood bands, entrance porch and closed garage.</p></div>
 <div class="info"><h3>Rear</h3><p>Terrace and balcony with glass panels and wood bands at both ends.</p></div></div></section>
 
-<section class="panel" id="resources"><h2>📚 Resources</h2><p class="muted">Shared class materials — open anything below.</p>
+<section class="panel" id="resources"><h2><i data-lucide="library"></i> Resources</h2><p class="muted">Shared class materials — open anything below.</p>
 <div class="cards">
 <article class="tile"><span class="tag">3D</span><h3>Building 3D Model</h3><p>Interactive Dean's Office Building.</p><a href="3d.html">Open →</a></article>
 <article class="tile"><span class="tag">3D</span><h3>House 3D Model</h3><p>Interactive two-floor house.</p><a href="house-3d.html">Open →</a></article>
@@ -110,7 +110,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}.bottomn
 <article class="tile"><span class="tag">Plans</span><h3>House Plans &amp; Elevations</h3><p>Plans, front and rear elevations.</p><a href="#house">Open →</a></article>
 </div><h3 style="margin:20px 0 8px">Quick links</h3><p class="hint"><a href="#dashboard">Dashboard</a> · <a href="#projects">Projects</a> · <a href="#building">Building info</a> · <a href="#announcements">Announcements</a></p></section>
 
-<section class="panel" id="announcements"><h2>📣 Announcements</h2><p class="muted">Class noticeboard.</p>
+<section class="panel" id="announcements"><h2><i data-lucide="megaphone"></i> Announcements</h2><p class="muted">Class noticeboard.</p>
 <div class="grid">
 <div class="info"><h3>Welcome to CLASS HUB ✦</h3><p>Our building and house projects are now in one public place for the whole class.</p></div>
 <div class="info"><h3>Explore in 3D 🏢</h3><p>Open the building and house 3D models — drag to rotate, pinch to zoom.</p></div>
@@ -120,7 +120,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}.bottomn
 <section class="panel"><h2>About CLASS HUB</h2><p class="muted">Our class building project for everyone to see — building 3D, floor plans, house design and building facts in one place.</p></section>
 <footer>CLASS HUB<br>Addis Ababa Tegbareid Polytechnic College</footer>
 </div></main>
-<nav class="bottomnav"><a href="#dashboard">⌂ Home</a><a href="#projects">▤ Projects</a><a href="#model">🏢 3D</a><a href="#plans">📐 Plans</a><a href="#house">🏠 House</a><a href="#resources">📚 More</a></nav>
+<nav class="bottomnav"><a href="#dashboard"><i data-lucide="house"></i> Home</a><a href="#projects"><i data-lucide="folder-check"></i> Projects</a><a href="#model"><i data-lucide="building-2"></i> 3D</a><a href="#plans"><i data-lucide="drafting-compass"></i> Plans</a><a href="#house"><i data-lucide="house"></i> House</a><a href="#resources"><i data-lucide="library"></i> More</a></nav>
 <script>
 var q=document.getElementById('q'),cat=document.getElementById('cat');
 function filter(){var s=q.value.toLowerCase(),c=cat.value,n=0;document.querySelectorAll('#cards .tile').forEach(function(t){var ok=(!c||t.dataset.cat===c)&&(!s||t.dataset.text.indexOf(s)>-1||t.textContent.toLowerCase().indexOf(s)>-1);t.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'}
@@ -135,5 +135,6 @@ var himg=document.getElementById('himg'),hbox=document.getElementById('hbox'),hc
 function showHouse(f,label){var key='__HOUSE_'+f.toUpperCase();if(window[key]){himg.src=window[key];himg.alt='House '+label;return}himg.removeAttribute('src');himg.alt='Loading house '+label+'…';var sc=document.createElement('script');sc.src='house/'+f+'.js';sc.onload=function(){himg.src=window[key];himg.alt='House '+label};document.head.appendChild(sc)}
 document.getElementById('htabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;document.querySelectorAll('#htabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');hbox.classList.remove('zoom');hcap.textContent=hcaps[b.dataset.h];showHouse(b.dataset.h,b.textContent)});
 hbox.addEventListener('click',function(){hbox.classList.toggle('zoom')});showHouse('ground','Ground Floor');
+if(window.lucide)lucide.createIcons({attrs:{'stroke-width':2}});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 </script></body></html>
