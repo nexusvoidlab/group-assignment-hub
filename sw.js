@@ -1,5 +1,5 @@
-const C='classhub-v10';
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./projects.html','./plans.html','./house.html','./resources.html','./announcements.html','./workspace.html','./SETUP.html','./platform.css','./workspace.css','./theme.js','./platform.js','./manifest.json','./icon.svg'])).then(()=>self.skipWaiting())));
+const C='classhub-v11';
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./projects.html','./plans.html','./house.html','./resources.html','./announcements.html','./workspace.html','./SETUP.html','./platform.css','./premium.css','./premium.js','./workspace.css','./theme.js','./platform.js','./manifest.json','./icon.svg'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
