@@ -1,197 +1,124 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dean's Office Building — As-Built Project | Addis Ababa Tegbareid Polytechnic College</title>
-<meta name="description" content="Public showcase of the Dean's Office Building as-built project: interactive 3D model, floor plans, building information and a house design with plans and elevations. Addis Ababa Tegbareid Polytechnic College.">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#04120d">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CLASS HUB — Dean's Office Building & House Design | Addis Ababa Tegbareid Polytechnic College</title>
+<meta name="description" content="CLASS HUB public showcase for our class: Dean's Office Building 3D model and floor plans, plus a house design with plans, elevations and 3D.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#10213d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#04120d;--card:#0a2018;--card2:#0d2a1f;--line:#1d4a38;--txt:#eafff3;--mut:#9fd8bb;--acc:#2ee6a8}
-body{background:radial-gradient(900px 500px at 80% -10%,#14532d55,transparent),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;padding-bottom:76px}
-.wrap{max-width:980px;margin:0 auto;padding:18px 16px 40px}
-.school{color:var(--acc);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;text-align:center;margin-top:10px}
-h1{text-align:center;font-size:clamp(28px,6vw,46px);line-height:1.15;margin:8px 0}
-.sub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
-.chip b{color:var(--acc)}
-.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
-a.btn{background:var(--acc);color:#032117;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:14px}
-a.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:16px 0}
-h2{font-size:22px;margin-bottom:6px}
-.mut{color:var(--mut);font-size:15px}
-iframe.model{width:100%;height:56dvh;min-height:340px;border:0;border-radius:14px;background:#071a12;margin-top:12px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.tabs button{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer}
-.tabs button.on{background:var(--acc);color:#032117;font-weight:800;border-color:var(--acc)}
-.planbox{background:#fff;border-radius:14px;overflow:auto;max-height:72dvh}
-.planbox img{width:100%;display:block;transition:transform .2s;transform-origin:top left}
-.planbox.zoom img{transform:scale(2)}
-.hint{font-size:13px;color:var(--mut);margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
-.info{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
-.info h3{color:var(--acc);font-size:16px;margin-bottom:4px}
-.info p{font-size:14.5px;color:#d9f5e6}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
-td{padding:9px 6px;border-bottom:1px solid var(--line)}
-td:first-child{color:var(--mut)}
-footer{text-align:center;color:var(--mut);font-size:14px;padding:22px 10px}
-nav{position:fixed;left:0;right:0;bottom:0;background:#04120df2;backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom))}
-nav a{color:var(--mut);text-decoration:none;font-size:13px;font-weight:700;padding:6px 10px}
-</style>
-</head>
-<body>
-<div class="wrap">
-<p class="school">Addis Ababa Tegbareid Polytechnic College</p>
-<h1>Dean's Office Building<br>As-Built Project</h1>
-<p class="sub">A public showcase for our class — explore the building in interactive 3D, see every floor plan, and read the building information. Offices and a library, drawn at 1:50.</p>
-<div class="chips">
-<span class="chip"><b>4</b> floors</span>
-<span class="chip"><b>23.02 × 20.12 m</b> footprint</span>
-<span class="chip">Scale <b>1:50</b></span>
-<span class="chip"><b>30</b> columns</span>
-</div>
-<div class="btns">
-<a class="btn" href="#model">🏢 Explore 3D Model</a>
-<a class="btn ghost" href="#plans">📐 View Floor Plans</a>
-<a class="btn ghost" href="#house">🏠 House Design</a>
-</div>
+:root{--navy:#10213d;--blue:#4778ed;--ink:#17233b;--muted:#78849a;--line:#e7ebf2;--bg:#f5f7fb;--green:#16866b;--shadow:0 12px 34px rgba(21,39,72,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}
+.sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:var(--navy);color:#fff;padding:25px 18px;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 10px 30px;font:800 19px Manrope}.brand-mark{height:38px;width:38px;border-radius:12px;background:var(--blue);display:grid;place-items:center}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#8494b0;padding:0 12px 12px;font-weight:800}.nav{display:grid;gap:6px}
+.nav a{color:#b8c4d8;text-decoration:none;padding:12px 13px;border-radius:11px;font-weight:600}.nav a:hover{background:#20385d;color:#fff}
+.side-bottom{margin-top:auto;border-top:1px solid #2a3c5b;padding:17px 8px 0;color:#9aabc5;font-size:12px;line-height:1.6}
+.main{margin-left:248px;min-height:100vh}.topbar{min-height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 34px;position:sticky;top:0;z-index:3}
+.crumb{font:800 15px Manrope}.schooltop{color:var(--muted);font-size:12px;text-align:right}
+.content{max-width:1180px;margin:auto;padding:32px 34px 70px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h1{font:800 clamp(26px,3.4vw,38px) Manrope;margin:8px 0;line-height:1.15}.welcome p{color:var(--muted);margin:0 0 24px;max-width:720px}
+.btn{display:inline-block;border:0;border-radius:10px;background:var(--blue);color:#fff;padding:11px 16px;font-weight:700;text-decoration:none;box-shadow:0 5px 14px #4778ed2b;margin:0 8px 10px 0}
+.btn.secondary{background:#eef2ff;color:#345fc8;box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:18px 0 24px}.stat,.panel,.tile{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.stat{padding:19px;display:flex;align-items:center;gap:14px}.stat-icon{height:43px;width:43px;flex:none;border-radius:13px;background:#eef2ff;display:grid;place-items:center;font-size:20px}
+.stat strong{font:800 20px Manrope;display:block}.stat span{color:var(--muted);font-size:12px}
+.panel{padding:22px;margin-bottom:18px;scroll-margin-top:90px}.panel h2{font:800 20px Manrope;margin:0 0 6px}.muted{color:var(--muted)}
+iframe.model{width:100%;height:58dvh;min-height:350px;border:0;border-radius:14px;background:#eef2ff;margin-top:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.planbox{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:74dvh}.planbox img{width:100%;display:block;transition:transform .2s;transform-origin:top left}.planbox.zoom img{transform:scale(2)}
+.hint{font-size:13px;color:var(--muted)}.hint a{color:var(--blue);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}.info{background:#f8faff;border:1px solid var(--line);border-radius:14px;padding:15px}.info h3{margin:0 0 5px;font-size:15px;color:#315ac0}.info p{margin:0;font-size:14px;color:#4f5c73}
+table{width:100%;border-collapse:collapse}td{padding:10px 6px;border-bottom:1px solid var(--line)}td:first-child{color:var(--muted);width:42%}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.field{border:1px solid var(--line);border-radius:10px;background:#fff;padding:11px 12px;font:inherit;outline:none;flex:1;min-width:180px}.field:focus{border-color:#8da8f4;box-shadow:0 0 0 3px #4778ed18}
+select.field{flex:0 1 200px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile{padding:18px}.tile h3{margin:0 0 7px}.tile p{color:var(--muted);font-size:14px;line-height:1.55}.tag{display:inline-block;background:#eef2ff;color:#4165c4;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:800;text-transform:uppercase}
+.tile a{color:var(--blue);font-weight:800;text-decoration:none}.empty{padding:30px;text-align:center;color:var(--muted);display:none}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}.bottomnav{display:none}
+@media(max-width:820px){.sidebar{display:none}.main{margin:0}.topbar{padding:12px 18px}.content{padding:24px 16px 96px}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}
+.bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#10213df5;backdrop-filter:blur(8px);justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom));z-index:6}.bottomnav a{color:#c7d3e8;text-decoration:none;font-size:12px;font-weight:700}}
+</style></head><body>
+<aside class="sidebar"><div class="brand"><span class="brand-mark">✦</span><span>CLASS HUB</span></div>
+<div class="nav-label">SHOWCASE</div><nav class="nav">
+<a href="#dashboard">⌂&nbsp; Dashboard</a><a href="#projects">▤&nbsp; Projects</a><a href="#model">🏢&nbsp; Building 3D</a><a href="#plans">📐&nbsp; Floor Plans</a><a href="#building">▣&nbsp; Building Info</a><a href="#house">🏠&nbsp; House Design</a>
+</nav><div class="side-bottom">A shared space to learn,<br>create and move forward.<br><br>Addis Ababa Tegbareid<br>Polytechnic College</div></aside>
 
-<section id="model">
-<h2>Interactive 3D Model</h2>
-<p class="mut">Drag to rotate, pinch or scroll to zoom. Switch floors and views inside the model.</p>
+<main class="main"><header class="topbar"><div class="crumb">✦ CLASS HUB</div><div class="schooltop">Addis Ababa Tegbareid Polytechnic College<br>Public class showcase</div></header>
+<div class="content">
+<section id="dashboard" class="welcome"><div class="eyebrow">Your class workspace</div>
+<h1>Dean's Office Building — As-Built Project</h1>
+<p>Welcome to our class showcase. Explore the building in interactive 3D, see every floor plan, and open the house design with its plans, elevations and 3D model. Share the link with classmates, teachers and friends.</p>
+<a class="btn" href="#model">🏢 Explore Building 3D</a><a class="btn secondary" href="#house">🏠 House Design</a><a class="btn secondary" href="#projects">Search projects</a>
+<div class="stats">
+<div class="stat"><div class="stat-icon">🏢</div><div><strong>4 floors</strong><span>Ground to Library</span></div></div>
+<div class="stat"><div class="stat-icon">📐</div><div><strong>23.02 × 20.12 m</strong><span>463.16 m² per floor</span></div></div>
+<div class="stat"><div class="stat-icon">🏠</div><div><strong>18.0 × 15.0 m</strong><span>Two-floor house</span></div></div>
+<div class="stat"><div class="stat-icon">✏️</div><div><strong>1:50</strong><span>Drawing scale</span></div></div>
+</div></section>
+
+<section class="panel" id="projects"><h2>Projects</h2><p class="muted">Search and filter everything in the showcase.</p>
+<div class="toolbar"><input class="field" id="q" type="search" placeholder="Search building, house, plans, 3D…">
+<select class="field" id="cat"><option value="">All types</option><option value="3d">3D models</option><option value="plans">Plans &amp; elevations</option><option value="info">Information</option></select></div>
+<div class="cards" id="cards">
+<article class="tile" data-cat="3d" data-text="dean office building 3d model interactive floors"><span class="tag">3D model</span><h3>Dean's Office Building 3D</h3><p>Rotate, zoom and switch floors in the interactive building model.</p><a href="#model">Open →</a></article>
+<article class="tile" data-cat="plans" data-text="floor plans ground first second third library building"><span class="tag">Plans</span><h3>Building Floor Plans</h3><p>Ground, First, Second and Third Library floor plans at 1:50.</p><a href="#plans">Open →</a></article>
+<article class="tile" data-cat="info" data-text="building information footprint grid columns verandah stair offices"><span class="tag">Information</span><h3>Building Information</h3><p>Footprint, grid, columns, verandahs, stair and room guide.</p><a href="#building">Open →</a></article>
+<article class="tile" data-cat="3d" data-text="house 3d model garage terrace balcony"><span class="tag">3D model</span><h3>House 3D Model</h3><p>Explore the two-floor house, porch, terrace, garage and balconies.</p><a href="#house">Open →</a></article>
+<article class="tile" data-cat="plans" data-text="house plans elevations front rear ground first bedroom library prayer"><span class="tag">Plans</span><h3>House Plans &amp; Elevations</h3><p>Ground and first floor plans with front and rear elevations.</p><a href="#house">Open →</a></article>
+</div><div class="empty" id="empty">No project matches your search.</div></section>
+
+<section class="panel" id="model"><h2>Interactive 3D Model</h2><p class="muted">Drag to rotate, pinch or scroll to zoom. Switch floors and views inside the model.</p>
 <iframe class="model" src="3d.html" title="Dean's Office Building 3D model" loading="lazy"></iframe>
-<p class="hint"><a href="3d.html" style="color:var(--acc)">Open full 3D page →</a></p>
-</section>
+<p class="hint"><a href="3d.html">Open full 3D page →</a></p></section>
 
-<section id="plans">
-<h2>Floor Plans</h2>
-<p class="mut">All four floors of the building. Tap a plan to zoom, tap again to fit.</p>
-<div class="tabs" id="tabs">
-<button data-f="ground" class="on">Ground</button>
-<button data-f="first">First</button>
-<button data-f="second">Second</button>
-<button data-f="third">Third · Library</button>
-</div>
+<section class="panel" id="plans"><h2>Floor Plans</h2><p class="muted">All four floors. Tap a plan to zoom, tap again to fit.</p>
+<div class="tabs" id="tabs"><button data-f="ground" class="on">Ground</button><button data-f="first">First</button><button data-f="second">Second</button><button data-f="third">Third · Library</button></div>
 <div class="planbox" id="planbox"><img id="planimg" alt="Ground floor plan"></div>
-<p class="hint" id="plancap">Ground floor — entrance, conference, dean and staff offices, garden in the middle.</p>
-</section>
+<p class="hint" id="plancap">Ground floor — entrance, conference, dean and staff offices, garden in the middle.</p></section>
 
-<section id="building">
-<h2>Building Information</h2>
-<table>
-<tr><td>Building</td><td>Dean's Office Building — offices and library</td></tr>
+<section class="panel" id="building"><h2>Building Information</h2>
+<table><tr><td>Building</td><td>Dean's Office Building — offices and library</td></tr>
 <tr><td>Floors</td><td>Ground, First, Second, Third (Library)</td></tr>
 <tr><td>Footprint</td><td>23.02 m × 20.12 m (463.16 m² per floor)</td></tr>
 <tr><td>Grid — numbered axes 1–5</td><td>503 × 4 = 2012 cm</td></tr>
 <tr><td>Grid — letter axes A–F</td><td>600 + 200 + 702 + 200 + 600 = 2302 cm</td></tr>
-<tr><td>Columns</td><td>30 columns on the A–F × 1–5 grid</td></tr>
-<tr><td>Drawing scale</td><td>1:50</td></tr>
-</table>
+<tr><td>Columns</td><td>30 columns on the A–F × 1–5 grid</td></tr><tr><td>Drawing scale</td><td>1:50</td></tr></table>
 <div class="grid">
 <div class="info"><h3>Ground Floor</h3><p>Entrance, conference room, dean and staff offices, secretary, toilets and store — with a garden court in the middle.</p></div>
 <div class="info"><h3>First Floor</h3><p>Offices and classrooms around the open-to-below court, with verandah corridors on both sides.</p></div>
 <div class="info"><h3>Second Floor</h3><p>Dean offices, conference and secretary offices overlooking the open court below.</p></div>
 <div class="info"><h3>Third Floor · Library</h3><p>Full-width library: book stacks, reading tables, study area and librarian office.</p></div>
-<div class="info"><h3>Verandahs &amp; Rails</h3><p>Open verandah corridors with block-rail parapets run along both sides of the building.</p></div>
-<div class="info"><h3>Stair</h3><p>The main stair sits at the far end of the building, connecting all four floors.</p></div>
-</div>
-</section>
+<div class="info"><h3>Verandahs &amp; Rails</h3><p>Open verandah corridors with block-rail parapets run along both sides.</p></div>
+<div class="info"><h3>Stair</h3><p>The main stair sits at the far end, connecting all four floors.</p></div></div></section>
 
-<section id="house">
-<h2>🏠 House Design</h2>
-<p class="mut">A two-floor house drawn at 1:50 — 18.0 × 15.0 m, with porch, terrace, garage, balconies, library and prayer room. Tap a sheet to zoom, tap again to fit.</p>
-<div class="chips" style="justify-content:flex-start;margin:12px 0 4px">
-<span class="chip"><b>2</b> floors</span>
-<span class="chip"><b>18.0 × 15.0 m</b></span>
-<span class="chip">Scale <b>1:50</b></span>
-<span class="chip">Garage · Terrace · Balcony</span>
-</div>
-<div class="tabs" id="htabs">
-<button data-h="ground" class="on">Ground Floor</button>
-<button data-h="first">First Floor</button>
-<button data-h="front">Front Elevation</button>
-<button data-h="rear">Rear Elevation</button>
-</div>
-<h3 style="margin-top:16px">House 3D Model</h3>
-<p class="mut">Drag to rotate, pinch or scroll to zoom.</p>
+<section class="panel" id="house"><h2>🏠 House Design</h2>
+<p class="muted">A two-floor house at 1:50 — 18.0 × 15.0 m, with porch, terrace, garage, balconies, library and prayer room.</p>
+<h3>House 3D Model</h3><p class="muted">Drag to rotate, pinch or scroll to zoom.</p>
 <iframe class="model" src="house-3d.html" title="House 3D model" loading="lazy"></iframe>
-<p class="hint"><a href="house-3d.html" style="color:var(--acc)">Open full house 3D page →</a></p>
-<div class="planbox" id="hbox" style="margin-top:16px"><img id="himg" alt="House ground floor plan"></div>
-<p class="hint" id="hcap">Ground floor — living room, master bedroom, kitchen, terrace, porch and garage.</p>
+<p class="hint"><a href="house-3d.html">Open full house 3D page →</a></p>
+<div class="tabs" id="htabs"><button data-h="ground" class="on">Ground Floor</button><button data-h="first">First Floor</button><button data-h="front">Front Elevation</button><button data-h="rear">Rear Elevation</button></div>
+<div class="planbox" id="hbox"><img id="himg" alt="House ground floor plan"></div>
+<p class="hint" id="hcap">Ground floor — living room, master bedroom, kitchen, terrace, porch and garage. Tap sheet to zoom.</p>
 <div class="grid">
 <div class="info"><h3>Ground Floor</h3><p>Living room, master bedroom with bathroom and closet, kitchen, toilet, staircase, porch, terrace and garage.</p></div>
 <div class="info"><h3>First Floor</h3><p>Three bedrooms, bathrooms, library, prayer room and balconies front and rear.</p></div>
 <div class="info"><h3>Front</h3><p>Tall glass with vertical wood bands, entrance porch and closed garage.</p></div>
-<div class="info"><h3>Rear</h3><p>Terrace and balcony with glass panels and wood bands at both ends.</p></div>
-</div>
-</section>
+<div class="info"><h3>Rear</h3><p>Terrace and balcony with glass panels and wood bands at both ends.</p></div></div></section>
 
-<section>
-<h2>About This Showcase</h2>
-<p class="mut">This page presents our class building project for everyone to see — the 3D model, the floor plans, the house design and the building facts in one place. Share the link with classmates, teachers and friends.</p>
-</section>
-
-<footer>Dean's Office Building — As-Built Project<br>Addis Ababa Tegbareid Polytechnic College</footer>
-</div>
-<nav>
-<a href="#model">3D Model</a>
-<a href="#plans">Plans</a>
-<a href="#building">Building</a>
-<a href="#house">House</a>
-</nav>
+<section class="panel"><h2>About CLASS HUB</h2><p class="muted">Our class building project for everyone to see — building 3D, floor plans, house design and building facts in one place.</p></section>
+<footer>CLASS HUB · Dean's Office Building — As-Built Project<br>Addis Ababa Tegbareid Polytechnic College</footer>
+</div></main>
+<nav class="bottomnav"><a href="#dashboard">⌂ Home</a><a href="#projects">▤ Projects</a><a href="#model">🏢 3D</a><a href="#plans">📐 Plans</a><a href="#house">🏠 House</a></nav>
 <script>
-var caps={
-ground:"Ground floor — entrance, conference, dean and staff offices, garden in the middle.",
-first:"First floor — offices and classrooms around the open-to-below court.",
-second:"Second floor — dean offices and conference overlooking the court.",
-third:"Third floor — full-width library with book stacks and reading tables."};
+var q=document.getElementById('q'),cat=document.getElementById('cat');
+function filter(){var s=q.value.toLowerCase(),c=cat.value,n=0;document.querySelectorAll('#cards .tile').forEach(function(t){var ok=(!c||t.dataset.cat===c)&&(!s||t.dataset.text.indexOf(s)>-1||t.textContent.toLowerCase().indexOf(s)>-1);t.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'}
+q.addEventListener('input',filter);cat.addEventListener('change',filter);
+var caps={ground:"Ground floor — entrance, conference, dean and staff offices, garden in the middle.",first:"First floor — offices and classrooms around the open-to-below court.",second:"Second floor — dean offices and conference overlooking the court.",third:"Third floor — full-width library with book stacks and reading tables."};
 var img=document.getElementById('planimg'),box=document.getElementById('planbox'),cap=document.getElementById('plancap');
-function show(f){
-  cap.textContent=caps[f];box.classList.remove('zoom');
-  var key='__PLAN_'+f.toUpperCase();
-  if(window[key]){img.src=window[key];img.alt=f+' floor plan';return;}
-  img.removeAttribute('src');img.alt='Loading '+f+' floor plan…';
-  var s=document.createElement('script');s.src='plans/'+f+'.js';
-  s.onload=function(){img.src=window[key];img.alt=f+' floor plan';};
-  document.head.appendChild(s);
-}
-document.getElementById('tabs').addEventListener('click',function(e){
-  var b=e.target.closest('button');if(!b)return;
-  document.querySelectorAll('#tabs button').forEach(function(x){x.classList.remove('on')});
-  b.classList.add('on');show(b.dataset.f);
-});
-box.addEventListener('click',function(){box.classList.toggle('zoom')});
-show('ground');
-var hcaps={
-ground:"Ground floor — living room, master bedroom, kitchen, terrace, porch and garage.",
-first:"First floor — three bedrooms, library, prayer room and balconies.",
-front:"Front elevation — tall glass, vertical wood bands, entrance and garage.",
-rear:"Rear elevation — terrace, balcony and glass panels."};
+function show(f){cap.textContent=caps[f];box.classList.remove('zoom');var key='__PLAN_'+f.toUpperCase();if(window[key]){img.src=window[key];img.alt=f+' floor plan';return}img.removeAttribute('src');img.alt='Loading '+f+' floor plan…';var s=document.createElement('script');s.src='plans/'+f+'.js';s.onload=function(){img.src=window[key];img.alt=f+' floor plan'};document.head.appendChild(s)}
+document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;document.querySelectorAll('#tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');show(b.dataset.f)});
+box.addEventListener('click',function(){box.classList.toggle('zoom')});show('ground');
+var hcaps={ground:"Ground floor — living room, master bedroom, kitchen, terrace, porch and garage. Tap sheet to zoom.",first:"First floor — three bedrooms, library, prayer room and balconies. Tap sheet to zoom.",front:"Front elevation — tall glass, vertical wood bands, entrance and garage. Tap sheet to zoom.",rear:"Rear elevation — terrace, balcony and glass panels. Tap sheet to zoom."};
 var himg=document.getElementById('himg'),hbox=document.getElementById('hbox'),hcap=document.getElementById('hcap');
-document.getElementById('htabs').addEventListener('click',function(e){
-  var b=e.target.closest('button');if(!b)return;
-  document.querySelectorAll('#htabs button').forEach(function(x){x.classList.remove('on')});
-  b.classList.add('on');hbox.classList.remove('zoom');
-  hcap.textContent=hcaps[b.dataset.h];showHouse(b.dataset.h,b.textContent);
-});
-hbox.addEventListener('click',function(){hbox.classList.toggle('zoom')});
-function showHouse(f,label){
-  var key='__HOUSE_'+f.toUpperCase();
-  if(window[key]){himg.src=window[key];himg.alt='House '+label;return;}
-  himg.removeAttribute('src');himg.alt='Loading house '+label+'…';
-  var sc=document.createElement('script');sc.src='house/'+f+'.js';
-  sc.onload=function(){himg.src=window[key];himg.alt='House '+label;};
-  document.head.appendChild(sc);
-}
-showHouse('ground','Ground Floor');
-
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
-</script>
-</body>
-</html>
+function showHouse(f,label){var key='__HOUSE_'+f.toUpperCase();if(window[key]){himg.src=window[key];himg.alt='House '+label;return}himg.removeAttribute('src');himg.alt='Loading house '+label+'…';var sc=document.createElement('script');sc.src='house/'+f+'.js';sc.onload=function(){himg.src=window[key];himg.alt='House '+label};document.head.appendChild(sc)}
+document.getElementById('htabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;document.querySelectorAll('#htabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');hbox.classList.remove('zoom');hcap.textContent=hcaps[b.dataset.h];showHouse(b.dataset.h,b.textContent)});
+hbox.addEventListener('click',function(){hbox.classList.toggle('zoom')});showHouse('ground','Ground Floor');
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script></body></html>
