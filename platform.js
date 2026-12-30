@@ -16,8 +16,9 @@ async function probe(){try{var r=await fetch(SB+'/rest/v1/profiles?select=id&lim
  render()}
 async function mirror(table,row){if(!cloud||!user||!user.token)return;try{await fetch(SB+'/rest/v1/'+table,{method:'POST',headers:Object.assign(head(true),{Prefer:'return=minimal'}),body:JSON.stringify(row)})}catch(e){}}
 /* theme */
-window.chTheme=function(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('ch_theme',t);icons()};
-document.documentElement.dataset.theme=localStorage.getItem('ch_theme')||'light';
+function applyTheme(t){document.documentElement.dataset.theme=t;var m=document.getElementById('themecolor');if(m)m.content=t==='dark'?'#071222':'#10213d'}
+window.chTheme=function(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(t);try{localStorage.setItem('ch_theme',t)}catch(e){}icons()};
+if(!document.documentElement.dataset.theme)applyTheme(localStorage.getItem('ch_theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 function icons(){if(window.lucide)lucide.createIcons({attrs:{'stroke-width':2}})}
 /* tabs */
 window.chTab=function(name,btn){document.querySelectorAll('.ws-pane').forEach(function(p){p.classList.toggle('on',p.id==='pane-'+name)});document.querySelectorAll('.ws-tabs button').forEach(function(b){b.classList.remove('on')});if(btn)btn.classList.add('on');render()};

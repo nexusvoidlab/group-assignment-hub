@@ -1,9 +1,66 @@
-:root{--card:#fbfcfe;--input:#fff}
-html[data-theme=dark]{--bg:#0b1220;--panel:#121c2e;--ink:#e8eef8;--muted:#9fb0c8;--line:#263650;--card:#16233a;--input:#0f1930;color-scheme:dark}
-html[data-theme=dark] body{background:var(--bg);color:var(--ink)}
-html[data-theme=dark] .panel,html[data-theme=dark] .stat,html[data-theme=dark] .tile,html[data-theme=dark] .info{background:var(--panel);color:var(--ink)}
-html[data-theme=dark] .ws-card{background:var(--card)}
-html[data-theme=dark] .ws input,html[data-theme=dark] .ws textarea,html[data-theme=dark] .ws select{background:var(--input);color:var(--ink)}
+/* CLASS HUB themes — light unchanged, dark = architectural navy/teal */
+:root{--card:#fbfcfe;--input:#fff;color-scheme:light}
+html[data-theme=dark]{--navy:#0a1830;--blue:#5b9dff;--ink:#eef4ff;--muted:#b8c7de;--line:#2b4769;--bg:#071222;--green:#2dd4bf;--panel:#0e1e36;--card:#122741;--input:#08182e;--shadow:0 14px 36px rgba(0,0,0,.45);color-scheme:dark}
+html[data-theme=dark] body{background:radial-gradient(1100px 520px at 85% -10%,#123a4d 0,transparent 55%),radial-gradient(900px 500px at -10% 0,#10294f 0,transparent 50%),var(--bg);color:var(--ink)}
+html[data-theme=dark] ::selection{background:#0f766e;color:#fff}
+/* menu / top bar */
+html[data-theme=dark] .topbar{background:linear-gradient(180deg,#0d2142,#0a1830);border-bottom:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+html[data-theme=dark] .brand,html[data-theme=dark] .crumb{color:#fff}
+html[data-theme=dark] .brand-mark{background:linear-gradient(135deg,#2563eb,#0d9488);color:#fff}
+html[data-theme=dark] .schooltop{color:#a9bedb}
+html[data-theme=dark] .topnav a{color:#c3d4ee}
+html[data-theme=dark] .topnav a:hover{background:#17335c;color:#fff}
+html[data-theme=dark] .topnav a.active{background:linear-gradient(135deg,#2563eb,#0d9488);color:#fff}
+html[data-theme=dark] .hamb,html[data-theme=dark] .themebtn{background:#17335c!important;color:#fff!important;border:1px solid #35598a!important}
+html[data-theme=dark] .hamb:hover,html[data-theme=dark] .themebtn:hover{background:#1d4070!important}
+/* headings, text, links */
+html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] h4,html[data-theme=dark] strong,html[data-theme=dark] b{color:var(--ink)}
+html[data-theme=dark] .eyebrow{color:#2dd4bf}
+html[data-theme=dark] .welcome p,html[data-theme=dark] .muted,html[data-theme=dark] .hint,html[data-theme=dark] .tile p,html[data-theme=dark] .stat span,html[data-theme=dark] footer,html[data-theme=dark] .empty,html[data-theme=dark] .ws small,html[data-theme=dark] .ws-stat span{color:var(--muted)}
+html[data-theme=dark] a{color:#7db4ff}
+html[data-theme=dark] .hint a,html[data-theme=dark] .tile a,html[data-theme=dark] .footlinks a,html[data-theme=dark] .nextlinks a,html[data-theme=dark] .ws a{color:#5eead4}
+html[data-theme=dark] a:hover{color:#99f6e4}
+html[data-theme=dark] .panel h2 svg,html[data-theme=dark] .stat-icon svg{color:#2dd4bf}
+/* cards / panels / tiles — no white boxes */
+html[data-theme=dark] .panel,html[data-theme=dark] .stat,html[data-theme=dark] .tile{background:linear-gradient(180deg,#10233f,#0e1e36);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+html[data-theme=dark] .info{background:#122a47;border-color:var(--line);color:var(--ink)}
+html[data-theme=dark] .info h3{color:#5eead4}
+html[data-theme=dark] .info p{color:#c9d8ee}
+html[data-theme=dark] .stat-icon{background:#12314d;color:#2dd4bf;border:1px solid #1e4a63}
+html[data-theme=dark] .tag,html[data-theme=dark] .badge,html[data-theme=dark] .ws .pill{background:#12314d;color:#5eead4;border:1px solid #1e5a63}
+html[data-theme=dark] table td{color:var(--ink);border-bottom-color:var(--line)}
+html[data-theme=dark] table td:first-child{color:var(--muted)}
+html[data-theme=dark] iframe.model{background:#0a1830;border:1px solid var(--line)}
+html[data-theme=dark] .planbox{background:#0a1830;border-color:var(--line)}
+/* buttons */
+html[data-theme=dark] .btn{background:linear-gradient(135deg,#2563eb,#0d9488);color:#fff;box-shadow:0 6px 18px rgba(13,148,136,.35)}
+html[data-theme=dark] .btn:hover{filter:brightness(1.12)}
+html[data-theme=dark] .btn.secondary{background:#17335c;color:#cfe2ff;border:1px solid #35598a;box-shadow:none}
+html[data-theme=dark] .btn.secondary:hover{background:#1d4070;color:#fff}
+html[data-theme=dark] .tabs button{background:#122741;color:#dbe7f8;border-color:var(--line)}
+html[data-theme=dark] .tabs button:hover{background:#17335c;color:#fff}
+html[data-theme=dark] .tabs button.on{background:linear-gradient(135deg,#2563eb,#0d9488);color:#fff;border-color:#2dd4bf}
+html[data-theme=dark] .mini{background:#17335c;color:#e6efff;border-color:#35598a}
+html[data-theme=dark] .mini:hover{background:#1d4070;border-color:#2dd4bf;color:#fff}
+html[data-theme=dark] button:focus-visible,html[data-theme=dark] a:focus-visible{outline:2px solid #2dd4bf;outline-offset:2px}
+/* inputs / search / selects */
+html[data-theme=dark] .field,html[data-theme=dark] .ws input,html[data-theme=dark] .ws textarea,html[data-theme=dark] .ws select,html[data-theme=dark] #ws-search{background:var(--input);color:var(--ink);border:1px solid var(--line);color-scheme:dark}
+html[data-theme=dark] .field::placeholder,html[data-theme=dark] .ws input::placeholder,html[data-theme=dark] .ws textarea::placeholder{color:#8fa6c4;opacity:1}
+html[data-theme=dark] .field:focus,html[data-theme=dark] .ws input:focus,html[data-theme=dark] .ws textarea:focus,html[data-theme=dark] .ws select:focus{border-color:#2dd4bf;box-shadow:0 0 0 3px rgba(45,212,191,.22);outline:none}
+html[data-theme=dark] select option{background:#0e1e36;color:var(--ink)}
+html[data-theme=dark] input[type=file]::file-selector-button{background:#17335c;color:#fff;border:1px solid #35598a;border-radius:8px;padding:7px 12px;margin-right:10px;cursor:pointer}
+/* workspace */
+html[data-theme=dark] .ws-card{background:linear-gradient(180deg,#132a49,#10233f);color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .ws-stat{background:#122741;color:var(--ink);border-color:var(--line)}
+html[data-theme=dark] .ws-tabs button{background:#122741;color:#dbe7f8;border-color:var(--line)}
+html[data-theme=dark] .ws-tabs button:hover{background:#17335c;color:#fff}
+html[data-theme=dark] .ws-tabs button.on{background:linear-gradient(135deg,#2563eb,#0d9488);color:#fff;border-color:#2dd4bf}
+html[data-theme=dark] #ws-status{background:#2a2110;color:#fde68a;border-color:#7c5c14}
+html[data-theme=dark] #ws-status a{color:#5eead4}
+html[data-theme=dark] .ws .item,html[data-theme=dark] .person{border-top-color:var(--line);color:var(--ink)}
+html[data-theme=dark] .comment{border-left-color:#2dd4bf;color:#dbe7f8}
+html[data-theme=dark] .avatar{background:linear-gradient(135deg,#2563eb,#0d9488);color:#fff}
+html[data-theme=dark] .ws ol,html[data-theme=dark] .ws li{color:#dbe7f8}
 .themebtn{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
 .themebtn svg{width:16px;height:16px}
 .ws-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
