@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dean's Office Building — As-Built Project | Addis Ababa Tegbareid Polytechnic College</title>
-<meta name="description" content="Public showcase of the Dean's Office Building as-built project: interactive 3D model, floor plans and building information. Addis Ababa Tegbareid Polytechnic College.">
+<meta name="description" content="Public showcase of the Dean's Office Building as-built project: interactive 3D model, floor plans, building information and a house design with plans, elevations and 3D. Addis Ababa Tegbareid Polytechnic College.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#04120d">
@@ -59,6 +59,7 @@ nav a{color:var(--mut);text-decoration:none;font-size:13px;font-weight:700;paddi
 <div class="btns">
 <a class="btn" href="#model">🏢 Explore 3D Model</a>
 <a class="btn ghost" href="#plans">📐 View Floor Plans</a>
+<a class="btn ghost" href="#house">🏠 House Design</a>
 </div>
 
 <section id="model">
@@ -102,9 +103,38 @@ nav a{color:var(--mut);text-decoration:none;font-size:13px;font-weight:700;paddi
 </div>
 </section>
 
+<section id="house">
+<h2>🏠 House Design</h2>
+<p class="mut">A two-floor house drawn at 1:50 — 18.0 × 15.0 m, with porch, terrace, garage, balconies, library and prayer room. Tap a sheet to zoom, tap again to fit.</p>
+<div class="chips" style="justify-content:flex-start;margin:12px 0 4px">
+<span class="chip"><b>2</b> floors</span>
+<span class="chip"><b>18.0 × 15.0 m</b></span>
+<span class="chip">Scale <b>1:50</b></span>
+<span class="chip">Garage · Terrace · Balcony</span>
+</div>
+<div class="tabs" id="htabs">
+<button data-h="ground" class="on">Ground Floor</button>
+<button data-h="first">First Floor</button>
+<button data-h="front">Front Elevation</button>
+<button data-h="rear">Rear Elevation</button>
+</div>
+<div class="planbox" id="hbox"><img id="himg" alt="House ground floor plan"></div>
+<p class="hint" id="hcap">Ground floor — living room, master bedroom, kitchen, terrace, porch and garage.</p>
+<h2 style="margin-top:20px">House in Interactive 3D</h2>
+<p class="mut">Drag to rotate, pinch or scroll to zoom. Try the Golden / Day / Dusk light button inside.</p>
+<iframe class="model" src="house-3d.html" title="House interactive 3D model" loading="lazy"></iframe>
+<p class="hint"><a href="house-3d.html" style="color:var(--acc)">Open full house 3D page →</a></p>
+<div class="grid">
+<div class="info"><h3>Ground Floor</h3><p>Living room, master bedroom with bathroom and closet, kitchen, toilet, staircase, porch, terrace and garage.</p></div>
+<div class="info"><h3>First Floor</h3><p>Three bedrooms, bathrooms, library, prayer room and balconies front and rear.</p></div>
+<div class="info"><h3>Front</h3><p>Tall glass with vertical wood bands, entrance porch and closed garage.</p></div>
+<div class="info"><h3>Rear</h3><p>Terrace and balcony with glass panels and wood bands at both ends.</p></div>
+</div>
+</section>
+
 <section>
 <h2>About This Showcase</h2>
-<p class="mut">This page presents our class building project for everyone to see — the 3D model, the floor plans and the building facts in one place. Share the link with classmates, teachers and friends.</p>
+<p class="mut">This page presents our class building project for everyone to see — the 3D models, the floor plans, the house design and the building facts in one place. Share the link with classmates, teachers and friends.</p>
 </section>
 
 <footer>Dean's Office Building — As-Built Project<br>Addis Ababa Tegbareid Polytechnic College</footer>
@@ -113,6 +143,7 @@ nav a{color:var(--mut);text-decoration:none;font-size:13px;font-weight:700;paddi
 <a href="#model">3D Model</a>
 <a href="#plans">Plans</a>
 <a href="#building">Building</a>
+<a href="#house">House</a>
 </nav>
 <script>
 var caps={
@@ -137,6 +168,29 @@ document.getElementById('tabs').addEventListener('click',function(e){
 });
 box.addEventListener('click',function(){box.classList.toggle('zoom')});
 show('ground');
+var hcaps={
+ground:"Ground floor — living room, master bedroom, kitchen, terrace, porch and garage.",
+first:"First floor — three bedrooms, library, prayer room and balconies.",
+front:"Front elevation — tall glass, vertical wood bands, entrance and garage.",
+rear:"Rear elevation — terrace, balcony and glass panels."};
+var himg=document.getElementById('himg'),hbox=document.getElementById('hbox'),hcap=document.getElementById('hcap');
+document.getElementById('htabs').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#htabs button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');hbox.classList.remove('zoom');
+  hcap.textContent=hcaps[b.dataset.h];showHouse(b.dataset.h,b.textContent);
+});
+hbox.addEventListener('click',function(){hbox.classList.toggle('zoom')});
+function showHouse(f,label){
+  var key='__HOUSE_'+f.toUpperCase();
+  if(window[key]){himg.src=window[key];himg.alt='House '+label;return;}
+  himg.removeAttribute('src');himg.alt='Loading house '+label+'…';
+  var sc=document.createElement('script');sc.src='house/'+f+'.js';
+  sc.onload=function(){himg.src=window[key];himg.alt='House '+label;};
+  document.head.appendChild(sc);
+}
+showHouse('ground','Ground Floor');
+
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
 </body>
