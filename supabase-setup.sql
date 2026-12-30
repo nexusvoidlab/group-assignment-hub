@@ -179,3 +179,38 @@ where not exists (select 1 from public.class_announcements);
 drop policy if exists "Signed-in students can post announcements" on public.class_announcements;
 create policy "Signed-in students can post announcements"
 on public.class_announcements for insert to authenticated with check (true);
+
+-- ===== Complete platform extension (2026-12-30) =====
+create table if not exists public.profiles(id uuid primary key default gen_random_uuid(),user_id uuid unique references auth.users(id) on delete cascade,name text,email text unique,bio text,skills text,role text default 'student' check(role in('student','admin')),created_at timestamptz default now());
+create table if not exists public.groups(id uuid primary key default gen_random_uuid(),name text,description text,owner_id uuid references auth.users(id),created_at timestamptz default now());
+create table if not exists public.group_members(group_id uuid references public.groups(id) on delete cascade,user_id uuid references auth.users(id) on delete cascade,primary key(group_id,user_id));
+create table if not exists public.submissions(id uuid primary key default gen_random_uuid(),assignment_id uuid, title text,subject text,file_path text,status text default 'submitted',student_id uuid references auth.users(id),created_at timestamptz default now());
+create table if not exists public.comments(id uuid primary key default gen_random_uuid(),post_id uuid,body text,author_id uuid references auth.users(id),created_at timestamptz default now());
+create table if not exists public.reactions(post_id uuid,user_id uuid references auth.users(id) on delete cascade,kind text default 'like',primary key(post_id,user_id,kind));
+create table if not exists public.announcements(id uuid primary key default gen_random_uuid(),title text,body text,author_id uuid references auth.users(id),created_at timestamptz default now());
+create table if not exists public.events(id uuid primary key default gen_random_uuid(),title text,body text,event_date date,created_by uuid references auth.users(id),created_at timestamptz default now());
+create table if not exists public.messages(id uuid primary key default gen_random_uuid(),sender_id uuid references auth.users(id),recipient_id uuid references auth.users(id),recipient_name text,body text,created_at timestamptz default now());
+create table if not exists public.notifications(id uuid primary key default gen_random_uuid(),user_id uuid references auth.users(id) on delete cascade,text text,is_read boolean default false,created_at timestamptz default now());
+create or replace function public.is_admin() returns boolean language sql stable security definer set search_path=public as $$ select exists(select 1 from public.profiles where user_id=auth.uid() and role='admin') $$;
+do $$ declare t text; begin foreach t in array array['profiles','groups','group_members','submissions','comments','reactions','announcements','events','messages','notifications'] loop execute format('alter table public.%I enable row level security',t); end loop; end $$;
+drop policy if exists profiles_read on public.profiles; create policy profiles_read on public.profiles for select to authenticated using(true);
+drop policy if exists profiles_write on public.profiles; create policy profiles_write on public.profiles for insert to authenticated with check(true);
+drop policy if exists profiles_update on public.profiles; create policy profiles_update on public.profiles for update to authenticated using(user_id=auth.uid() or public.is_admin());
+drop policy if exists groups_all on public.groups; create policy groups_all on public.groups for all to authenticated using(true) with check(true);
+drop policy if exists gm_all on public.group_members; create policy gm_all on public.group_members for all to authenticated using(true) with check(true);
+drop policy if exists subs_read on public.submissions; create policy subs_read on public.submissions for select to authenticated using(student_id=auth.uid() or public.is_admin());
+drop policy if exists subs_write on public.submissions; create policy subs_write on public.submissions for insert to authenticated with check(true);
+drop policy if exists subs_admin on public.submissions; create policy subs_admin on public.submissions for update to authenticated using(public.is_admin());
+drop policy if exists comments_all on public.comments; create policy comments_all on public.comments for all to authenticated using(true) with check(true);
+drop policy if exists reactions_all on public.reactions; create policy reactions_all on public.reactions for all to authenticated using(true) with check(true);
+drop policy if exists ann_read on public.announcements; create policy ann_read on public.announcements for select to authenticated using(true);
+drop policy if exists ann_write on public.announcements; create policy ann_write on public.announcements for insert to authenticated with check(true);
+drop policy if exists ann_del on public.announcements; create policy ann_del on public.announcements for delete to authenticated using(public.is_admin());
+drop policy if exists events_all on public.events; create policy events_all on public.events for all to authenticated using(true) with check(true);
+drop policy if exists msgs_read on public.messages; create policy msgs_read on public.messages for select to authenticated using(sender_id=auth.uid() or recipient_id=auth.uid() or public.is_admin());
+drop policy if exists msgs_write on public.messages; create policy msgs_write on public.messages for insert to authenticated with check(true);
+drop policy if exists notifs_own on public.notifications; create policy notifs_own on public.notifications for all to authenticated using(user_id=auth.uid()) with check(user_id=auth.uid());
+insert into storage.buckets(id,name,public) values('class-files','class-files',false) on conflict(id) do nothing;
+drop policy if exists class_files_read on storage.objects; create policy class_files_read on storage.objects for select to authenticated using(bucket_id='class-files');
+drop policy if exists class_files_write on storage.objects; create policy class_files_write on storage.objects for insert to authenticated with check(bucket_id='class-files');
+-- PROMOTE ADMIN after sign-up: update public.profiles set role='admin' where email='YOUR_EMAIL';

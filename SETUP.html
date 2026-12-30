@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CLASS HUB Setup</title><style>body{font-family:system-ui;max-width:760px;margin:auto;padding:24px;line-height:1.6;color:#16233a}code{background:#eef2fb;padding:2px 6px;border-radius:6px}</style></head><body>
+<h1>CLASS HUB — Setup</h1>
+<p>Public showcase works now. Private workspace works on each device now. One SQL run turns on whole-class cloud sharing.</p>
+<h2>1. Supabase (one time)</h2><ol>
+<li>Open <b>supabase.com</b> → sign in → project <b>group1-hub</b></li>
+<li>Left menu → <b>SQL Editor</b> → <b>New query</b></li>
+<li>Download <a href="supabase-setup.sql" download>supabase-setup.sql</a>, copy all, paste, press <b>Run</b></li>
+<li>Authentication → Providers → Email: keep enabled. For a private class, turn OFF public sign-ups after classmates join, or invite from Authentication → Users.</li>
+<li>Refresh CLASS HUB → status “Cloud connected”.</li></ol>
+<h2>2. Make yourself admin (cloud)</h2>
+<p>Sign up in CLASS HUB first. Then in SQL Editor run, with your email:</p>
+<p><code>update public.profiles set role='admin' where email='YOUR_EMAIL';</code></p>
+<h2>3. Security notes</h2><ul>
+<li>Only the publishable/anon key is in the website. Never put the service_role key in the site.</li>
+<li>Row Level Security is on every table; assignment files go to private bucket <code>class-files</code>.</li>
+<li>GitHub Pages is static: showcase is public; student data is protected by Supabase Auth + RLS, not by hiding the page.</li></ul>
+<p><a href="./#workspace">← Back to CLASS HUB workspace</a></p></body></html>
